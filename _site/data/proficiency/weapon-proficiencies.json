@@ -1,6 +1,6 @@
 {
-  "profileTemplateCount": 448,
-  "weaponCount": 435,
+  "profileTemplateCount": 449,
+  "weaponCount": 436,
   "weapons": [
     {
       "name": "crimson sword",
@@ -87280,6 +87280,212 @@
               "Value": 0.035,
               "sprite": {
                 "file": "images/proficiency/wiki/115-weapon-proficiency-gain-extra-damage-spells.png",
+                "frame": 0,
+                "frames": 1,
+                "width": 32,
+                "height": 32,
+                "displayWidth": 64,
+                "displayHeight": 64
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rat claws",
+      "profileName": "Fist 2H Rat Claws",
+      "shareId": 55433,
+      "source": "https://www.tibiawiki.com.br/wiki/Rat_Claws",
+      "weaponType": "Fist",
+      "handedness": "2H",
+      "weapon": {
+        "clientId": 55433,
+        "sprite": "images/equipment/Rat_Claws.gif"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "proficiencies": [
+            {
+              "name": "Weapon shield",
+              "sourceDescription": "+1 defence modifier",
+              "optionImage": "images/proficiency/wiki/001-weapon-proficiency-general.png",
+              "iconImage": "",
+              "borderImage": "images/proficiency/wiki/002-weapon-proficiency-border-active.png",
+              "Type": 2,
+              "Value": 1,
+              "sprite": {
+                "file": "images/proficiency/wiki/001-weapon-proficiency-general.png",
+                "frame": 0,
+                "frames": 1,
+                "width": 32,
+                "height": 32,
+                "displayWidth": 64,
+                "displayHeight": 64
+              }
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "proficiencies": [
+            {
+              "name": "Combat skill",
+              "sourceDescription": "+1 Fist Fighting",
+              "optionImage": "images/proficiency/wiki/148-weapon-proficiency-offensive-bonus-skill.png",
+              "iconImage": "",
+              "borderImage": "images/proficiency/wiki/002-weapon-proficiency-border-active.png",
+              "SkillId": 11,
+              "Type": 3,
+              "Value": 1,
+              "sprite": {
+                "file": "images/proficiency/wiki/148-weapon-proficiency-offensive-bonus-skill.png",
+                "frame": 0,
+                "frames": 1,
+                "width": 32,
+                "height": 32,
+                "displayWidth": 64,
+                "displayHeight": 64
+              }
+            },
+            {
+              "name": "Damage against bestiary family",
+              "sourceDescription": "+1.5% damage against Mammal",
+              "optionImage": "images/proficiency/shaping/proficiency-type-bestiary-dmg-mammal.gif",
+              "iconImage": "",
+              "borderImage": "images/proficiency/wiki/002-weapon-proficiency-border-active.png",
+              "BestiaryId": 14,
+              "BestiaryName": "Mammal",
+              "Type": 6,
+              "Value": 0.015,
+              "sprite": {
+                "file": "images/proficiency/shaping/proficiency-type-bestiary-dmg-mammal.gif",
+                "frame": 0,
+                "frames": 1,
+                "width": 32,
+                "height": 32,
+                "displayWidth": 64,
+                "displayHeight": 64
+              }
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "proficiencies": [
+            {
+              "name": "Combat skill scaling for auto-attacks",
+              "sourceDescription": "+5% of your highest combat skill as extra damage for auto-attacks",
+              "optionImage": "images/proficiency/shaping/proficiency-type-perc-auto-atk-best-combat.gif",
+              "iconImage": "",
+              "borderImage": "images/proficiency/wiki/002-weapon-proficiency-border-active.png",
+              "Type": 25,
+              "Value": 0.05,
+              "sprite": {
+                "file": "images/proficiency/shaping/proficiency-type-perc-auto-atk-best-combat.gif",
+                "frame": 0,
+                "frames": 1,
+                "width": 32,
+                "height": 32,
+                "displayWidth": 64,
+                "displayHeight": 64
+              }
+            },
+            {
+              "name": "Life on kill",
+              "sourceDescription": "+16 hit points on kill",
+              "optionImage": "images/proficiency/shaping/proficiency-type-life-on-kill.gif",
+              "iconImage": "",
+              "borderImage": "images/proficiency/wiki/002-weapon-proficiency-border-active.png",
+              "Type": 21,
+              "Value": 16,
+              "sprite": {
+                "file": "images/proficiency/shaping/proficiency-type-life-on-kill.gif",
+                "frame": 0,
+                "frames": 1,
+                "width": 32,
+                "height": 32,
+                "displayWidth": 64,
+                "displayHeight": 64
+              }
+            },
+            {
+              "name": "Mana on kill",
+              "sourceDescription": "+8 mana on kill",
+              "optionImage": "images/proficiency/shaping/proficiency-type-mana-on-kill.gif",
+              "iconImage": "",
+              "borderImage": "images/proficiency/wiki/002-weapon-proficiency-border-active.png",
+              "Type": 20,
+              "Value": 8,
+              "sprite": {
+                "file": "images/proficiency/shaping/proficiency-type-mana-on-kill.gif",
+                "frame": 0,
+                "frames": 1,
+                "width": 32,
+                "height": 32,
+                "displayWidth": 64,
+                "displayHeight": 64
+              }
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "proficiencies": [
+            {
+              "name": "Auto-attack critical extra damage",
+              "sourceDescription": "+10% critical extra damage for auto-attacks",
+              "optionImage": "images/proficiency/wiki/008-weapon-proficiency-general.png",
+              "iconImage": "",
+              "borderImage": "images/proficiency/wiki/002-weapon-proficiency-border-active.png",
+              "Type": 15,
+              "Value": 0.1,
+              "sprite": {
+                "file": "images/proficiency/wiki/008-weapon-proficiency-general.png",
+                "frame": 0,
+                "frames": 1,
+                "width": 32,
+                "height": 32,
+                "displayWidth": 64,
+                "displayHeight": 64
+              }
+            },
+            {
+              "name": "Damage against bestiary family",
+              "sourceDescription": "+2% damage against Mammal",
+              "optionImage": "images/proficiency/shaping/proficiency-type-bestiary-dmg-mammal.gif",
+              "iconImage": "",
+              "borderImage": "images/proficiency/wiki/002-weapon-proficiency-border-active.png",
+              "BestiaryId": 14,
+              "BestiaryName": "Mammal",
+              "Type": 6,
+              "Value": 0.02,
+              "sprite": {
+                "file": "images/proficiency/shaping/proficiency-type-bestiary-dmg-mammal.gif",
+                "frame": 0,
+                "frames": 1,
+                "width": 32,
+                "height": 32,
+                "displayWidth": 64,
+                "displayHeight": 64
+              }
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "proficiencies": [
+            {
+              "name": "Auto-attack critical hit chance",
+              "sourceDescription": "+2.5% critical hit chance for auto-attacks",
+              "optionImage": "images/proficiency/wiki/004-weapon-proficiency-general.png",
+              "iconImage": "",
+              "borderImage": "images/proficiency/wiki/002-weapon-proficiency-border-active.png",
+              "Type": 11,
+              "Value": 0.025,
+              "sprite": {
+                "file": "images/proficiency/wiki/004-weapon-proficiency-general.png",
                 "frame": 0,
                 "frames": 1,
                 "width": 32,

@@ -538,5 +538,32 @@
     "hunt_access": "Yes",
     "other": "",
     "link": "https://tibia.fandom.com/wiki/Shards_of_a_Broken_Moon_Quest"
+  },
+  {
+    "rec_level": 150,
+    "name": "I Smell a Rat Quest",
+    "doable_solo": "No",
+    "boss_access": "Yes",
+    "hunt_access": "Yes",
+    "other": "Rattica and Greed Dimension access, Greed Marks and Stylish Ratmobile. Two players are needed for the Ratlantis lever.",
+    "link": "https://www.tibiawiki.com.br/wiki/I_Smell_a_Rat_Quest"
+  },
+  {
+    "rec_level": 700,
+    "name": "Banner's Return Quest",
+    "doable_solo": "No",
+    "boss_access": "Yes",
+    "hunt_access": "Yes",
+    "other": "Requires The Order of the Stag. Onyx Massif, Darkfire Gorge and Red Gullet access, Omega Knight outfit and Enemy Mine achievement. Optional mission rewards a Ring of the Gullet and the Last of Xenom's Men achievement.",
+    "link": "https://www.tibiawiki.com.br/wiki/Banner%27s_Return_Quest"
+  },
+  {
+    "rec_level": 700,
+    "name": "Omega Knight Outfits Quest",
+    "doable_solo": "No",
+    "boss_access": "No",
+    "hunt_access": "No",
+    "other": "Omega Knight addons. The helmet blueprint drops from Banner's Nemesis at difficulty 10 or higher.",
+    "link": "https://www.tibiawiki.com.br/wiki/Winter_Update_2026#Novas_Quests"
   }
 ]

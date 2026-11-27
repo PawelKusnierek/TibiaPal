@@ -176,6 +176,13 @@
     },
     {
         "level":  "200+",
+        "place":  "Greed Dimension",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/"
+    },
+    {
+        "level":  "200+",
         "place":  "Prison -1",
         "raw_exp":  "-",
         "loot":  "-",
@@ -338,6 +345,20 @@
     {
         "level":  "600+",
         "place":  "Azzilon Catacombs",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/"
+    },
+    {
+        "level":  "700+",
+        "place":  "Darkfire Gorge",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/"
+    },
+    {
+        "level":  "800+",
+        "place":  "Red Gullet",
         "raw_exp":  "-",
         "loot":  "-",
         "link":  "https://youtu.be/"

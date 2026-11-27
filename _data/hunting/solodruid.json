@@ -656,6 +656,38 @@
         "playstyle":  "Forked Thorns + Forked Glacier"
     },
     {
+        "level":  "200+",
+        "place":  "Rattica Outskirts",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "playstyle":  "Forked Thorns + Forked Glacier"
+    },
+    {
+        "level":  "200+",
+        "place":  "Rattica Warrens",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "playstyle":  "Forked Thorns + Forked Glacier"
+    },
+    {
+        "level":  "200+",
+        "place":  "Rattica Underbelly",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "playstyle":  "Forked Thorns + Forked Glacier"
+    },
+    {
+        "level":  "200+",
+        "place":  "Greed Dimension",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "playstyle":  "Strong Ice Wave + Forked Glacier"
+    },
+    {
         "level":  "250+",
         "place":  "Yalahar Grim Reapers",
         "raw_exp":  "-",
@@ -1254,6 +1286,22 @@
         "loot":  "-",
         "link":  "https://youtu.be/",
         "playstyle":  "Forked Glacier + Thunderstorm"
+    },
+    {
+        "level":  "700+",
+        "place":  "Onyx Massif",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "playstyle":  "Forked Thorns + Forked Glacier"
+    },
+    {
+        "level":  "700+",
+        "place":  "Darkfire Gorge",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "playstyle":  "Forked Thorns + Forked Glacier"
     },
     {
         "level":  "800+",

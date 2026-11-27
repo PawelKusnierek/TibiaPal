@@ -578,6 +578,38 @@
     },
     {
         "level":  "200+",
+        "place":  "Rattica Outskirts",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "runes":  "Diamond Arrows, Ethereal"
+    },
+    {
+        "level":  "200+",
+        "place":  "Rattica Warrens",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "runes":  "Diamond Arrows, Ethereal"
+    },
+    {
+        "level":  "200+",
+        "place":  "Rattica Underbelly",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "runes":  "Diamond Arrows, Ethereal"
+    },
+    {
+        "level":  "200+",
+        "place":  "Greed Dimension",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "runes":  "Diamond Arrows, Ethereal"
+    },
+    {
+        "level":  "200+",
         "place":  "Yalahar Grim Reapers",
         "raw_exp":  "3.4kk",
         "loot":  "-200k",
@@ -1231,6 +1263,22 @@
         "loot":  "1.8kk",
         "runes":  "Diamond Arrows, Ethereal",
         "link":  "https://youtu.be/KcPrLCoN7Aw"
+    },
+    {
+        "level":  "700+",
+        "place":  "Onyx Massif",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "runes":  "Diamond Arrows, Ethereal"
+    },
+    {
+        "level":  "700+",
+        "place":  "Darkfire Gorge",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "runes":  "Diamond Arrows, Ethereal"
     },
     {
         "level":  "800+",

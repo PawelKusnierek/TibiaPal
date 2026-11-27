@@ -696,7 +696,7 @@ function renderBoard() {
           description: perkLabel(displayPerk, profile),
           optionImage: displayPerk.optionImage ?? displayPerk.sprite?.file ?? "",
           iconImage: displayPerk.iconImage ?? "",
-          source: displayPerk.sourceDescription ? "x.json WeaponProficiencys" : "fallback profile",
+          source: profile.Source ?? (displayPerk.sourceDescription ? "x.json WeaponProficiencys" : "fallback profile"),
         });
         console.groupEnd();
         logImageStatus("main", displayPerk.optionImage ?? displayPerk.sprite?.file ?? "");
@@ -1068,7 +1068,7 @@ $("#clearShapedPerkButton").addEventListener("click", () => {
 
 try {
   const [data, shaping] = await Promise.all([
-    fetch("../data/proficiency/weapon-proficiencies.json?v=20260816-1"),
+    fetch("../data/proficiency/weapon-proficiencies.json?v=20261127-2"),
     fetch("../data/proficiency/perk-shaping-options.json?v=20260723-1"),
   ]).then(async (responses) => {
     const failed = responses.find((response) => !response.ok);
@@ -1079,7 +1079,9 @@ try {
   state.profiles = data.weapons.map((weapon) => ({
     Name: weapon.name,
     ProfileName: weapon.profileName,
-    ProficiencyId: weapon.proficiencyId,
+    // Wiki-sourced profiles can use a stable share ID until their client profile is available.
+    ProficiencyId: weapon.shareId ?? weapon.proficiencyId,
+    Source: weapon.source,
     Version: weapon.version,
     WeaponType: weapon.weaponType,
     Handedness: weapon.handedness,

@@ -472,6 +472,38 @@
         "link":  "https://youtu.be/"
     },
     {
+        "level":  "200+",
+        "place":  "Rattica Outskirts",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "weapon_type":  "Physical, Earth"
+    },
+    {
+        "level":  "200+",
+        "place":  "Rattica Warrens",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "weapon_type":  "Physical, Earth"
+    },
+    {
+        "level":  "200+",
+        "place":  "Rattica Underbelly",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "weapon_type":  "Physical, Earth"
+    },
+    {
+        "level":  "200+",
+        "place":  "Greed Dimension",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "weapon_type":  "Energy"
+    },
+    {
         "level":  "175+",
         "place":  "Brimstone Bugs WOTE",
         "raw_exp":  "-",
@@ -1198,6 +1230,22 @@
         "loot":  "-",
         "weapon_type":  "Earth",
         "link":  "https://youtu.be/"
+    },
+    {
+        "level":  "700+",
+        "place":  "Onyx Massif",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "weapon_type":  "Energy"
+    },
+    {
+        "level":  "700+",
+        "place":  "Darkfire Gorge",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "weapon_type":  "Energy"
     },
     {
         "level":  "800+",

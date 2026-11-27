@@ -104,7 +104,7 @@
         "link":  "https://youtu.be/"
     },
     {
-        "level":  "30",
+        "level":  "30+",
         "place":  "Blood Crabs Laguna Islands",
         "raw_exp":  "150k",
         "loot":  "400k",
@@ -390,6 +390,38 @@
         "loot":  "500k",
         "weapon_type":  "Physical, Energy",
         "link":  "https://youtu.be/"
+    },
+    {
+        "level":  "200+",
+        "place":  "Rattica Outskirts",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "weapon_type":  "Earth, Physical"
+    },
+    {
+        "level":  "200+",
+        "place":  "Rattica Warrens",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "weapon_type":  "Earth, Physical"
+    },
+    {
+        "level":  "200+",
+        "place":  "Rattica Underbelly",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "weapon_type":  "Earth, Physical"
+    },
+    {
+        "level":  "200+",
+        "place":  "Greed Dimension",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "weapon_type":  "Energy, Ice, Death"
     },
     {
         "level":  "200+",
@@ -966,6 +998,22 @@
         "loot":  "-",
         "weapon_type":  "Ice, Earth",
         "link":  "https://youtu.be/"
+    },
+    {
+        "level":  "700+",
+        "place":  "Onyx Massif",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "weapon_type":  "Death, Energy, Ice"
+    },
+    {
+        "level":  "700+",
+        "place":  "Darkfire Gorge",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "weapon_type":  "Death, Energy, Ice"
     },
     {
         "level":  "800+",

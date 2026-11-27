@@ -625,6 +625,38 @@
     },
     {
         "level":  "200+",
+        "place":  "Rattica Outskirts",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "mastery":  "Energy"
+    },
+    {
+        "level":  "200+",
+        "place":  "Rattica Warrens",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "mastery":  "Energy"
+    },
+    {
+        "level":  "200+",
+        "place":  "Rattica Underbelly",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "mastery":  "Energy"
+    },
+    {
+        "level":  "200+",
+        "place":  "Greed Dimension",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "mastery":  "Death"
+    },
+    {
+        "level":  "200+",
         "place":  "Mini Rosha Feyrist",
         "raw_exp":  "1.3kk",
         "loot":  "300k",
@@ -1182,6 +1214,22 @@
         "loot":  "-",
         "link":  "https://youtu.be/",
         "mastery":  "Energy"
+    },
+    {
+        "level":  "700+",
+        "place":  "Onyx Massif",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "mastery":  "Energy/Death"
+    },
+    {
+        "level":  "700+",
+        "place":  "Darkfire Gorge",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "link":  "https://youtu.be/",
+        "mastery":  "Death"
     },
     {
         "level":  "800+",
