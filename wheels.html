@@ -2,6 +2,9 @@
 layout: default
 title: "Tibia Wheel of Destiny Builds | TibiaPal.com"
 description: "Tibia Wheel of Destiny gem recommendations for all five vocations and an archive of builds from before Winter Update 2026."
+regular_gems:
+  - Physical Resistance
+  - "+/- Hybrid Elemental Resistance"
 ---
 
 <aside class="wheels_update_notice" aria-labelledby="wheels-update-title">
@@ -13,4 +16,4 @@ description: "Tibia Wheel of Destiny gem recommendations for all five vocations 
     For wheel advice or suggestions, join our <a href="https://discord.gg/kbjqY2VRa9" target="_blank" rel="noopener">Discord</a>.
 </p>
 <br>
-{% include wheel-builds.html wheels=site.data.wheels %}
+{% include wheel-builds.html wheels=site.data.wheels regular_gems=page.regular_gems %}

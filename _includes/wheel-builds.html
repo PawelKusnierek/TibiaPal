@@ -16,6 +16,14 @@
                 {% for gem in wheel.lesser_gems %}<li>{{ gem }}</li>{% endfor %}
             </ul>
         </div>
+        {%- if include.regular_gems %}
+        <div class="wheels_gems_row">
+            <span class="wheels_gems_label">Best Regular Gems:</span>
+            <ul class="wheels_gems_list">
+                {% for gem in include.regular_gems %}<li>{{ gem }}</li>{% endfor %}
+            </ul>
+        </div>
+        {%- endif %}
         <div class="wheels_gems_row">
             <span class="wheels_gems_label">Best Greater Gems:</span>
             <ul class="wheels_gems_list">
