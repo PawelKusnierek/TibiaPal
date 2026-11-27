@@ -1,6 +1,6 @@
 {
-    "lesser_gems": ["Hit Points", "Mitigation", "Any Elemental Resistance"],
-    "greater_gems": ["Divine Caldera Base Damage", "Divine Empowerment Mastery", "Salvation Healing"],
+    "lesser_gems": ["Hit Points", "Mitigation", "Elemental Resistance"],
+    "greater_gems": ["Divine Empowerment Mastery", "Divine Grenade Mastery", "Ethereal Barrage Base Damage", "Salvation Healing", "Divine Caldera Base Damage"],
     "builds": [
         {
             "points": 50,

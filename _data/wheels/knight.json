@@ -1,6 +1,6 @@
 {
-    "lesser_gems": ["Hit Points", "Mitigation", "Any Elemental Resistance"],
-    "greater_gems": ["Fierce Berserk Base Damage", "Front Sweep Base Damage", "Fair Wound Cleansing", "Combat Mastery Mastery", "Executioner's Throw Mastery"],
+    "lesser_gems": ["Hit Points", "Mitigation", "Elemental Resistance"],
+    "greater_gems": ["Combat Mastery Mastery", "Executioner's Throw Mastery", "Fierce Berserk Base Damage", "Fair Wound Cleansing Healing", "Front Sweep Base Damage"],
     "builds": [
         {
             "points": 50,

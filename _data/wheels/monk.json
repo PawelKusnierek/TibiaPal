@@ -1,6 +1,6 @@
 {
-    "lesser_gems": ["Hit Points", "Mitigation", "Any Elemental Resistance"],
-    "greater_gems": ["FoB Base Damage", "Sweeping Takedown Base Damage", "Ascetic Mastery", "SOB Mastery"],
+    "lesser_gems": ["Hit Points", "Mitigation", "Elemental Resistance"],
+    "greater_gems": ["Ascetic Mastery", "SOB Mastery", "Sweeping Takedown Base Damage", "Thousand Fists Blow Base Damage", "Chained Penance Base Damage"],
     "builds": [
         {
             "points": 50,
