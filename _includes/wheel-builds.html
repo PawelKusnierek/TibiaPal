@@ -1,0 +1,45 @@
+{% assign vocations = "Druid,Knight,Paladin,Sorcerer,Monk" | split: "," %}
+<div class="equipment_tab">
+    {% for vocation in vocations %}
+    <button id="{{ vocation | downcase }}" class="tablinks{% if forloop.first %} active{% endif %}" onclick="show_tab(event, '{{ vocation }}')">{{ vocation }}</button>
+    {% endfor %}
+</div>
+
+{% for vocation in vocations %}
+{% assign vocation_key = vocation | downcase %}
+{% assign wheel = include.wheels[vocation_key] %}
+<div id="{{ vocation }}" class="tabcontent">
+    <div class="wheels_gems_section">
+        <div class="wheels_gems_row">
+            <span class="wheels_gems_label">Best Lesser Gems:</span>
+            <ul class="wheels_gems_list">
+                {% for gem in wheel.lesser_gems %}<li>{{ gem }}</li>{% endfor %}
+            </ul>
+        </div>
+        <div class="wheels_gems_row">
+            <span class="wheels_gems_label">Best Greater Gems:</span>
+            <ul class="wheels_gems_list">
+                {% for gem in wheel.greater_gems %}<li>{{ gem }}</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% if include.show_builds %}
+    <table class="equipment_table wheels_table" id="wheels_table_{{ vocation_key }}">
+        <tr>
+            <th class="points_row">Points</th>
+            <th class="description_row">Description</th>
+            {% if vocation_key == "paladin" %}<th class="notes_row">Notes</th>{% endif %}
+            {% if vocation_key == "sorcerer" %}<th class="mastery_row">Mastery</th>{% endif %}
+        </tr>
+        {% for build in wheel.builds %}
+        <tr>
+            <td><a href="{{ build.link }}" target="_blank">{{ build.points }}</a></td>
+            <td>{{ build.description }}</td>
+            {% if vocation_key == "paladin" %}<td>{{ build.notes }}</td>{% endif %}
+            {% if vocation_key == "sorcerer" %}<td>{{ build.mastery }}</td>{% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</div>
+{% endfor %}
