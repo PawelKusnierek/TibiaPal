@@ -9,6 +9,45 @@
   text-align: left;
 }
 
+/* Released winter wheel: eight vessels in the official unlock order. */
+#wod-vessels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0;
+}
+#wod-vessels .VesselContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  border: 1px solid #315f91;
+  background: #0c2848;
+  cursor: pointer;
+}
+#wod-vessels .VesselContainer.Locked { opacity: .45; }
+#wod-vessels .VesselModsDisplay { display: flex; gap: 2px; }
+#wod-vessels .ModIcon { overflow: hidden; }
+#wod-vessels .ModIcon img { max-width: none; }
+#wod-wrapper .GemModsWrapper .ModEffectWrapper { display: grid; grid-template-columns: 40px minmax(0, 1fr); }
+#wod-wrapper .wod-grade-picker { display: grid; grid-column: 1 / -1; gap: 6px; margin-top: 8px; }
+#wod-wrapper .wod-grade-picker[hidden] { display: none; }
+#wod-wrapper .wod-grade-label, #wod-wrapper .wod-grade-effective { color: #9bb4ce; font: 11px Verdana, Arial, sans-serif; }
+#wod-wrapper .wod-grade-options { display: flex; gap: 4px; }
+#wod-wrapper .wod-grade-options button {
+  flex: 1;
+  min-height: 28px;
+  border: 1px solid #315f91;
+  background: #0c2848;
+  color: #e7f2ff;
+  cursor: pointer;
+}
+#wod-wrapper .wod-grade-options button.selected { background: #23588d; border-color: #64c7ff; }
+#wod-wrapper #wod-selection-box-gem-modgrades,
+#wod-wrapper #wod-information-box-gem-modgrades { display: none; }
+
 /* Suggested wheels share the existing vocation/points panel. */
 #wod-wrapper .WodSuggestions {
   padding: 6px 0;
@@ -37,7 +76,7 @@
    the iframe embed (damage calculator) explicitly wants no artwork at all,
    see planner-embed.css, so it's excluded. */
 html:not(.planner-embed) body {
-  background-image: url(../images/Background_Artwork.webp) !important;
+  background-image: url(../images/Background_Artwork.webp?v=20261130-2) !important;
   background-size: 1600px 800px !important;
   background-position: 300px top !important;
   background-repeat: no-repeat !important;
@@ -229,42 +268,103 @@ html:not(.planner-embed) body {
   text-shadow: 1px 1px 0 #000;
 }
 
-/* ---------- Code box: code on top, import input below it, and all 5 action
-   buttons combined into a single horizontal row at the bottom (instead of a
-   tall column of stacked buttons split across two rows on the right).
-   Scoped to .WodCodeBoxTable only -- the vocation-selection block reuses the
-   same .CodeExport/.CodeImport/.ButtonColumn class names for its own
-   (normally hidden-on-desktop) mobile code UI, so an unscoped rule here would
-   leak in and make that block visible too.
-   The row/tbody/ButtonColumn wrappers are all flattened with display:contents
-   so every button ends up a direct flex child of the same single container --
-   that's what keeps the gap between buttons uniform (nesting a second flex
-   container with its own `gap` inside a `gap`-ed parent double-counts the
-   spacing between the two groups). ---------- */
-#wod-wrapper .WodCodeBoxTable {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 6px;
+/* ---------- Share and import controls ---------- */
+/* Keep one responsive code panel; the vendor's duplicate mobile fields stay
+   available to its event bindings but do not add a second set of controls. */
+#wod-wrapper #VocationSelection .CodeExport,
+#wod-wrapper #VocationSelection .CodeImport,
+#wod-wrapper #VocationSelection .ButtonRow {
+  display: none;
 }
-#wod-wrapper .WodCodeBoxTable > tbody,
-#wod-wrapper .WodCodeBoxTable .WodCodeBoxRow,
-#wod-wrapper .WodCodeBoxTable .WodCodeBoxRow .ButtonColumn {
-  display: contents;
+html:not(.planner-embed) #wod-wrapper > .WodCodePanel {
+  display: block;
 }
-#wod-wrapper .WodCodeBoxRow .CodeColumn {
+#wod-wrapper .WodCodePanel .CaptionInnerContainer {
+  min-height: 30px;
+}
+#wod-wrapper .WodCodePanel .CaptionInnerContainer .Text {
+  position: static;
+  padding: 8px 14px;
+}
+#wod-wrapper .WodCodeBox {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+}
+#wod-wrapper .WodCodeExport,
+#wod-wrapper .WodCodeImport {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 110px);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+#wod-wrapper .WodCodeBox #wod-code {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 38px;
+  padding: 10px 12px;
+  border: 1px solid #234a71;
+  background: #071426;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+#wod-wrapper .WodCodeImport {
+  grid-template-columns: minmax(0, 1fr) repeat(2, 110px);
+  padding-top: 12px;
+  border-top: 1px solid #173b61;
+}
+#wod-wrapper .WodCodeInputLabel {
+  grid-column: 1 / -1;
+  color: #9bb4ce;
+  font: 11px/1.4 Verdana, Arial, sans-serif;
+}
+#wod-wrapper .WodCodeBox #wod-code-input {
+  box-sizing: border-box;
   width: 100%;
-  padding-right: 0;
+  min-width: 0;
+  height: 38px;
+  padding: 9px 12px;
+  font-size: 12px;
 }
-#wod-wrapper .WodCodeBoxRow:first-child .CodeColumn {
-  order: 1;
+#wod-wrapper .WodCodeBox #wod-code-input::placeholder {
+  color: #7897b8;
+  opacity: 1;
 }
-#wod-wrapper .WodCodeBoxRow:last-child .CodeColumn {
-  order: 2;
+#wod-wrapper .WodCodeBox .BigButton {
+  box-sizing: border-box;
+  width: 100%;
+  height: 38px;
+  margin: 0;
 }
-#wod-wrapper .WodCodeBoxRow .ButtonColumn .BigButton {
-  order: 3;
-  margin: 0 !important;
+#wod-wrapper .WodCodeBox .ButtonEventHook {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+#wod-wrapper .WodCodeBox .BigButton:focus-within {
+  outline: 2px solid #64c7ff;
+  outline-offset: 2px;
+}
+#wod-wrapper .WodCodeBox #wod-code-invalid {
+  grid-column: 1 / -1;
+  font: 11px/1.5 Verdana, Arial, sans-serif;
+}
+@media (max-width: 900px) {
+  #wod-wrapper .WodCodeExport {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #wod-wrapper .WodCodeBox #wod-code {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  #wod-wrapper .WodCodeBox { padding: 10px; }
+  #wod-wrapper .WodCodeImport { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #wod-wrapper .WodCodeBox #wod-code-input { grid-column: 1 / -1; }
+  #wod-wrapper .WodCodeBox input.BigButtonText { font-size: 10px; }
 }
 
 /* ---------- Locked / unlocked states ---------- */

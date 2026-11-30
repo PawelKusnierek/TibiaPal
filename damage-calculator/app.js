@@ -2609,7 +2609,7 @@ function setPlannerFrameSrc(frame, url) {
 }
 
 function initializePlannerFrames(build) {
-  setPlannerFrameSrc(document.querySelector("#wheelPlannerFrame"), plannerUrl("/wheel-planner.html", { embed: "damage", v: "20260913-1", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code }));
+  setPlannerFrameSrc(document.querySelector("#wheelPlannerFrame"), plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261130-1", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code }));
   setPlannerFrameSrc(document.querySelector("#proficiencyPlannerFrame"), plannerUrl("/weapon-proficiency.html", { embed: "damage", v: "20261127-2", vocation: build.state.stats.vocation, build: build.state.proficiencyPlanner.token }));
 }
 
@@ -2618,8 +2618,9 @@ function initializePlannerFrames(build) {
 // module-level comment above hydrateSlots). No-ops for a build with nothing to resolve
 // or whose effects are already populated (e.g. its editor has already been opened).
 function hydratePlannerPerks(build) {
-  if (build.state.wheelPlanner.code && !build.state.wheelPlanner.effects.length) {
-    requestHydration("wheel", build.key, plannerUrl("/wheel-planner.html", { embed: "damage", v: "20260913-1", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code }));
+  const wheelCode = build.state.wheelPlanner.code;
+  if (wheelCode && (!build.state.wheelPlanner.effects.length || /^(?:[KDPSM]0|TPW26_)/.test(wheelCode))) {
+    requestHydration("wheel", build.key, plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261130-1", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code }));
   }
   if (build.state.proficiencyPlanner.token && !build.state.proficiencyPlanner.effects.length) {
     requestHydration("proficiency", build.key, plannerUrl("/weapon-proficiency.html", { embed: "damage", v: "20261127-2", vocation: build.state.stats.vocation, build: build.state.proficiencyPlanner.token }));
@@ -2746,7 +2747,7 @@ function syncPlannerVocation(build, target = "both") {
 }
 
 const WHEEL_PRESETS_KEY = "tibiapalWheelPresetsV1";
-const WHEEL_CODE_PATTERN = /^[-_.~a-zA-Z0-9]{3,90}$/;
+const WHEEL_CODE_PATTERN = /^(?:[-_.~a-zA-Z0-9]{3,160}|TPW26_[-_a-zA-Z0-9]{1,19994})$/;
 
 function resetWheelPlanner() {
   document.querySelector("#wheelPlannerFrame").contentWindow?.postMessage({ type: "tibiapal:reset-wheel" }, window.location.origin);
@@ -2755,8 +2756,12 @@ function resetWheelPlanner() {
 function parseWheelCode(value) {
   const trimmed = String(value ?? "").trim();
   if (!trimmed) return "";
-  try { const parsed = new URL(trimmed).searchParams.get("code"); if (parsed) return parsed.trim(); } catch { /* not a full URL */ }
-  const match = trimmed.match(/[?&]code=([^&\s]+)/i);
+  try {
+    const query = new URL(trimmed).searchParams;
+    const parsed = query.get("winter") || query.get("code");
+    if (parsed) return parsed.trim();
+  } catch { /* not a full URL */ }
+  const match = trimmed.match(/[?&](?:winter|code)=([^&\s]+)/i);
   return match ? decodeURIComponent(match[1]).trim() : trimmed;
 }
 
@@ -3639,12 +3644,12 @@ async function loadMetadata() {
     initializePlannerFrames(builds.a);
     // Has to start before wireTabs(), which runs the comparison straight away for a "#results" link.
     bootSettled = new Promise((resolve) => window.setTimeout(resolve, BOOT_SETTLE_MS));
-    // Build A's iframe is the one live at boot, so route its self-reported build there;
-    // Build B's wheel/proficiency perks additionally hydrate in the background right away
-    // (see hydratePlannerPerks) so a shared A/B link calculates correctly even if Build B's
-    // own planner is never opened.
+    // Resolve both builds in the background as needed. Older wheel codes must migrate
+    // even when a local draft cached pre-winter effects; a closed live frame deliberately
+    // cannot replace a stored code with a different code.
     activeBuildKey = "a";
     wireGlobalEvents();
+    hydratePlannerPerks(builds.a);
     hydratePlannerPerks(builds.b);
     wireTabs();
     saveAllState();

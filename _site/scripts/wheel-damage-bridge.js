@@ -1,7 +1,6 @@
 (function () {
-  if (window.parent === window) return;
-
-  document.documentElement.classList.add("planner-embed");
+  const embedded = window.parent !== window;
+  if (embedded) document.documentElement.classList.add("planner-embed");
   const summaryIds = ["wod-dedication-perks", "wod-conviction-perks", "wod-revelation-perks", "wod-gem-perks"];
   const gradeLabels = ["I", "II", "III", "IV"];
   const supportedVocations = new Set(["knight", "paladin", "sorcerer", "druid", "monk"]);
@@ -16,14 +15,16 @@
   let publishTimer = null;
   let refreshTimer = null;
   let wheelModule = null;
+  let resolvePlannerReady;
+  const plannerReady = new Promise((resolve) => { resolvePlannerReady = resolve; });
 
   function listOf(vector) {
     return Array.from({ length: vector.size() }, (_, index) => vector.get(index));
   }
 
-  // Stands in for an engine vector: the planner only ever reads these through size()/get().
+  // Stands in for an engine vector: the planner reads these through size()/get().
   function vectorOf(items) {
-    return { size: () => items.length, get: (index) => items[index] };
+    return { size: () => items.length, get: (index) => items[index], delete() {} };
   }
 
   function wrapEngineMethod(prototype, name, wrapper) {
@@ -37,7 +38,7 @@
     prototype[name] = wrapped;
   }
 
-  // The engine scores every gem mod at grade IV. For most mods only the summary text is off
+  // The official engine scores every gem mod at grade IV. For most mods only the summary text is off
   // (computedGemRows() re-derives those), but Revelation Mastery feeds the engine's own output:
   // its points count towards a revelation perk's domain, so a lower grade can cost that perk a
   // stage - which the canvas, the Selection bar, the Revelation summary and its Damage and
@@ -49,32 +50,38 @@
       const module = await originalCreateModule(...args);
       wheelModule = module;
       const prototype = module.SkillwheelPlanner?.prototype;
+      wrapEngineMethod(prototype, "getVesselParameters", function (original, args) {
+        const result = original.apply(this, args);
+        window.__tibiapalWheelVessels = listOf(result).map((vessel) => ({
+          isUnlocked: vessel.isUnlocked, hasGem: vessel.hasGem, vesselLevel: vessel.vesselLevel,
+          keyBasicMod1: vessel.keyBasicMod1, keyBasicMod2: vessel.keyBasicMod2, keySupremeMod: vessel.keySupremeMod,
+        }));
+        return result;
+      });
       wrapEngineMethod(prototype, "getCornerParameters", function (original, args) {
         const result = original.apply(this, args);
         const corners = listOf(result);
-        window.__tibiapalWheelCorners = corners.map((corner) => ({
-          hasGem: Boolean(corner.hasGem),
-          gemQuality: Number(corner.gemQuality),
-          vesselLevel: Number(corner.vesselLevel),
-          keyBasicMod1: Number(corner.keyBasicMod1),
-          keyBasicMod2: Number(corner.keyBasicMod2),
-          keySupremeMod: Number(corner.keySupremeMod),
-        }));
         const rescored = rescoredCorners(this, corners);
+        resolvePlannerReady();
+        if (rescored) result.delete?.();
         return rescored ? vectorOf(rescored) : result;
       });
       wrapEngineMethod(prototype, "getGridDamageAndHealingBonus", function (original, args) {
         const bonus = original.apply(this, args);
-        const corners = listOf(prototype.getCornerParameters.__tibiapalOriginal.call(this));
+        const vector = prototype.getCornerParameters.__tibiapalOriginal.call(this);
+        const corners = listOf(vector);
+        vector.delete?.();
         const rescored = rescoredCorners(this, corners);
         if (!rescored) return bonus;
         return corners.reduce((total, corner, index) => total + revelationDamageHealing[rescored[index].level] - revelationDamageHealing[corner.level], bonus);
       });
       wrapEngineMethod(prototype, "getGemsSupremeModSummary", function (original, args) {
         const result = original.apply(this, args);
-        const { byMod } = revelationMasteryPoints(listOf(prototype.getCornerParameters.__tibiapalOriginal.call(this)));
+        const { byMod } = revelationMasteryPoints(plannerVessels(this));
         if (!byMod.size) return result;
-        return vectorOf(listOf(result).map((mod) => (byMod.has(mod.id) ? { ...mod, value: mod.value - byMod.get(mod.id) } : mod)));
+        const mods = listOf(result).map((mod) => (byMod.has(mod.id) ? { ...mod, value: mod.value - byMod.get(mod.id) } : mod));
+        result.delete?.();
+        return vectorOf(mods);
       });
       return module;
     };
@@ -119,18 +126,22 @@
     }));
   }
 
-  // A gem's active mods in slot order, each at its applied grade: a slot can't run at a higher
-  // grade than the one before it (what renderGradeControls() shows as "capped by previous slot").
+  // Winter gems use independent grades, with quality fixed by the vessel (0/1/2).
   function gemSlots(corner) {
-    let cap = 3;
+    if (!corner.isUnlocked || !corner.hasGem) return [];
     return [
-      { active: corner.vesselLevel >= 1, type: "basic", id: corner.keyBasicMod1 },
-      { active: corner.vesselLevel >= 2, type: "basic", id: corner.keyBasicMod2 },
-      { active: corner.vesselLevel >= 3, type: "supreme", id: corner.keySupremeMod },
-    ].filter((slot) => slot.active && slot.id >= 0).map((slot) => {
-      cap = Math.min(selectedGrade(slot.type, slot.id), cap);
-      return { ...slot, grade: cap };
-    });
+      { active: corner.vesselLevel >= 0, type: "basic", id: corner.keyBasicMod1 },
+      { active: corner.vesselLevel >= 1, type: "basic", id: corner.keyBasicMod2 },
+      { active: corner.vesselLevel >= 2, type: "supreme", id: corner.keySupremeMod },
+    ].filter((slot) => slot.active && slot.id >= 0).map((slot) => ({ ...slot, grade: selectedGrade(slot.type, slot.id) }));
+  }
+
+  function plannerVessels(planner) {
+    const vector = planner.getVesselParameters();
+    const vessels = listOf(vector);
+    vessels.forEach((vessel) => { vessel.valueBasicMod1?.delete(); vessel.valueBasicMod2?.delete(); });
+    vector.delete?.();
+    return vessels;
   }
 
   // The revelation perk a Revelation Mastery supreme mod feeds, and its points at grades I-IV.
@@ -178,7 +189,8 @@
     const points = new Map();
     listOf(vector).forEach((tile) => {
       const domain = enumName(wheelModule?.EGridTile, tile.id)?.match(/^Q(TL|TR|BL|BR)\d+$/)?.[1];
-      if (domain) points.set(domain, (points.get(domain) ?? 0) + Number(tile.currentSkillPoints));
+      const mastery = tile.mediumPerkCategory === wheelModule.EMediumPerkCategory.RevelationMastery && tile.fillPercent === 1 ? tile.mediumPerkValue : 0;
+      if (domain) points.set(domain, (points.get(domain) ?? 0) + Number(tile.currentSkillPoints) + mastery);
     });
     vector.delete?.();
     return points;
@@ -203,7 +215,7 @@
   // its slices plus grade IV mastery don't reproduce the engine's own number, so a change in how
   // CIP scores domains degrades to the grade IV values instead of showing something wrong.
   function rescoredCorners(planner, corners) {
-    const { byPerk } = revelationMasteryPoints(corners);
+    const { byPerk } = revelationMasteryPoints(plannerVessels(planner));
     if (!byPerk.size || !wheelModule) return null;
     const slicePoints = domainSlicePoints(planner);
     return corners.map((corner) => {
@@ -274,15 +286,20 @@
 
   function detailFromSummary(info, total, fallback) {
     const summary = String(info?.EffectInfoSummary ?? "");
-    if (!summary.includes("<ReplaceMe>")) return fallback;
-    return summary.replaceAll("<ReplaceMe>", Math.abs(Math.round(total * 100) / 100));
+    const rounded = Math.round(total * 100) / 100;
+    if (summary.includes("<ReplaceMe>")) return summary.replaceAll("<ReplaceMe>", Math.abs(rounded));
+    // Winter metadata has separate augment/non-augment tooltip records instead of
+    // EffectInfoSummary. Keep the grade's effect wording but report the sum of all
+    // copies: the damage calculator reads the number in this detail first.
+    return String(fallback).replace(/,\s*[-+]?\d+(?:\.\d+)?%\s+Momentum/gi, "")
+      .replace(/[-+]?\d+(?:\.\d+)?/, `${rounded > 0 ? "+" : ""}${rounded}`);
   }
 
   function computedGemRows() {
-    if (!strings || !Array.isArray(window.__tibiapalWheelCorners)) return null;
+    if (!strings || !Array.isArray(window.__tibiapalWheelVessels)) return null;
     const rows = new Map();
     const activeVocation = vocation();
-    window.__tibiapalWheelCorners.forEach((corner) => {
+    window.__tibiapalWheelVessels.forEach((corner) => {
       if (!corner.hasGem) return;
       gemSlots(corner).forEach((slot) => {
         const { grade } = slot;
@@ -300,12 +317,20 @@
         if (!info || !effect) return;
         const key = `supreme:${slot.id}`;
         const name = cleanName(info.NameSummary ?? info.Name) || String(effect).replace(/^[-+]?\d+(?:\.\d+)?%?\s*/, "");
+        if (/Jumps to/i.test(effect)) {
+          const targets = Number(String(effect).match(/Jumps to \+(\d+)/i)?.[1] ?? 0);
+          const range = Number(String(effect).match(/Range increased by (\d+)/i)?.[1] ?? 0);
+          addAmount(rows, `${key}:targets`, `${name} Chain Targets`, String(targets), [effect]);
+          if (range) addAmount(rows, `${key}:range`, `${name} Range`, String(range), [effect]);
+          return;
+        }
         addAmount(rows, key, name, effect, [effect], info);
         const momentum = String(effect).match(/([-+]?\d+(?:\.\d+)?)%\s+Momentum/i);
         if (momentum) addAmount(rows, "supreme:momentum", "Momentum", `${momentum[1]}%`);
       });
     });
     return [...rows.values()].map((row) => {
+      if (/resistance/i.test(row.name) && row.unit === "%") row.total = Math.min(30, row.total);
       const details = [...new Set(row.details)];
       if (row.info && details.length) details.splice(0, details.length, detailFromSummary(row.info, row.total, details[0]));
       return { group: row.group, name: row.name, value: formattedAmount(row.total, row.unit), details };
@@ -318,6 +343,25 @@
     if (!computed) return official;
     const preserved = official.filter((row) => row.group !== "gem" || /vessel resonance|damage and healing/i.test(row.name));
     return [...preserved, ...computed];
+  }
+
+  function renderGemSummary() {
+    const table = document.querySelector("#wod-gem-perks");
+    const rows = summaryRows().filter((row) => row.group === "gem");
+    if (!table || !rows.length) return;
+    const signature = JSON.stringify(rows);
+    const text = rows.map((row) => row.name + row.value).join("");
+    if (table.dataset.gradeSummary === signature && table.textContent === text) return;
+    table.dataset.gradeSummary = signature;
+    table.replaceChildren(...rows.map((row, index) => {
+      const tr = document.createElement("tr");
+      tr.className = index % 2 ? "Odd" : "Even";
+      const name = document.createElement("td"), value = document.createElement("td");
+      name.textContent = row.name; value.textContent = row.value;
+      if (row.details?.length) value.title = row.details.join(" / ");
+      tr.append(name, value);
+      return tr;
+    }));
   }
 
   function gemModLines(type, id, grade) {
@@ -393,9 +437,9 @@
   function renderGradeControls() {
     clearTimeout(refreshTimer);
     if (!strings) return;
+    renderGemSummary();
     const socket = document.querySelector("#wod-selection-box-socket");
     if (!socket || socket.classList.contains("hide")) return;
-    let effectiveCap = 3;
     for (let slot = 1; slot <= 3; slot += 1) {
       const dropdown = document.querySelector(`select[name="wod-selection-box-gem-mod${slot}-dropdown"]`);
       const wrapper = dropdown?.closest(".GemDropdownWrapper");
@@ -408,8 +452,7 @@
       }
       const type = slot === 3 ? "supreme" : "basic";
       const chosen = selectedGrade(type, id);
-      const effective = Math.min(chosen, effectiveCap);
-      effectiveCap = effective;
+      const effective = chosen;
       if (!picker) {
         picker = createGradePicker(slot);
         pickerHost.append(picker);
@@ -421,18 +464,26 @@
         button.classList.toggle("selected", Number(button.dataset.grade) === chosen);
       });
       const effectiveLabel = picker.querySelector(".wod-grade-effective");
-      const text = effective < chosen ? `Effective Grade ${gradeLabels[effective]} · capped by previous slot` : `Applied Grade ${gradeLabels[effective]}`;
+      const text = `Applied Grade ${gradeLabels[effective]}`;
       if (effectiveLabel.textContent !== text) effectiveLabel.textContent = text;
-      picker.classList.toggle("capped", effective < chosen);
       setEffectText(slot, type, id, effective);
     }
   }
 
   function publish() {
     clearTimeout(publishTimer);
+    if (!embedded) {
+      const url = new URL(window.location.href);
+      if (gradesHydrated && Object.keys(gemGrades).length) url.searchParams.set("grades", JSON.stringify(gemGrades));
+      else url.searchParams.delete("grades");
+      if (url.href !== window.location.href) history.replaceState(null, "", url);
+      return;
+    }
     const rows = summaryRows();
+    const code = document.querySelector("#wod-code")?.textContent?.trim() ?? "";
+    if (!code) return; // A parent can request a build before WASM finishes initializing.
     const payload = {
-      code: document.querySelector("#wod-code")?.textContent?.trim() ?? "",
+      code,
       vocation: vocation(),
       promotionPoints: numberFrom(document.querySelector("#wod-reqpoints")?.textContent),
       bonus: rows.filter((row) => /damage and healing/i.test(row.name)).reduce((total, row) => total + numberFrom(row.value), 0),
@@ -493,12 +544,18 @@
     scheduleRefresh();
   }
 
+  window.addEventListener("tibiapal:wheel-grades", (event) => {
+    gemGrades = sanitizedGrades(event.detail);
+    gradesHydrated = true;
+    scheduleRefresh();
+  });
+
   window.addEventListener("message", (event) => {
-    if (event.origin !== window.location.origin) return;
+    if (!embedded || event.origin !== window.location.origin || event.source !== window.parent) return;
     if (event.data?.type === "tibiapal:request-wheel-build") {
       // The hidden hydrate frame keeps only its first reply, so wait until Revelation Mastery can
       // be re-scored at the build's grades rather than answering with grade IV stages.
-      Promise.resolve(stringsReady).then(() => {
+      Promise.all([stringsReady, plannerReady]).then(() => {
         renderGradeControls();
         publish();
       });
@@ -517,15 +574,31 @@
   window.addEventListener("DOMContentLoaded", async () => {
     stringsReady = (async () => {
       try {
-        const response = await fetch("/data/wheel-planner/SkillwheelStringsJsonLibrary.json");
+        const response = await fetch("/data/wheel-planner/SkillwheelStringsJsonLibrary.json?v=20261130-1");
         if (response.ok) strings = await response.json();
       } catch { /* The official maximum-grade values remain available as a fallback. */ }
       // Grades that arrived first were scored at grade IV - Revelation Mastery needs the strings.
       if (Object.values(gemGrades).some((grade) => grade < 3)) refreshPlanner();
     })();
     await stringsReady;
+    if (!embedded && !gradesHydrated) {
+      try {
+        const saved = new URLSearchParams(window.location.search).get("grades");
+        if (saved) { gemGrades = sanitizedGrades(JSON.parse(saved)); gradesHydrated = true; refreshPlanner(); }
+      } catch { /* Ignore malformed optional grade preferences. */ }
+    }
     const wrapper = document.querySelector("#wod-wrapper");
     if (wrapper) new MutationObserver(scheduleRefresh).observe(wrapper, { childList: true, subtree: true, characterData: true });
+    document.querySelectorAll('input[name="wod-vocation"], #wod-code-reset, #wod-code-reset-mobile, #wod-code-import, #wod-code-import-mobile').forEach((control) => {
+      control.addEventListener("click", () => {
+        // A converted preview applies its own grades during the native import.
+        const input = document.querySelector(control.id.endsWith("-mobile") ? "#wod-code-input-mobile" : "#wod-code-input");
+        const preview = /TPW26_/.test(input?.value ?? "");
+        if (control.id.includes("import") && preview) return;
+        if (control.id.includes("import") && !document.querySelector("#wod-code-invalid")?.classList.contains("hide")) return;
+        gemGrades = {}; gradesHydrated = true; refreshPlanner(); scheduleRefresh();
+      });
+    });
     document.addEventListener("change", (event) => {
       if (event.target.matches(".GemDropdown")) scheduleRefresh();
     });
