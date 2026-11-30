@@ -538,8 +538,8 @@
     {
         "level":  "300+",
         "place":  "Warzone 4",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "4.2kk",
+        "loot":  "1.5kk",
         "weapon_type":  "Fire",
         "link":  "https://youtu.be/"
     },
@@ -688,7 +688,7 @@
         "link":  "https://youtu.be/"
     },
     {
-        "level":  "270+",
+        "level":  "300+",
         "place":  "Burster Spectre",
         "raw_exp":  "-",
         "loot":  "-",
@@ -722,8 +722,8 @@
     {
         "level":  "300+",
         "place":  "Winter Court",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "5.2kk",
+        "loot":  "1.5kk",
         "weapon_type":  "Fire",
         "link":  "https://youtu.be/"
     },

@@ -5479,7 +5479,7 @@ button.proficiency-weapon-toggle.active-expanded-div:after {
   place-items: center;
   padding: 18px;
   background: radial-gradient(circle at 50% 18%, rgba(24, 70, 118, 0.26), transparent 36rem), rgba(0, 5, 13, 0.92);
-  backdrop-filter: blur(7px);
+  backdrop-filter: none;
 }
 
 .dc-planner-modal[hidden] {

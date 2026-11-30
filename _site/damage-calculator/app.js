@@ -2582,7 +2582,11 @@ function setupEffectsInfo() {
 // received, so the user sees a single loading state instead of that flicker.
 function setPlannerLoading(name, loading) {
   const overlay = document.querySelector(`#${name}PlannerLoading`);
-  if (name === "wheel") document.querySelector("#wheelTemplateSelect").disabled = loading || Boolean(document.querySelector("#wheelPlannerFrame").dataset.pendingNav);
+  if (name === "wheel") {
+    const disabled = loading || Boolean(document.querySelector("#wheelPlannerFrame").dataset.pendingNav);
+    document.querySelector("#wheelTemplateSelect").disabled = disabled;
+    document.querySelector("#wheelResetBtn").disabled = disabled;
+  }
   window.clearTimeout(plannerLoadingTimers[name]);
   if (loading) {
     plannerLoadingShownAt[name] = Date.now();
@@ -2608,8 +2612,12 @@ function setPlannerFrameSrc(frame, url) {
   frame.src = url;
 }
 
+function wheelPlannerUrl(build) {
+  return plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261130-2", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code });
+}
+
 function initializePlannerFrames(build) {
-  setPlannerFrameSrc(document.querySelector("#wheelPlannerFrame"), plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261130-2", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code }));
+  setPlannerFrameSrc(document.querySelector("#wheelPlannerFrame"), wheelPlannerUrl(build));
   setPlannerFrameSrc(document.querySelector("#proficiencyPlannerFrame"), plannerUrl("/weapon-proficiency.html", { embed: "damage", v: "20261127-2", vocation: build.state.stats.vocation, build: build.state.proficiencyPlanner.token }));
 }
 
@@ -2620,7 +2628,7 @@ function initializePlannerFrames(build) {
 function hydratePlannerPerks(build) {
   const wheelCode = build.state.wheelPlanner.code;
   if (wheelCode && (!build.state.wheelPlanner.effects.length || /^(?:[KDPSM]0|TPW26_)/.test(wheelCode))) {
-    requestHydration("wheel", build.key, plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261130-2", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code }));
+    requestHydration("wheel", build.key, wheelPlannerUrl(build));
   }
   if (build.state.proficiencyPlanner.token && !build.state.proficiencyPlanner.effects.length) {
     requestHydration("proficiency", build.key, plannerUrl("/weapon-proficiency.html", { embed: "damage", v: "20261127-2", vocation: build.state.stats.vocation, build: build.state.proficiencyPlanner.token }));
@@ -2752,7 +2760,18 @@ const WHEEL_PRESETS_KEY = "tibiapalWheelPresetsV1";
 const WHEEL_CODE_PATTERN = /^(?:[-_.~a-zA-Z0-9]{3,160}|TPW26_[-_a-zA-Z0-9]{1,19994})$/;
 
 function resetWheelPlanner() {
-  document.querySelector("#wheelPlannerFrame").contentWindow?.postMessage({ type: "tibiapal:reset-wheel" }, window.location.origin);
+  const build = builds[activeBuildKey];
+  const frame = document.querySelector("#wheelPlannerFrame");
+  if (!build || plannerModal.hidden || frame.hidden || frame.dataset.pendingNav) return;
+
+  setWheelImportError("");
+  hydrateSlots.wheel.queue = hydrateSlots.wheel.queue.filter((entry) => entry.key !== build.key);
+  receiveWheelBuild(build, {
+    code: "", vocation: build.state.stats.vocation, promotionPoints: 0, bonus: 0,
+    effects: [], gemGrades: {}, gradesHydrated: true,
+  });
+  setPlannerFrameSrc(frame, wheelPlannerUrl(build));
+  setPlannerLoading("wheel", true);
 }
 
 function parseWheelCode(value) {
@@ -3486,6 +3505,7 @@ function wireTabs() {
 
 function wireGlobalEvents() {
   document.querySelector("#wheelTemplateSelect").addEventListener("change", loadSelectedWheelTemplate);
+  document.querySelector("#wheelResetBtn").addEventListener("click", resetWheelPlanner);
   document.querySelector("#wheelImportBtn").addEventListener("click", importWheelFromInput);
   document.querySelector("#wheelImportInput").addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); importWheelFromInput(); } });
   document.querySelector("#wheelPresetLoad").addEventListener("click", () => { const build = builds[activeBuildKey]; if (build) loadSelectedWheelPreset(build); });
@@ -3550,8 +3570,10 @@ function wireGlobalEvents() {
       if (event.source === proficiencyFrame.contentWindow && event.data?.type === "tibiapal:proficiency-build" && !proficiencyFrame.dataset.pendingNav) { receivePlannerReply(build, "proficiency", event.data.payload); setPlannerLoading("proficiency", false); recomputeResultsIfNeeded(); }
     }
     if (event.source === wheelHydrateFrame.contentWindow && event.data?.type === "tibiapal:wheel-build" && !wheelHydrateFrame.dataset.pendingNav) {
+      const requestedUrl = wheelHydrateFrame.getAttribute("src");
       const target = finishHydration("wheel");
-      if (target) { withPreservedSaveState(target, () => receiveWheelBuild(target, event.data.payload)); recomputeResultsIfNeeded(); }
+      // The wheel may have been reset or replaced while this frame was loading.
+      if (target && requestedUrl === wheelPlannerUrl(target)) { withPreservedSaveState(target, () => receiveWheelBuild(target, event.data.payload)); recomputeResultsIfNeeded(); }
     }
     if (event.source === proficiencyHydrateFrame.contentWindow && event.data?.type === "tibiapal:proficiency-build" && !proficiencyHydrateFrame.dataset.pendingNav) {
       const target = finishHydration("proficiency");
