@@ -2609,7 +2609,7 @@ function setPlannerFrameSrc(frame, url) {
 }
 
 function initializePlannerFrames(build) {
-  setPlannerFrameSrc(document.querySelector("#wheelPlannerFrame"), plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261130-1", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code }));
+  setPlannerFrameSrc(document.querySelector("#wheelPlannerFrame"), plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261130-2", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code }));
   setPlannerFrameSrc(document.querySelector("#proficiencyPlannerFrame"), plannerUrl("/weapon-proficiency.html", { embed: "damage", v: "20261127-2", vocation: build.state.stats.vocation, build: build.state.proficiencyPlanner.token }));
 }
 
@@ -2620,7 +2620,7 @@ function initializePlannerFrames(build) {
 function hydratePlannerPerks(build) {
   const wheelCode = build.state.wheelPlanner.code;
   if (wheelCode && (!build.state.wheelPlanner.effects.length || /^(?:[KDPSM]0|TPW26_)/.test(wheelCode))) {
-    requestHydration("wheel", build.key, plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261130-1", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code }));
+    requestHydration("wheel", build.key, plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261130-2", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code }));
   }
   if (build.state.proficiencyPlanner.token && !build.state.proficiencyPlanner.effects.length) {
     requestHydration("proficiency", build.key, plannerUrl("/weapon-proficiency.html", { embed: "damage", v: "20261127-2", vocation: build.state.stats.vocation, build: build.state.proficiencyPlanner.token }));
@@ -2734,6 +2734,8 @@ function receivePlannerReply(build, name, payload) {
 // both leave the hydrate frame scoring at default grades and overwrite the grades of whichever
 // build the modal is holding.
 function syncWheelGrades(build, selector = "#wheelPlannerFrame") {
+  // Preview codes carry their own grades. Their migration remaps the old mod IDs.
+  if (build.state.wheelPlanner.code.startsWith("TPW26_")) return;
   document.querySelector(selector).contentWindow?.postMessage({
     type: "tibiapal:set-wheel-grades",
     grades: build.state.wheelPlanner.gemGrades,

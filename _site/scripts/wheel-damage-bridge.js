@@ -1,6 +1,7 @@
 (function () {
   const embedded = window.parent !== window;
   if (embedded) document.documentElement.classList.add("planner-embed");
+  const initialQuery = new URLSearchParams(window.location.search);
   const summaryIds = ["wod-dedication-perks", "wod-conviction-perks", "wod-revelation-perks", "wod-gem-perks"];
   const gradeLabels = ["I", "II", "III", "IV"];
   const supportedVocations = new Set(["knight", "paladin", "sorcerer", "druid", "monk"]);
@@ -15,8 +16,10 @@
   let publishTimer = null;
   let refreshTimer = null;
   let wheelModule = null;
-  let resolvePlannerReady;
-  const plannerReady = new Promise((resolve) => { resolvePlannerReady = resolve; });
+  let parentRequestedBuild = false;
+  const plannerReady = new Promise((resolve) => {
+    window.addEventListener("tibiapal:wheel-ready", resolve, { once: true });
+  });
 
   function listOf(vector) {
     return Array.from({ length: vector.size() }, (_, index) => vector.get(index));
@@ -62,7 +65,6 @@
         const result = original.apply(this, args);
         const corners = listOf(result);
         const rescored = rescoredCorners(this, corners);
-        resolvePlannerReady();
         if (rescored) result.delete?.();
         return rescored ? vectorOf(rescored) : result;
       });
@@ -291,8 +293,7 @@
     // Winter metadata has separate augment/non-augment tooltip records instead of
     // EffectInfoSummary. Keep the grade's effect wording but report the sum of all
     // copies: the damage calculator reads the number in this detail first.
-    return String(fallback).replace(/,\s*[-+]?\d+(?:\.\d+)?%\s+Momentum/gi, "")
-      .replace(/[-+]?\d+(?:\.\d+)?/, `${rounded > 0 ? "+" : ""}${rounded}`);
+    return String(fallback).replace(/[-+]?\d+(?:\.\d+)?/, `${rounded > 0 ? "+" : ""}${rounded}`);
   }
 
   function computedGemRows() {
@@ -320,12 +321,13 @@
         if (/Jumps to/i.test(effect)) {
           const targets = Number(String(effect).match(/Jumps to \+(\d+)/i)?.[1] ?? 0);
           const range = Number(String(effect).match(/Range increased by (\d+)/i)?.[1] ?? 0);
-          addAmount(rows, `${key}:targets`, `${name} Chain Targets`, String(targets), [effect]);
-          if (range) addAmount(rows, `${key}:range`, `${name} Range`, String(range), [effect]);
+          addAmount(rows, `${key}:targets`, `${name} Chain Targets`, String(targets));
+          if (range) addAmount(rows, `${key}:range`, `${name} Range`, String(range));
           return;
         }
-        addAmount(rows, key, name, effect, [effect], info);
-        const momentum = String(effect).match(/([-+]?\d+(?:\.\d+)?)%\s+Momentum/i);
+        const momentum = effect.match(/,\s*([-+]?\d+(?:\.\d+)?)%\s+Momentum/i);
+        const primaryEffect = momentum ? effect.slice(0, momentum.index) : effect;
+        addAmount(rows, key, name, primaryEffect, [primaryEffect], info);
         if (momentum) addAmount(rows, "supreme:momentum", "Momentum", `${momentum[1]}%`);
       });
     });
@@ -479,9 +481,10 @@
       if (url.href !== window.location.href) history.replaceState(null, "", url);
       return;
     }
+    if (!parentRequestedBuild) return;
     const rows = summaryRows();
     const code = document.querySelector("#wod-code")?.textContent?.trim() ?? "";
-    if (!code) return; // A parent can request a build before WASM finishes initializing.
+    if (!code) return;
     const payload = {
       code,
       vocation: vocation(),
@@ -553,14 +556,14 @@
   window.addEventListener("message", (event) => {
     if (!embedded || event.origin !== window.location.origin || event.source !== window.parent) return;
     if (event.data?.type === "tibiapal:request-wheel-build") {
-      // The hidden hydrate frame keeps only its first reply, so wait until Revelation Mastery can
-      // be re-scored at the build's grades rather than answering with grade IV stages.
+      // The hidden frame keeps its first reply. Wait for the native summary and grade strings.
       Promise.all([stringsReady, plannerReady]).then(() => {
+        parentRequestedBuild = true;
         renderGradeControls();
         publish();
       });
     }
-    if (event.data?.type === "tibiapal:set-vocation") setVocation(event.data.vocation);
+    if (event.data?.type === "tibiapal:set-vocation") plannerReady.then(() => setVocation(event.data.vocation));
     if (event.data?.type === "tibiapal:reset-wheel") resetWheel();
     if (event.data?.type === "tibiapal:import-wheel-code") importCode(event.data.code);
     if (event.data?.type === "tibiapal:set-wheel-grades") {
@@ -602,7 +605,8 @@
     document.addEventListener("change", (event) => {
       if (event.target.matches(".GemDropdown")) scheduleRefresh();
     });
-    setVocation(new URLSearchParams(window.location.search).get("vocation"));
+    await plannerReady;
+    if (!initialQuery.get("code") && !initialQuery.get("winter")) setVocation(initialQuery.get("vocation"));
     scheduleRefresh();
   });
 })();

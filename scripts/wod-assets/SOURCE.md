@@ -13,7 +13,8 @@ https://tibiawatch.com/wheel-planner-winter/r/20261130133334869/skillgrid.js.
 The engine and JSON are unmodified. `wheelofdestinyplanner.min.js` has small
 host patches: preserve TibiaPal URL parameters, expose a refresh hook for mod
 grades, accept old `TPW26_` preview links and `?winter=` URLs, and use official
-URLs for two chain tooltip icons missing from the mirror, plus grade-aware tooltip wording.
+URLs for two chain tooltip icons missing from the mirror, grade-aware tooltip wording,
+coordinate scaling for the responsive canvas, and a ready event after the first perk summary.
 `scripts/wheel-planner.js` migrates preview builds transactionally to official
 codes. Unsupported preview-only augments are omitted.
 

@@ -1,5 +1,5 @@
 // node --test _tests/wheel-winter.test.cjs
-const { test, before } = require("node:test");
+const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -8,13 +8,12 @@ const { upgradePreview, QUALITIES, VOCATIONS } = require("../scripts/wheel-plann
 const root = path.join(__dirname, "..");
 const strings = JSON.parse(fs.readFileSync(path.join(root, "data/wheel-planner/SkillwheelStringsJsonLibrary.json")));
 vm.runInThisContext(fs.readFileSync(path.join(root, "scripts/wod-assets/skillgrid.js"), "utf8"));
-let engine;
-before(async () => { engine = await createModule(); });
+const engineReady = createModule();
 function read(vector) {
   try { return Array.from({ length: vector.size() }, (_, index) => vector.get(index)); }
   finally { vector.delete?.(); }
 }
-function planner(t, module = engine, vocation = "Knight") {
+function planner(t, module, vocation = "Knight") {
   const result = new module.SkillwheelPlanner(module.EActiveVocation[vocation]);
   t.after(() => result.delete());
   return result;
@@ -30,15 +29,16 @@ function vessels(p) {
 function preview(data = {}) {
   return "TPW26_" + Buffer.from(JSON.stringify({ version: 1, vocation: "knight", points: "K0Y2AAgWkp3mDaiAEb-I8EAA", budget: null, gems: Array(8).fill(null), grades: {}, ...data })).toString("base64url");
 }
-test("the supplied official winter code imports and exports unchanged", t => {
-  const p = planner(t);
+test("the supplied official winter code imports and exports unchanged", async t => {
+  const p = planner(t, await engineReady);
   assert.equal(p.updateByCode("K1Y2AgDP7jAAA"), 1);
   assert.equal(p.getCode(), "K1Y2AgDP7jAAA");
   assert.equal(p.getSpentSkillPoints(), 0);
   assert.equal(vessels(p).length, 8);
 });
 for (const vocation of VOCATIONS) {
-  test(`${vocation}: native vessels, mastery slices and official code round trip`, t => {
+  test(`${vocation}: native vessels, mastery slices and official code round trip`, async t => {
+    const engine = await engineReady;
     const p = planner(t, engine, vocation[0].toUpperCase() + vocation.slice(1));
     const tiles = read(p.getSkillParameters());
     assert.equal(tiles.length, 36);
@@ -50,14 +50,15 @@ for (const vocation of VOCATIONS) {
     assert.equal(p.getVesselsDamageAndHealingBonus(), 8);
     assert.equal(p.getGridDamageAndHealingBonus(), 80);
     assert.equal(vessels(p).every(vessel => vessel.isUnlocked), true);
-    const code = p.getCode(), copy = planner(t);
+    const code = p.getCode(), copy = planner(t, engine);
     assert.equal(copy.updateByCode(code), 1);
     assert.equal(copy.getCode(), code);
     assert.equal(copy.getVocation(), p.getVocation());
   });
 }
-test("released knight layout includes the 75-point vessel and 150-point leech", t => {
-  const p = planner(t), tiles = read(p.getSkillParameters());
+test("released knight layout includes the 75-point vessel and 150-point leech", async t => {
+  const engine = await engineReady;
+  const p = planner(t, engine), tiles = read(p.getSkillParameters());
   const tile = key => tiles.find(tile => tile.id === engine.EGridTile[key]);
   assert.equal(tile("QTR3").mediumPerkCategory, engine.EMediumPerkCategory.GemVessel);
   assert.equal(tile("QTR3").maxSkillPoints, 75);
@@ -71,8 +72,9 @@ test("released knight layout includes the 75-point vessel and 150-point leech", 
   assert.equal(read(p.getCornerParameters())[0].currentSkillPoints, 250);
   assert.equal(read(p.getCornerParameters())[0].level, 1);
 });
-test("all eight gems persist in official codes; locked gems have no effects", t => {
-  const p = planner(t);
+test("all eight gems persist in official codes; locked gems have no effects", async t => {
+  const engine = await engineReady;
+  const p = planner(t, engine);
   for (let vessel = 0; vessel < 8; vessel++) {
     p.onModChange(1, 3, vessel);
     if (QUALITIES[vessel] >= 1) p.onModChange(2, 0, vessel);
@@ -80,14 +82,15 @@ test("all eight gems persist in official codes; locked gems have no effects", t 
   }
   assert.equal(read(p.getGemsSupremeModSummary()).length, 0);
   fill(p);
-  const code = p.getCode(), copy = planner(t);
+  const code = p.getCode(), copy = planner(t, engine);
   assert.equal(copy.updateByCode(code), 1);
   assert.equal(vessels(copy).filter(vessel => vessel.hasGem).length, 8);
   assert.equal(vessels(copy).filter(vessel => vessel.keySupremeMod === 94).length, 4);
   assert.ok(Math.abs(read(copy.getGemsSupremeModSummary()).find(mod => mod.id === 94).value - .6) < 1e-8);
 });
-test("old official codes use native migration; malformed codes preserve the build", t => {
-  const p = planner(t);
+test("old official codes use native migration; malformed codes preserve the build", async t => {
+  const engine = await engineReady;
+  const p = planner(t, engine);
   assert.equal(p.updateByCode("D0Y2AAgWkp3mDaiAEb-I8EAA"), 0);
   assert.equal(p.getVocation(), engine.EActiveVocation.Druid);
   assert.equal(p.getSpentSkillPoints(), 375);
@@ -95,8 +98,9 @@ test("old official codes use native migration; malformed codes preserve the buil
   assert.equal(p.updateByCode("broken code"), -1);
   assert.equal(p.getCode(), code);
 });
-test("preview migration preserves points, gems, mapped mod IDs, grades and budget", t => {
-  const p = planner(t), gems = Array(8).fill(null);
+test("preview migration preserves points, gems, mapped mod IDs, grades and budget", async t => {
+  const engine = await engineReady;
+  const p = planner(t, engine), gems = Array(8).fill(null);
   gems[2] = { mods: [3, 0, "new:0:1"] };
   gems[4] = { mods: [3, 0, "chain:chivalrous-challenge"] };
   const preferences = upgradePreview(engine, p, preview({ gems, grades: { "basic:3": 0, "supreme:new:0:1": 2, "supreme:chain:chivalrous-challenge": 3 }, budget: 800 }));
@@ -113,7 +117,7 @@ test("preview migration preserves points, gems, mapped mod IDs, grades and budge
 });
 
 // Exercise the bridge and native WASM together without a browser or DOM renderer.
-async function bridge(t) {
+async function bridge(t, { ready = true } = {}) {
   const module = await createModule(), listeners = {}, docListeners = {}, messages = [];
   let p;
   const parent = { postMessage: message => messages.push(message) };
@@ -136,13 +140,27 @@ async function bridge(t) {
   await window.createModule();
   p = planner(t, module);
   window.wodPlannerRefresh = () => { read(p.getCornerParameters()); vessels(p); return true; };
-  await listeners.DOMContentLoaded();
+  const domReady = listeners.DOMContentLoaded();
+  function signalReady() {
+    listeners["tibiapal:wheel-ready"]();
+    return domReady;
+  }
+  if (ready) await signalReady();
   async function message(type, data = {}) {
     listeners.message({ origin: location.origin, source: parent, data: { type, ...data } });
     await new Promise(resolve => setImmediate(resolve));
   }
-  return { p, module, message, messages, window };
+  return { p, module, message, messages, signalReady };
 }
+test("embedded build replies wait for the native perk summary", async t => {
+  const { p, message, messages, signalReady } = await bridge(t, { ready: false });
+  assert.match(p.getCode(), /^K1/);
+  await message("tibiapal:request-wheel-build");
+  assert.equal(messages.length, 0);
+  await signalReady();
+  assert.equal(messages.length, 1);
+  assert.equal(messages[0].payload.code, p.getCode());
+});
 test("bridge grades are independent; mastery includes the filled slice's bonus", async t => {
   const { p, module: m, message, messages } = await bridge(t);
   for (const key of ["QTL0", "QTL3", "QBR0", "QTR0", "QTR3"]) p.fillSkill(m.EGridTile[key]);
@@ -172,6 +190,36 @@ test("bridge reports every active winter gem with released Shield Slam values", 
   const effect = messages.at(-1).payload.effects.find(row => row.name === "Augmented Shield Slam");
   assert.equal(effect.value, "+60%");
   assert.deepEqual(Array.from(effect.details), ["+60% Base Damage"]);
+});
+test("bridge reports cooldown seconds, Momentum, chain targets and range separately", async t => {
+  const { p, message, messages } = await bridge(t);
+  fill(p);
+  for (const vessel of [2, 4, 6, 7]) {
+    p.onModChange(1, 3, vessel);
+    p.onModChange(2, 0, vessel);
+    p.onModChange(3, vessel < 6 ? 7 : 97, vessel);
+  }
+  await message("tibiapal:set-wheel-grades", { grades: { "supreme:7": 3, "supreme:97": 2 } });
+  await message("tibiapal:request-wheel-build");
+  const effects = messages.at(-1).payload.effects;
+  const row = name => effects.find(effect => effect.name === name);
+  assert.equal(row("Augmented Executioner's Throw").value, "-4s");
+  assert.equal(row("Momentum").value, "+2%");
+  assert.equal(row("Augmented Chivalrous Challenge Chain Targets").value, "+2");
+  assert.equal(row("Augmented Chivalrous Challenge Range").value, "+4");
+  assert.equal(row("Augmented Chivalrous Challenge Chain Targets").details.length, 0);
+});
+test("the native hit test selects the same slices when the canvas is resized", () => {
+  const source = fs.readFileSync(path.join(root, "scripts/wod-assets/wheelofdestinyplanner.min.js"), "utf8");
+  const instrumented = source.replace("function Tn(e){", "return (canvas, event) => { g = canvas; return vn(Tn(event)); };function Tn(e){");
+  const sliceAt = vm.runInNewContext(`${instrumented}\nrunWodPlanner()`);
+  for (const [width, height] of [[522, 522], [320, 320], [640, 640], [640, 420]]) {
+    const rect = { left: 360, top: -30, width, height };
+    const canvas = { width: 522, height: 522, getBoundingClientRect: () => rect };
+    for (const [x, y, slice] of [[240, 240, "QTL0"], [328, 185, "QTR3"], [180, 365, "QBL4"], [415, 410, "QBR8"]]) {
+      assert.equal(sliceAt(canvas, { clientX: rect.left + x * width / 522, clientY: rect.top + y * height / 522 }), slice);
+    }
+  }
 });
 test("default and former preview URLs load the same released planner and matching atlas", () => {
   for (const name of ["wheel-planner.html", "wheel-planner-winter.html"]) {
@@ -214,4 +262,18 @@ test("damage calculator accepts longer winter codes and old preview links", () =
   const code = preview();
   assert.equal(parse(`https://tibiapal.com/wheel-planner-winter?winter=${code}`), code);
   assert.equal(parse("https://www.tibia.com/community/?subtopic=wheelofdestinyplanner&code=K1Y2AgDP7jAAA"), "K1Y2AgDP7jAAA");
+});
+test("damage calculator lets preview migration restore its embedded grades", () => {
+  const source = fs.readFileSync(path.join(root, "damage-calculator/app.js"), "utf8");
+  const start = source.indexOf("function syncWheelGrades("), end = source.indexOf("function syncPlannerVocation(", start);
+  const messages = [];
+  const sync = vm.runInNewContext(source.slice(start, end) + "syncWheelGrades", {
+    document: { querySelector: () => ({ contentWindow: { postMessage: message => messages.push(message) } }) },
+    window: { location: { origin: "https://tibiapal.com" } },
+  });
+  const gemGrades = { "supreme:94": 1 };
+  sync({ state: { wheelPlanner: { code: preview(), gemGrades: {} } } });
+  assert.equal(messages.length, 0);
+  sync({ state: { wheelPlanner: { code: "K1Y2AgDP7jAAA", gemGrades } } });
+  assert.equal(messages[0].grades, gemGrades);
 });
