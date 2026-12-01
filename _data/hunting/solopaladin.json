@@ -578,7 +578,7 @@
     },
     {
         "level":  "200+",
-        "place":  "Rattica Outskirts",
+        "place":  "Rattica -5",
         "raw_exp":  "-",
         "loot":  "-",
         "link":  "https://youtu.be/",
@@ -586,15 +586,7 @@
     },
     {
         "level":  "200+",
-        "place":  "Rattica Warrens",
-        "raw_exp":  "-",
-        "loot":  "-",
-        "link":  "https://youtu.be/",
-        "runes":  "Diamond Arrows, Ethereal"
-    },
-    {
-        "level":  "200+",
-        "place":  "Rattica Underbelly",
+        "place":  "Rattica -7",
         "raw_exp":  "-",
         "loot":  "-",
         "link":  "https://youtu.be/",

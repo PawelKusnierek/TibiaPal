@@ -393,7 +393,7 @@
     },
     {
         "level":  "200+",
-        "place":  "Rattica Outskirts",
+        "place":  "Rattica -5",
         "raw_exp":  "-",
         "loot":  "-",
         "link":  "https://youtu.be/",
@@ -401,15 +401,7 @@
     },
     {
         "level":  "200+",
-        "place":  "Rattica Warrens",
-        "raw_exp":  "-",
-        "loot":  "-",
-        "link":  "https://youtu.be/",
-        "weapon_type":  "Earth, Physical"
-    },
-    {
-        "level":  "200+",
-        "place":  "Rattica Underbelly",
+        "place":  "Rattica -7",
         "raw_exp":  "-",
         "loot":  "-",
         "link":  "https://youtu.be/",
@@ -706,16 +698,16 @@
     {
         "level":  "300+",
         "place":  "Roshamuul Mines",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "4.5kk",
+        "loot":  "1.0kk",
         "weapon_type":  "Energy",
         "link":  "https://youtu.be/"
     },
     {
         "level":  "300+",
         "place":  "Roshamuul West",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "4.8kk",
+        "loot":  "1.4kk",
         "weapon_type":  "Physical, Ice",
         "link":  "https://youtu.be/"
     },
@@ -794,8 +786,8 @@
     {
         "level":  "300+",
         "place":  "Summer Court",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "5.4kk",
+        "loot":  "1.3kk",
         "weapon_type":  "Ice",
         "link":  "https://youtu.be/"
     },
@@ -834,8 +826,8 @@
     {
         "level":  "300+",
         "place":  "Oramond Catacombs",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "4.3kk",
+        "loot":  "600k",
         "weapon_type":  "Physical",
         "link":  "https://youtu.be/"
     },
