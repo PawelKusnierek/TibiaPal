@@ -151,3 +151,324 @@
 
 .rune-physical
     color: #ffffff
+
+// Hunting Places refresh; scoped to keep the archived guide unchanged.
+.hunting-places
+    color: #e7f2ff
+    font: 12px/1.5 Verdana, Arial, sans-serif
+    text-align: left
+    min-width: 0
+
+.hunting-places *, .hunting-places *::before, .hunting-places *::after
+    box-sizing: border-box
+
+.hunting-places [hidden]
+    display: none !important
+
+.hunting-places p
+    display: block
+    margin: 0
+
+.hunting-places .hp-header
+    display: flex
+    justify-content: space-between
+    align-items: flex-start
+    flex-wrap: wrap
+    gap: 12px
+    margin-bottom: 16px
+
+.hunting-places .hp-header h1
+    margin: 0 0 6px
+    color: #e7f2ff
+    font: bold 22px/1.3 Georgia, serif
+
+.hunting-places .hp-header p
+    max-width: 620px
+    color: #9bb4ce
+
+.hunting-places .hp-header-actions
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 8px
+
+.hunting-places #hunting_share_status
+    color: #9bb4ce
+    font-size: 11px
+
+.hunting-places .hp-update
+    padding: 5px 8px
+    border: 1px solid #315f91
+    background: #0c2848
+    color: #9bb4ce
+    font-size: 10px
+
+.hunting-places .hp-notes
+    margin-bottom: 20px
+    border: 1px solid #234a71
+    background: #0a1a31
+    color: #9bb4ce
+    font-size: 11px
+
+.hunting-places .hp-notes summary
+    min-height: 44px
+    padding: 12px
+    color: #cbd4ff
+    cursor: pointer
+
+.hunting-places .hp-notes > div
+    padding: 0 12px 12px
+
+.hunting-places .hp-notes p + p
+    margin-top: 8px
+
+.hunting-places .hp-tabs
+    display: grid
+    grid-template-columns: repeat(6, minmax(0, 1fr))
+    gap: 6px
+    margin-bottom: 16px
+    overflow: visible
+
+.hunting-places .hp-tabs button
+    float: none
+    width: auto
+    min-width: 0
+    min-height: 44px
+    padding: 10px 6px
+    border: 1px solid #315f91
+    border-radius: 3px
+    background: #0b1b32
+    color: #9bb4ce
+    font: bold 12px/1.4 Verdana, Arial, sans-serif
+    transition: none
+
+.hunting-places .hp-tabs button:hover
+    background: #173b61
+    color: #e7f2ff
+
+.hunting-places .hp-tabs button.active
+    width: auto
+    border-color: #6f9ae4
+    background: linear-gradient(#1c4b9b, #0c2848)
+    color: #ffffff
+    box-shadow: inset 0 -2px 0 #6f9ae4
+
+.hunting-places .tabcontent
+    padding-top: 0
+
+.hunting-places .hp-panel
+    min-width: 0
+    border: 1px solid #315f91
+    background: #071326
+
+.hunting-places .hp-filters
+    margin-bottom: 18px
+
+.hunting-places .hp-caption
+    display: flex
+    align-items: center
+    justify-content: space-between
+    flex-wrap: wrap
+    gap: 8px
+    min-height: 42px
+    padding: 8px 12px
+    border-bottom: 1px solid #315f91
+    background: linear-gradient(#16375f, #0b203b)
+
+.hunting-places .hp-caption h2
+    margin: 0
+    color: #eef6ff
+    font: bold 11px/1.4 Verdana, Arial, sans-serif
+    letter-spacing: 1px
+    text-transform: uppercase
+
+.hunting-places .hp-caption > span
+    color: #9bb4ce
+    font-size: 11px
+    font-variant-numeric: tabular-nums
+
+.hunting-places .hp-filter-body
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    align-items: start
+    gap: 16px
+    padding: 16px
+    background: #0a1a31
+
+.hunting-places .hp-field
+    display: flex
+    flex-direction: column
+    min-width: 0
+    gap: 7px
+
+.hunting-places .hp-field label
+    color: #cbd4ff
+    font-size: 11px
+    font-weight: bold
+
+.hunting-places .hp-field input, .hunting-places .hp-field select
+    width: 100%
+    max-width: 100%
+    min-width: 0
+    min-height: 44px
+    padding: 10px 12px
+    border: 1px solid #315f91
+    border-radius: 3px
+    background: #061021
+    color: #e7f2ff
+    font: 13px/1.4 Verdana, Arial, sans-serif
+    color-scheme: dark
+
+.hunting-places .hp-field input::placeholder
+    color: #819ab4
+
+.hunting-places .hp-field small, .hunting-places .hp-checkbox small
+    display: block
+    color: #9bb4ce
+    font-size: 10px
+    font-weight: normal
+
+.hunting-places .hp-checkbox
+    display: flex
+    align-items: center
+    gap: 10px
+    min-height: 44px
+    padding-top: 21px
+    color: #cbd4ff
+    cursor: pointer
+
+.hunting-places .hp-checkbox input
+    flex: 0 0 18px
+    width: 18px
+    height: 18px
+    margin: 0
+    accent-color: #6f9ae4
+
+.hunting-places .hp-reset, .hunting-places .hp-empty button
+    min-height: 32px
+    padding: 6px 10px
+    border: 1px solid #315f91
+    border-radius: 3px
+    background: #061021
+    color: #cbd4ff
+    font: 11px/1.4 Verdana, Arial, sans-serif
+    cursor: pointer
+
+.hunting-places .hp-reset:hover, .hunting-places .hp-empty button:hover
+    background: #173b61
+
+.hunting-places button:focus-visible, .hunting-places input:focus-visible, .hunting-places select:focus-visible, .hunting-places summary:focus-visible, .hunting-places .hp-table-scroll:focus-visible
+    outline: 2px solid #6f9ae4
+    outline-offset: 2px
+
+.hunting-places .hp-table-scroll
+    max-width: 100%
+    overflow-x: auto
+    scrollbar-color: #315f91 #061021
+
+.hunting-places .hunting_table
+    display: table
+    width: 100%
+    min-width: 640px
+    margin: 0
+    border-collapse: collapse
+    table-layout: auto
+    font-size: 12px
+
+.hunting-places .hunting_table th
+    width: auto
+    padding: 12px 14px
+    border-bottom: 1px solid #315f91
+    background: #0c2848
+    color: #9bb4ce
+    font-size: 10px
+    font-weight: bold
+    text-align: left
+    white-space: nowrap
+
+.hunting-places .hunting_table th.sortable-header
+    padding-right: 25px
+
+.hunting-places .hunting_table th.sortable-header:hover
+    background: #173b61
+
+.hunting-places .sortable-header::after
+    color: #9bb4ce
+    font-size: 10px
+
+.hunting-places .hp-sort
+    display: block
+    width: 100%
+    padding: 0
+    border: 0
+    background: transparent
+    color: inherit
+    font: inherit
+    text-align: inherit
+    cursor: pointer
+
+.hunting-places .hunting_table td
+    padding: 12px 14px
+    border-bottom: 1px solid #173b61
+    vertical-align: middle
+    line-height: 1.5
+
+.hunting-places .hunting_table tr:nth-child(even)
+    background: #0a1a31
+
+.hunting-places .hunting_table tr:hover td
+    background: #102744
+
+.hunting-places .hunting_table td:first-child
+    color: #cbd4ff
+    font-size: 11px
+    font-weight: bold
+    white-space: nowrap
+
+.hunting-places .hunting_table td:nth-child(2)
+    min-width: 190px
+    width: 40%
+    font-weight: bold
+
+.hunting-places .hunting_table td:nth-child(2) a
+    color: #e7f2ff
+    text-decoration-color: #315f91
+    text-underline-offset: 3px
+
+.hunting-places .hunting_table td:nth-child(2) a:hover
+    color: #6f9ae4
+
+.hunting-places .hunting_table td:nth-child(3), .hunting-places .hunting_table td:nth-child(4)
+    font-variant-numeric: tabular-nums
+    white-space: nowrap
+
+.hunting-places .hunting_table td:nth-child(5)
+    min-width: 140px
+    font-size: 11px
+
+.hunting-places .hp-empty
+    padding: 28px 16px
+    text-align: center
+    color: #cbd4ff
+
+.hunting-places .hp-empty p
+    margin: 8px 0 16px
+    color: #9bb4ce
+
+@media (max-width: 768px)
+    .hunting-places .hp-tabs
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+
+    .hunting-places .hp-filter-body
+        grid-template-columns: minmax(0, 1fr)
+        gap: 12px
+        padding: 12px
+
+    .hunting-places .hp-field input, .hunting-places .hp-field select
+        font-size: 16px
+
+    .hunting-places .hp-checkbox
+        padding-top: 0
+
+    .hunting-places .hp-reset, .hunting-places .hp-empty button
+        min-height: 44px

@@ -322,3 +322,16 @@ function find_skill_level_from_points(skill_constant, vocation_constant, total_p
   
   return skill;
 }
+
+// Keep the redesigned mode controls in sync with the shared hash-aware tab handler.
+document.addEventListener('DOMContentLoaded', () => {
+  const calculator = document.querySelector('.exercise-calculator');
+  if (!calculator) return;
+  function updateExerciseTabs() {
+    calculator.querySelectorAll('.tablinks').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+    });
+  }
+  calculator.querySelector('.exc-tabs').addEventListener('click', updateExerciseTabs);
+  setTimeout(updateExerciseTabs, 0);
+});

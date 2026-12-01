@@ -5,8 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
   //comment out below to disable kick embed - without the check it will never be visible/active
   check_livestream();
 
-  // Keep the mobile nav drawer aligned with the sticky toggle button as the
-  // user scrolls past the top ad (or resizes across the mobile breakpoint).
+  initialize_mobile_navigation();
+  // Follow the header while the top ad scrolls away or the viewport changes.
   window.addEventListener('scroll', sync_sidebar_position, { passive: true });
   window.addEventListener('resize', sync_sidebar_position);
 });
@@ -134,36 +134,104 @@ function enable_tablinks() {
 
 function sync_sidebar_position() {
   var sidebar = document.getElementById('left-sidebar');
-  var toggle = document.querySelector('.nav-toggle');
-  if (!sidebar || !toggle) return;
+  var header = document.querySelector('.mobile-header');
+  if (!sidebar || !header) return;
 
   // Desktop layout positions these elements itself - don't fight it with inline styles
   if (window.innerWidth > 768) {
+    closeNavigation();
     sidebar.style.top = '';
     sidebar.style.height = '';
+    sidebar.inert = false;
     return;
   }
 
-  // .nav-toggle is sticky, so its on-screen position depends on scroll (below
-  // the mobile top ad while it's still in view, pinned to 0 once scrolled past).
-  // Mirror that live position so the opened drawer never overlaps the toggle.
-  var bottom = toggle.getBoundingClientRect().bottom;
-  sidebar.style.top = bottom + 'px';
-  sidebar.style.height = 'calc(100vh - ' + bottom + 'px)';
+  var top = Math.max(0, header.getBoundingClientRect().bottom) + 8;
+  sidebar.style.top = top + 'px';
+  sidebar.style.height = 'max(0px, calc(100dvh - ' + (top + 12) + 'px))';
+  sidebar.inert = !sidebar.classList.contains('expanded');
+}
+
+function closeNavigation(restoreFocus = false) {
+  var sidebar = document.getElementById('left-sidebar');
+  var toggle = document.querySelector('.nav-toggle');
+  var backdrop = document.querySelector('.nav-backdrop');
+  if (!sidebar || !toggle || !backdrop) return;
+
+  sidebar.classList.remove('expanded');
+  sidebar.inert = window.innerWidth <= 768;
+  document.body.classList.remove('mobile-nav-open');
+  backdrop.hidden = true;
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.querySelector('.nav-toggle__label').textContent = 'Menu';
+  toggle.querySelector('.nav-toggle__icon').textContent = '☰';
+  if (restoreFocus) toggle.focus({ preventScroll: true });
 }
 
 function toggleNavigation() {
   var sidebar = document.getElementById('left-sidebar');
   var toggle = document.querySelector('.nav-toggle');
-
-  sync_sidebar_position();
-
+  if (!sidebar || !toggle || window.innerWidth > 768) return;
   if (sidebar.classList.contains('expanded')) {
-    sidebar.classList.remove('expanded');
-    toggle.textContent = '☰ Menu';
-  } else {
-    sidebar.classList.add('expanded');
-    toggle.textContent = '✕ Close';
+    closeNavigation(true);
+    return;
+  }
+
+  // Bring the compact header to the top before locking the page underneath.
+  document.querySelector('.mobile-header').scrollIntoView({ block: 'start' });
+  sidebar.classList.add('expanded');
+  sidebar.inert = false;
+  document.querySelector('.nav-backdrop').hidden = false;
+  document.body.classList.add('mobile-nav-open');
+  toggle.setAttribute('aria-expanded', 'true');
+  toggle.querySelector('.nav-toggle__label').textContent = 'Close';
+  toggle.querySelector('.nav-toggle__icon').textContent = '×';
+  sync_sidebar_position();
+  var currentLink = sidebar.querySelector('.active a') || sidebar.querySelector('a');
+  if (currentLink) {
+    currentLink.focus({ preventScroll: true });
+    currentLink.scrollIntoView({ block: 'nearest' });
+  }
+}
+
+function initialize_mobile_navigation() {
+  var sidebar = document.getElementById('left-sidebar');
+  var toggle = document.querySelector('.nav-toggle');
+  var backdrop = document.querySelector('.nav-backdrop');
+  if (!sidebar || !toggle || !backdrop) return;
+
+  backdrop.addEventListener('click', () => closeNavigation(true));
+  sidebar.addEventListener('click', event => {
+    if (window.innerWidth <= 768 && event.target.closest('a')) closeNavigation(true);
+  });
+  document.addEventListener('keydown', event => {
+    if (window.innerWidth > 768 || !sidebar.classList.contains('expanded')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeNavigation(true);
+    } else if (event.key === 'Tab') {
+      var links = Array.from(sidebar.querySelectorAll('a[href]'));
+      var first = links[0] || toggle;
+      var last = links[links.length - 1] || toggle;
+      // Keep keyboard focus in the drawer and its close button while open.
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        toggle.focus();
+      } else if (event.shiftKey && document.activeElement === toggle) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        toggle.focus();
+      } else if (!event.shiftKey && document.activeElement === toggle) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+  sync_sidebar_position();
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', sync_sidebar_position);
   }
 }
 

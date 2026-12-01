@@ -1,0 +1,31 @@
+<section class="hp-panel hp-results" aria-labelledby="hunting_heading_{{ include.vocation }}">
+    <div class="hp-caption">
+        <h2 id="hunting_heading_{{ include.vocation }}">{{ include.title }} hunting places</h2>
+        <span id="hunting_count_{{ include.vocation }}" role="status">{{ site.data.hunting[include.key] | size }} hunting places</span>
+    </div>
+    <div class="hp-table-scroll" id="hunting_wrap_{{ include.vocation }}" role="region" aria-labelledby="hunting_heading_{{ include.vocation }}" tabindex="0">
+        <table id="hunting_table_{{ include.vocation }}" class="hunting_table">
+            <tr>
+                <th scope="col" class="level_row"><button type="button" class="hp-sort">Level</button></th>
+                <th scope="col" class="place_row">Hunting place</th>
+                <th scope="col" class="exp_row"><button type="button" class="hp-sort">Raw exp</button></th>
+                <th scope="col" class="loot_row"><button type="button" class="hp-sort">Loot</button></th>
+                {% if include.field %}<th scope="col" class="hp-recommendation">{{ include.column }}</th>{% endif %}
+            </tr>
+            {% for hunt in site.data.hunting[include.key] %}
+            <tr>
+                <td>{{ hunt.level }}</td>
+                <td>{% if hunt.link != 'https://youtu.be/' and hunt.link != '' %}<a href="{{ hunt.link }}" target="_blank" rel="noopener">{{ hunt.place | escape }}</a>{% else %}{{ hunt.place | escape }}{% endif %}</td>
+                <td>{{ hunt.raw_exp }}</td>
+                <td>{{ hunt.loot }}</td>
+                {% if include.field %}<td>{{ hunt[include.field] }}</td>{% endif %}
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    <div class="hp-empty" id="hunting_empty_{{ include.vocation }}" hidden>
+        <strong>No hunting places match your filters.</strong>
+        <p>Try adjusting your level or setup.</p>
+        <button type="button" onclick="reset_hunting_filters('{{ include.vocation }}')">Clear filters</button>
+    </div>
+</section>

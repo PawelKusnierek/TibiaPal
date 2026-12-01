@@ -1,3 +1,21 @@
+// Keep each player's accent consistent across transfers, damage and the supporting forms.
+var loot_split_player_colors = new Map();
+function loot_split_player_color(name) {
+    var palette = ['#8fc7ff', '#e7b6ff', '#9dd5ba', '#ffd28c', '#ffb5c5', '#a8d7e8', '#d4c2ff', '#d6df9a', '#ffb98d', '#a8c4ff', '#9de3d5', '#f3c9e8'];
+    if (!loot_split_player_colors.has(name)) {
+        var index = loot_split_player_colors.size;
+        loot_split_player_colors.set(name, palette[index] || 'hsl(' + ((index * 137.508) % 360).toFixed(2) + ', 70%, 78%)');
+    }
+    return loot_split_player_colors.get(name);
+}
+
+function loot_split_player_markup(name) {
+    var escaped = String(name).replace(/[&<>"']/g, function (character) {
+        return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[character];
+    });
+    return '<strong class="tls-player-name" style="--tls-player-color: ' + loot_split_player_color(name) + '">' + escaped + '</strong>';
+}
+
 function initial_submit() {
     // Migrate old history format to new format before processing
     migrate_old_history_format();
@@ -65,9 +83,11 @@ function preplootsplit() {
         }
     }
 
+    remove_tibialootsplit_html();
+
     //getting the raw analyser data and storing the original for history
     original_analyser_data = form.analyserData.value;
-    analyser_data = form.analyserData.value.replace(" (Leader)", "");
+    analyser_data = form.analyserData.value.replace(/\s+/g, " ").trim().replace(" (Leader)", "");
 
     // Parsing the data from the log to find out profit per person and the balance of each player
     session_date = find_session_date(analyser_data);
@@ -111,7 +131,7 @@ function regularlootsplit() {
 function prepare_remove_players_lootsplit() {
     // Store the original analyser data for history
     original_analyser_data = form.analyserData.value;
-    analyser_data = form.analyserData.value.replace(" (Leader)", "");
+    analyser_data = form.analyserData.value.replace(/\s+/g, " ").trim().replace(" (Leader)", "");
 
     //remove all other content
     remove_tibialootsplit_html();
@@ -166,11 +186,9 @@ function calculate_remove_players_click() {
     document.getElementById("list-remove-players").innerHTML = "";
     calculate_button = document.getElementById("submitremoveplayers");
     calculate_button.style.display = "none";
+    set_loot_split_panel("tls-players-panel", false);
 
     // Final update back to the site
-    var results = document.createElement("div");
-    results.setAttribute("id", "results");
-    main_content.appendChild(results);
 
     update_the_html(
         who_to_pay_and_how_much,
@@ -185,8 +203,9 @@ function calculate_remove_players_click() {
 
 function extra_expenses_click() {
     remove_tibialootsplit_html();
-    document.getElementById("extra-container").style.display = "block";
-    document.getElementById("extra-expense-table").style.display = "initial";
+    set_loot_split_panel("tls-expenses-panel", true);
+    document.getElementById("extra-container").style.display = "flex";
+    document.getElementById("extra-expense-table").style.display = "table";
 
     for (i = 0; i < players_and_their_balance.length; i++) {
         player_name = players_and_their_balance[i].name;
@@ -197,19 +216,25 @@ function extra_expenses_click() {
 
         var thirdCell = newRow.insertCell(0);
         var thirdCellTextBox = document.createElement("input");
-        thirdCellTextBox.type = "text";
+        thirdCellTextBox.type = "number";
+        thirdCellTextBox.min = "0";
+        thirdCellTextBox.setAttribute("aria-label", player_name + " extra gold expense in k");
         thirdCellTextBox.name = "Text1";
         thirdCellTextBox.id = "goldExpense" + i;
         thirdCell.appendChild(thirdCellTextBox);
         var secondCell = newRow.insertCell(0);
         var secondCellTextBox = document.createElement("input");
-        secondCellTextBox.type = "text";
+        secondCellTextBox.type = "number";
+        secondCellTextBox.min = "0";
+        secondCellTextBox.setAttribute("aria-label", player_name + " extra Tibia Coin expense");
         secondCellTextBox.name = "Text1";
         secondCellTextBox.id = "TCexpense" + i;
         secondCell.appendChild(secondCellTextBox);
         var firstCell = newRow.insertCell(0);
         var firstCellText = document.createTextNode(player_name);
         firstCell.id = i;
+        firstCell.className = "tls-player-name";
+        firstCell.setAttribute("style", "--tls-player-color: " + loot_split_player_color(player_name));
         firstCell.appendChild(firstCellText);
     }
 }
@@ -239,9 +264,6 @@ function calculate_extra_expenses_click() {
     );
 
     // Final update back to the site
-    var results = document.createElement("div");
-    results.setAttribute("id", "results");
-    main_content.appendChild(results);
 
     // Remove the extra expenses form before updating HTML
     remove_old_html();
@@ -487,12 +509,16 @@ function update_the_html(
     copy_button_array = [];
     var discord_output = [];
     resultsContent = document.getElementById("results");
+    resultsContent.innerHTML = "";
+    set_loot_split_panel("tls-results-panel", true);
 
     for (let i = 0; i < who_to_pay_and_how_much.length; i++) {
         var amount = who_to_pay_and_how_much[i]["amount"];
         var gp_amount = Math.round(amount);
         var payer_name = who_to_pay_and_how_much[i]["name"];
         var payee_name = who_to_pay_and_how_much[i]["to_who"];
+        var payer_html = loot_split_player_markup(payer_name);
+        var payee_html = loot_split_player_markup(payee_name);
         
         var copy_payee_name = payee_name
 
@@ -501,12 +527,12 @@ function update_the_html(
             console.log(payee_name)
             copy_payee_name = copy_payee_name.replace("'","*")
         }
-        var copy_button = `<button type="button" onClick='copy_to_clipboard("transfer ${gp_amount} to ${copy_payee_name}", "${copy_payee_name}")';>Copy</button>`;
+        var copy_button = `<button type="button" onclick='copy_to_clipboard("transfer ${gp_amount} to ${copy_payee_name}", "${copy_payee_name}")'>Copy transfer</button>`;
 
         if (amount != 0) {
             if (amount > 1000000) {
                 amount = (amount / 1000000).toFixed(2);
-                transfer_message = `<b> ${payer_name} </b> to pay <b> ${amount}kk </b> to <b>${payee_name} </b> (Bank: <b> transfer ${gp_amount} to ${payee_name}</b>)`;
+                transfer_message = `${payer_html} to pay <b> ${amount}kk </b> to ${payee_html} (Bank: <b> transfer ${gp_amount} to ${payee_html}</b>)`;
                 transfer_array.push(transfer_message);
                 copy_button_array.push(`${copy_button}`);
                 discord_output.push(
@@ -522,7 +548,7 @@ function update_the_html(
                 );
             } else if (amount > 1000) {
                 amount = Math.round(amount / 1000);
-                transfer_message = `<b> ${payer_name} </b> to pay <b> ${amount}k </b> to <b>${payee_name} </b> (Bank: <b> transfer ${gp_amount} to ${payee_name}</b>)`;
+                transfer_message = `${payer_html} to pay <b> ${amount}k </b> to ${payee_html} (Bank: <b> transfer ${gp_amount} to ${payee_html}</b>)`;
                 transfer_array.push(transfer_message);
                 copy_button_array.push(`${copy_button}`);
                 discord_output.push(
@@ -537,7 +563,7 @@ function update_the_html(
                     payee_name
                 );
             } else {
-                transfer_message = `<b> ${payer_name} </b> to pay <b> ${gp_amount} gp </b> to <b>${payee_name} </b> (Bank: <b> transfer  ${gp_amount} to ${payee_name} </b>)`;
+                transfer_message = `${payer_html} to pay <b> ${gp_amount} gp </b> to ${payee_html} (Bank: <b> transfer  ${gp_amount} to ${payee_html} </b>)`;
                 transfer_array.push(transfer_message);
                 copy_button_array.push(`${copy_button}`);
                 discord_output.push(
@@ -559,18 +585,15 @@ function update_the_html(
     //    document.getElementById("footer").style.display = "none"
     //}
 
-    resultsContent.innerHTML = resultsContent.innerHTML + "<h3>Results:</h3>";
+    resultsContent.innerHTML = "<h3>Transfers</h3>";
+    if (transfer_array.length === 0) resultsContent.innerHTML += "<p>No transfers needed. The loot is already balanced.</p>";
 
     for (let j = 0; j < transfer_array.length; j++) {
         resultsContent.innerHTML =
-            resultsContent.innerHTML + "<p>" + transfer_array[j] + "</p>";
-        resultsContent.innerHTML =
-            resultsContent.innerHTML +
+            resultsContent.innerHTML + '<div class="tls-transfer"><p>' + transfer_array[j] + "</p>" +
             '<div class="copy_button_div">' +
             copy_button_array[j] +
-            "</div>";
-        resultsContent.innerHTML =
-            resultsContent.innerHTML + '<div class="block_element"></div>';
+            "</div></div>";
     }
 
     let profit = false;
@@ -634,7 +657,7 @@ function update_the_html(
             
             if (damageBreakdown && damageBreakdown.length > 0) {
                 damageBreakdownFormatted = damageBreakdown.map(player => 
-                    `${player.name} - <b>${player.percentage}%</b>`
+                    `${loot_split_player_markup(player.name)} - <b>${player.percentage}%</b>`
                 ).join(", ");
             }
         } catch (error) {
@@ -759,7 +782,7 @@ function update_the_html(
 
     resultsContent.innerHTML =
         resultsContent.innerHTML +
-        `<button type="button" id="copy-all-button" onClick='copy_whole_log()';>Copy all to Discord!</button><br><br>`;
+        `<button type="button" id="copy-all-button" onclick='copy_whole_log()'>Copy summary for Discord</button>`;
     //resultsContent.style.border = "1px #0c0c0ce7 dotted"
     //resultsContent.style.borderRadius = "5px"
     //resultsContent.style.backgroundColor = "#272727e7"
@@ -836,52 +859,42 @@ function copy_whole_log() {
         activeSheets[i].disabled = false;
 }
 
+function set_loot_split_panel(id, visible) {
+    var panel = document.getElementById(id);
+    if (panel) panel.hidden = !visible;
+}
+
+function clear_loot_split_rows(id) {
+    var table = document.getElementById(id);
+    while (table.rows.length > 1) table.deleteRow(1);
+}
+
 function remove_tibialootsplit_html() {
-    main_content = document.getElementById("main-content");
-
-    extraExpensesDiv = document.getElementById("extra-expenses-div");
-    extraExpensesDiv.innerHTML = "";
-
+    ["tls-results-panel", "tls-expenses-panel", "tls-players-panel", "tls-history-panel"].forEach(function (id) {
+        set_loot_split_panel(id, false);
+    });
     resultsContent = document.getElementById("results");
     resultsContent.innerHTML = "";
-    //main_content.removeChild(resultsContent);
+    document.getElementById("extra-expenses-div").innerHTML = "";
+    document.getElementById("list-remove-players").innerHTML = "";
+    document.getElementById("submitremoveplayers").style.display = "none";
+    document.getElementById("extra-container").style.display = "none";
+    document.getElementById("extra-expense-table").style.display = "none";
+    clear_loot_split_rows("extra-expense-table");
+    clear_loot_split_rows("tibialootsplit-history-table");
+}
 
-    form = document.getElementById("tibialootsplitform");
-    form.innerHTML = "";
-
-    image = document.getElementById("analyser_image");
-    main_content.removeChild(image);
-
-    list = document.getElementById("instruction-list");
-    list.innerHTML = "";
-
-    howtouse = document.getElementById("howtouse");
-    howtouse.innerHTML = "";
-
-    main_content.removeChild(howtouse);
-    main_content.removeChild(list);
+function reset_tibialootsplit() {
+    remove_tibialootsplit_html();
+    document.getElementById("tibialootsplitform").reset();
+    document.getElementById("analyserData").focus();
 }
 
 function remove_old_html() {
-    main_content = document.getElementById("main-content");
-    
-    // Remove extra expenses div
-    extraExpensesDiv = document.getElementById("extra-expenses-div");
-    if (extraExpensesDiv) {
-        extraExpensesDiv.innerHTML = "";
-    }
-    
-    // Remove extra expense table if it exists
-    extraExpensesTable = document.getElementById("extra-expense-table");
-    if (extraExpensesTable && extraExpensesTable.parentNode) {
-        extraExpensesTable.parentNode.removeChild(extraExpensesTable);
-    }
-    
-    // Remove extra container if it exists
-    extraContainer = document.getElementById("extra-container");
-    if (extraContainer && extraContainer.parentNode) {
-        extraContainer.parentNode.removeChild(extraContainer);
-    }
+    document.getElementById("extra-expenses-div").innerHTML = "";
+    document.getElementById("extra-container").style.display = "none";
+    document.getElementById("extra-expense-table").style.display = "none";
+    set_loot_split_panel("tls-expenses-panel", false);
 }
 
 function add_players_and_checkboxes(players_and_their_balance) {
@@ -889,9 +902,9 @@ function add_players_and_checkboxes(players_and_their_balance) {
         "list-remove-players"
     );
 
+    set_loot_split_panel("tls-players-panel", true);
     var p = document.createElement("p");
-    p.innerHTML =
-        "To remove players from the loot split and NOT share loot with them, UN-CHECK their names:";
+    p.textContent = "Uncheck players who won't share this split:";
 
     list_remove_players_container.appendChild(p);
 
@@ -908,6 +921,8 @@ function add_players_and_checkboxes(players_and_their_balance) {
 
         var label = document.createElement("label");
         label.htmlFor = player;
+        label.className = "tls-player-name";
+        label.setAttribute("style", "--tls-player-color: " + loot_split_player_color(player));
         label.appendChild(document.createTextNode(player));
 
         list_remove_players_container.appendChild(checkbox);
@@ -921,14 +936,15 @@ function add_players_and_checkboxes(players_and_their_balance) {
 
 function view_tibialootsplit_history() {
     remove_tibialootsplit_html();
+    set_loot_split_panel("tls-history-panel", true);
     document.getElementById("h4_history_tls").style.display = "block";
-    document.getElementById("tibialootsplit-history-table").style.display =
-        "initial";
+    document.getElementById("tibialootsplit-history-table").style.display = "table";
 
     const history = JSON.parse(
         localStorage.getItem("tibialootsplitresults") || "[]"
     );
 
+    document.getElementById("tls-history-empty").hidden = history.length > 5;
     if (history.length > 5) {
         // Determine if we're dealing with old format (6 items) or new format (7 items)
         const isNewFormat = history.length % 7 === 0;
@@ -950,7 +966,7 @@ function view_tibialootsplit_history() {
                     cell.innerHTML =
                         "<button id='" +
                         index +
-                        "' onclick='results_from_history(this.id)';>Here</button>";
+                        "' onclick='results_from_history(this.id)'>View split</button>";
                 }
                 //covering 'third' result per row, i.e. the names of players
                 else if ((index + (itemsPerRow - 3)) % itemsPerRow == 0) {
@@ -960,8 +976,8 @@ function view_tibialootsplit_history() {
                     var players_array = players.split(",");
                     for (k = 0; k < players_array.length; k++) {
                         player = players_array[k];
-                        player.trim();
-                        cell.innerHTML = cell.innerHTML + player + "<br/>";
+                        player = player.trim();
+                        cell.innerHTML = cell.innerHTML + loot_split_player_markup(player) + "<br/>";
                     }
                 } else if ((index + (itemsPerRow - 2)) % itemsPerRow == 0) {
                     let cell = newRow.insertCell(0);
@@ -1003,7 +1019,7 @@ function view_tibialootsplit_history() {
                     cell.innerHTML =
                         "<button id='log_" +
                         index +
-                        "' onclick='copy_analyser_log(this.id)';>Copy</button>";
+                        "' onclick='copy_analyser_log(this.id)'>Copy log</button>";
                 } else {
                     let cell = newRow.insertCell(0);
                     cell.id = index;
@@ -1074,6 +1090,7 @@ function results_from_history(table_cell_id) {
         analyser_data_from_history
     );
 
+    set_loot_split_panel("tls-history-panel", false);
     document.getElementById("h4_history_tls").style.display = "none";
     document.getElementById("tibialootsplit-history-table").style.display =
         "none";
@@ -1103,9 +1120,8 @@ function copy_analyser_log(button_id) {
     
     // Create a temporary input element to copy the text
     let container = document.querySelector("#page-container");
-    let input = document.createElement("input");
+    let input = document.createElement("textarea");
     
-    input.type = "text";
     input.id = "temp_analyser_log";
     input.className = "hiddeninput";
     input.value = analyser_log;

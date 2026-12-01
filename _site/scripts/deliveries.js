@@ -39,7 +39,7 @@ function sortDeliveriesTables() {
         if (!table) return;
         
         const tbody = table.querySelector('tbody') || table;
-        const rows = Array.from(tbody.querySelectorAll('tr')).slice(1); // Skip header row
+        const rows = Array.from(table.querySelectorAll('tr')).slice(1); // Skip header row
         
         // Sort rows
         rows.sort((a, b) => {
@@ -198,6 +198,7 @@ function filter_delivery_table_by_name(filterText) {
             row.style.display = 'none';
         }
     }
+    update_delivery_results(table);
 }
 
 // Apply all filters (name and market value)
@@ -247,7 +248,7 @@ function sortDeliveryTable(columnIndex, tableId) {
     if (!table) return;
     
     const tbody = table.querySelector('tbody') || table;
-    const rows = Array.from(tbody.querySelectorAll('tr')).slice(1); // Skip header row
+    const rows = Array.from(table.querySelectorAll('tr')).slice(1); // Skip header row
     
     // Get current sort direction
     const header = table.querySelector('tr').cells[columnIndex];
@@ -258,9 +259,11 @@ function sortDeliveryTable(columnIndex, tableId) {
     const headers = table.querySelector('tr').cells;
     for (let i = 0; i < headers.length; i++) {
         headers[i].setAttribute('data-sort-direction', '');
+        headers[i].setAttribute('aria-sort', 'none');
         headers[i].classList.remove('delivery-sort-asc', 'delivery-sort-desc');
     }
     header.setAttribute('data-sort-direction', newDirection);
+    header.setAttribute('aria-sort', newDirection === 'asc' ? 'ascending' : 'descending');
     header.classList.add('delivery-sort-' + newDirection);
     
     // Sort rows
@@ -329,6 +332,7 @@ function initializeDeliverySortingHeaders() {
             const header = headers[columnIndex];
             if (header && !header.classList.contains('delivery-sortable-header')) {
                 header.classList.add('delivery-sortable-header');
+                header.setAttribute('aria-sort', 'none');
                 header.addEventListener('click', () => sortDeliveryTable(columnIndex, tableId));
             }
         });
@@ -337,44 +341,46 @@ function initializeDeliverySortingHeaders() {
 
 // Reinitialize sorting headers when tabs are switched
 function reinitializeDeliverySortingOnTabSwitch() {
-    const tabButtons = document.querySelectorAll('.deliveries_tab .tablinks');
-    tabButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            // Small delay to ensure tab content is shown
-            setTimeout(() => {
-                const activeTab = get_active_delivery_tab();
-                const tableId = get_table_id_from_tab(activeTab);
-                const table = document.getElementById(tableId);
-                
-                if (table) {
-                    const headerRow = table.querySelector('tr');
-                    if (headerRow) {
-                        const headers = headerRow.cells;
-                        // Make Name, NPC Price, and Market Value headers clickable
-                        [1, 2, 3].forEach(columnIndex => {
-                            const header = headers[columnIndex];
-                            if (header && !header.classList.contains('delivery-sortable-header')) {
-                                header.classList.add('delivery-sortable-header');
-                                header.addEventListener('click', () => sortDeliveryTable(columnIndex, tableId));
-                            }
-                        });
-                    }
-                }
-                
-                // Reapply filters
-                apply_all_filters();
-            }, 50);
+    document.querySelectorAll('.deliveries_tab .tablinks').forEach(button => {
+        button.addEventListener('click', () => {
+            apply_all_filters();
+            refresh_delivery_tabs();
         });
     });
 }
 
+function update_delivery_results(table) {
+    const key = table.id.replace('deliveries_table_', '');
+    const rows = Array.from(table.querySelectorAll('tr')).slice(1);
+    const count = rows.filter(row => row.style.display !== 'none').length;
+    document.getElementById('delivery_count_' + key).textContent = count + ' of ' + rows.length + ' items';
+    document.getElementById('delivery_wrap_' + key).hidden = count === 0;
+    document.getElementById('delivery_empty_' + key).hidden = count !== 0;
+}
+
+function refresh_delivery_tabs() {
+    document.querySelectorAll('.deliveries_tab .tablinks').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+    });
+}
+
+function reset_delivery_filters() {
+    document.getElementById('nameFilter').value = '';
+    ['filter_veryhigh', 'filter_high', 'filter_medium', 'filter_low'].forEach(id => {
+        document.getElementById(id).checked = true;
+    });
+    apply_all_filters();
+}
+
 // Sort tables when page loads
 document.addEventListener('DOMContentLoaded', function() {
-    // Small delay to ensure all content is rendered
+    // Run after the shared site script restores the hash-selected tab
     setTimeout(() => {
         sortDeliveriesTables();
         initializeDeliverySortingHeaders();
-    }, 100);
+        apply_all_filters();
+        refresh_delivery_tabs();
+    }, 0);
     
     // Set up name filter event listener
     const nameFilter = document.getElementById('nameFilter');

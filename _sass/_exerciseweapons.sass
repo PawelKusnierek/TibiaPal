@@ -147,3 +147,340 @@
 
     .ex-results .ex-table th, .ex-results .ex-table td
         padding: 6px
+
+// Exercise calculator refresh: matching the Wheel of Destiny panel skin.
+.exercise-calculator
+    color: #e7f2ff
+    font: 12px/1.45 Verdana, Arial, sans-serif
+    text-align: left
+
+    *, *::before, *::after
+        box-sizing: border-box
+
+    p
+        display: block
+        margin: 0
+
+    .exc-header
+        margin-bottom: 16px
+
+    .exc-header h1
+        margin: 0 0 6px
+        color: #e7f2ff
+        font: bold 20px/1.3 Verdana, Arial, sans-serif
+
+    .exc-header p, .exc-intro, .exc-empty p
+        color: #9bb4ce
+
+    .exc-tabs
+        display: flex
+        gap: 4px
+        margin-bottom: 16px
+        padding: 4px
+        border: 1px solid #315f91
+        background: #071326
+
+    .exc-tabs button
+        flex: 1
+        min-width: 0
+        min-height: 40px
+        padding: 9px
+        border: 1px solid transparent
+        background: transparent
+        color: #9bb4ce
+        font: bold 12px/1.4 Verdana, Arial, sans-serif
+        cursor: pointer
+
+    .exc-tabs button:hover
+        border-color: #315f91
+        background: #16375f
+        color: #e7f2ff
+
+    .exc-tabs button.active
+        border-color: #64c7ff
+        background: #23588d
+        color: #e7f2ff
+
+    .tabcontent
+        padding: 0
+
+    .exc-layout
+        display: grid
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr)
+        align-items: start
+        gap: 16px
+
+    .exc-panel
+        min-width: 0
+        border: 1px solid #315f91
+        background: linear-gradient(145deg, #0b1b32, #071326)
+        box-shadow: 0 5px 18px #020814
+
+    .exc-caption
+        margin: 0
+        padding: 8px 12px
+        border-bottom: 1px solid #2d8cf8
+        background: linear-gradient(#16375f, #0b203b)
+        color: #eef6ff
+        font: bold 12px/1.4 Verdana, Arial, sans-serif
+        letter-spacing: 1.5px
+        text-transform: uppercase
+        text-shadow: 1px 1px #000
+
+    #vocation_exercise_form, #vocation_exercise_form_spend
+        margin: 0
+        padding: 14px
+        background: #0a1a31
+        text-align: left
+
+    .exc-intro
+        margin-bottom: 14px
+        font-size: 11px
+
+    .exc-fields
+        display: grid
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        gap: 12px
+
+    .ex-field
+        min-width: 0
+
+    .ex-field-wide
+        grid-column: 1 / -1
+
+    #vocation_exercise_form label, #vocation_exercise_form_spend label
+        display: block
+        width: auto
+        margin: 0
+        font-size: 11px
+        color: #9bb4ce
+
+    #vocation_exercise_form .ex-field label, #vocation_exercise_form_spend .ex-field label
+        margin-bottom: 6px
+
+    #vocation_exercise_form input, #vocation_exercise_form select, #vocation_exercise_form_spend input, #vocation_exercise_form_spend select
+        width: 100%
+        min-width: 0
+        min-height: 34px
+        margin: 0
+        padding: 6px 9px
+        border: 1px solid #315f91
+        border-radius: 0
+        background: #071426
+        box-shadow: inset 0 0 0 1px #071525
+        color: #e7f2ff
+        font: 12px/1.4 Verdana, Arial, sans-serif
+
+    input::placeholder
+        color: #9bb4ce
+
+    .exc-field-hint
+        margin-top: 10px
+        color: #9bb4ce
+        font-size: 10px
+
+    .exc-modifiers, .exc-currency
+        display: grid
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        gap: 8px
+        min-width: 0
+        margin: 16px 0 0
+        padding: 0
+        border: 0
+
+    .exc-currency
+        grid-template-columns: minmax(0, 1fr)
+
+    .exc-modifiers legend, .exc-currency legend
+        margin-bottom: 7px
+        color: #9bb4ce
+        font-size: 11px
+
+    #vocation_exercise_form .ex-toggle, #vocation_exercise_form_spend .ex-toggle
+        display: flex
+        align-items: center
+        gap: 8px
+        min-height: 38px
+        padding: 9px
+        border: 1px solid #315f91
+        background: #071426
+        color: #e7f2ff
+        cursor: pointer
+
+    #vocation_exercise_form .ex-toggle:has(input:checked), #vocation_exercise_form_spend .ex-toggle:has(input:checked)
+        border-color: #6f9ae4
+        background: #0c2848
+
+    .ex-toggle strong
+        font-size: 11px
+
+    .ex-toggle small
+        display: block
+        margin-top: 3px
+        color: #9bb4ce
+        font-size: 10px
+
+    #vocation_exercise_form input[type="checkbox"], #vocation_exercise_form_spend input[type="checkbox"]
+        flex: 0 0 16px
+        width: 16px
+        height: 16px
+        min-height: 0
+        padding: 0
+        accent-color: #2d8cf8
+        box-shadow: none
+
+    #exercisesubmitbutton, #exercisesubmitbutton_spend
+        width: 100% !important
+        min-height: 40px
+        margin-top: 16px
+        padding: 9px 14px
+        border: 1px solid #6f9ae4
+        border-radius: 0
+        background: linear-gradient(#23588d, #16375f)
+        box-shadow: inset 0 0 0 1px #071525
+        color: #e7f2ff
+        font: bold 12px/1.4 Verdana, Arial, sans-serif
+        cursor: pointer
+
+    .exc-submit:hover
+        filter: brightness(1.2)
+
+    button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible
+        outline: 2px solid #2d8cf8
+        outline-offset: 3px
+
+    #exerciseformresults, #exerciseformresults_spend
+        min-width: 0
+        margin: 0
+        padding: 14px
+        background: #0a1a31
+
+    .exc-empty
+        display: grid
+        justify-items: center
+        gap: 10px
+        padding: 24px 12px
+        text-align: center
+
+    .exc-empty img
+        image-rendering: pixelated
+
+    .exc-empty p
+        max-width: 36ch
+        color: #9bb4ce
+        font-size: 11px
+
+    .ex-results
+        width: 100%
+        max-width: none
+
+    .ex-summary
+        padding: 12px
+        border: 1px solid #315f91
+        border-radius: 0
+        background: #0d2038
+
+    .ex-label
+        color: #9bb4ce
+        font-size: 10px
+        letter-spacing: .04em
+
+    .ex-headline
+        font-size: 18px
+        line-height: 1.5
+
+    .ex-subline
+        line-height: 1.6
+
+    .ex-tag
+        padding: 3px 6px
+        border: 1px solid #315f91
+        border-radius: 0
+        background: #0c2848
+        font-size: 10px
+
+    .ex-intro
+        margin: 14px 0 8px
+        font-size: 11px
+
+    .ex-table th, .ex-table td
+        width: auto
+        padding: 9px 6px
+        border-bottom: 1px solid #173b61
+        font-size: 11px
+        overflow-wrap: anywhere
+
+    .ex-table thead th
+        background: #0c2848
+        color: #9bb4ce
+        font-size: 10px
+
+    .ex-table tbody tr:nth-child(even)
+        background: #0d2038
+
+    .ex-table .ex-num
+        font-variant-numeric: tabular-nums
+
+    .ex-stats
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+        gap: 8px
+
+    .ex-stats div
+        min-width: 0
+        padding: 10px
+        border: 1px solid #315f91
+        border-radius: 0
+        background: #0d2038
+
+    .ex-stats dt
+        font-size: 10px
+        color: #9bb4ce
+
+    .ex-stats dd
+        margin-top: 6px
+        font-size: 12px
+        overflow-wrap: anywhere
+
+    .ex-note
+        margin-top: 12px
+        color: #9bb4ce
+        font-size: 10px
+
+    .exc-help
+        margin-top: 16px
+        padding: 12px
+        border: 1px solid #173b61
+        background: #0a1a31
+        color: #9bb4ce
+        font-size: 11px
+
+    .exc-help summary
+        color: #cbd4ff
+        cursor: pointer
+
+    .exc-help p
+        margin-top: 10px
+
+@media (max-width: 1250px)
+    .exercise-calculator .exc-layout
+        grid-template-columns: minmax(0, 1fr)
+
+@media (max-width: 600px)
+    .exercise-calculator
+        .exc-tabs button
+            min-height: 44px
+            padding: 8px 4px
+            font-size: 11px
+
+        #vocation_exercise_form input, #vocation_exercise_form select, #vocation_exercise_form_spend input, #vocation_exercise_form_spend select
+            min-height: 40px
+
+        #vocation_exercise_form input[type="checkbox"], #vocation_exercise_form_spend input[type="checkbox"]
+            min-height: 0
+
+        .ex-stats
+            grid-template-columns: minmax(0, 1fr)
+
+@media (max-width: 400px)
+    .exercise-calculator .exc-fields
+        grid-template-columns: minmax(0, 1fr)

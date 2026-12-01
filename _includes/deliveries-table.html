@@ -1,0 +1,34 @@
+{% assign delivery_count = 0 %}
+{% capture delivery_rows %}
+    {% if include.key == 'everything' %}
+        {% for delivery in site.data.deliveries.everything %}
+            {% include delivery-row.html delivery=delivery %}
+            {% assign delivery_count = delivery_count | plus: 1 %}
+        {% endfor %}
+    {% else %}
+        {% for item_name in site.data.deliveries[include.key] %}
+            {% assign delivery = site.data.deliveries.everything | where: 'name', item_name | first %}
+            {% if delivery %}
+                {% include delivery-row.html delivery=delivery %}
+                {% assign delivery_count = delivery_count | plus: 1 %}
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+{% endcapture %}
+<div id="{{ include.panel }}" class="tabcontent"{% if include.key == 'everything' %} style="display: block"{% endif %}>
+    <section class="wd-panel" aria-labelledby="delivery_heading_{{ include.key }}">
+        <div class="wd-caption"><h2 id="delivery_heading_{{ include.key }}">{{ include.title }}</h2><span id="delivery_count_{{ include.key }}" role="status">{{ delivery_count }} of {{ delivery_count }} items</span></div>
+        <div class="wd-table-scroll" id="delivery_wrap_{{ include.key }}" role="region" aria-labelledby="delivery_heading_{{ include.key }}" tabindex="0">
+            <table id="deliveries_table_{{ include.key }}" class="deliveries_table">
+                <thead><tr>
+                    <th scope="col" class="wd-icon-heading"><span class="wd-sr-only">Item icon</span></th>
+                    <th scope="col"><button type="button" class="wd-sort" aria-label="Sort by item name">Item name</button></th>
+                    <th scope="col"><button type="button" class="wd-sort" aria-label="Sort by NPC price">NPC price (gp)</button></th>
+                    <th scope="col"><button type="button" class="wd-sort" aria-label="Sort by market value">Market value</button></th>
+                </tr></thead>
+                <tbody>{{ delivery_rows }}</tbody>
+            </table>
+        </div>
+        <div class="wd-empty" id="delivery_empty_{{ include.key }}" hidden><strong>No items match your filters.</strong><p>Try a different name or include more market values.</p><button type="button" onclick="reset_delivery_filters()">Clear filters</button></div>
+    </section>
+</div>

@@ -78,3 +78,369 @@
     color: #4CAF50
     font-weight: bold
 
+
+// Weekly deliveries refresh: matching the Wheel of Destiny panel skin.
+.weekly-deliveries
+    color: #e7f2ff
+    font: 12px/1.45 Verdana, Arial, sans-serif
+    text-align: left
+
+    *, *::before, *::after
+        box-sizing: border-box
+
+    [hidden]
+        display: none !important
+
+    p
+        display: block
+        margin: 0
+
+    .wd-header
+        display: flex
+        justify-content: space-between
+        align-items: flex-start
+        flex-wrap: wrap
+        gap: 12px
+        margin-bottom: 16px
+
+    .wd-header h1
+        margin: 0 0 6px
+        color: #e7f2ff
+        font: bold 20px/1.3 Verdana, Arial, sans-serif
+
+    .wd-header p, .wd-empty p
+        color: #9bb4ce
+
+    .wd-archive
+        flex: 0 0 auto
+        padding: 5px 8px
+        border: 1px solid #315f91
+        background: #0c2848
+        color: #9bb4ce
+        font-size: 10px
+        letter-spacing: .04em
+
+    .wd-info
+        margin-bottom: 16px
+        padding: 10px 12px
+        border-left: 2px solid #315f91
+        background: #0a1a31
+        color: #9bb4ce
+        font-size: 11px
+
+    .wd-info strong
+        color: #cbd4ff
+
+    .wd-panel
+        min-width: 0
+        border: 1px solid #315f91
+        background: linear-gradient(145deg, #0b1b32, #071326)
+        box-shadow: 0 5px 18px #020814
+
+    .wd-caption
+        display: flex
+        justify-content: space-between
+        align-items: center
+        flex-wrap: wrap
+        gap: 6px
+        margin: 0
+        padding: 8px 12px
+        border-bottom: 1px solid #2d8cf8
+        background: linear-gradient(#16375f, #0b203b)
+        color: #eef6ff
+        font: bold 12px/1.4 Verdana, Arial, sans-serif
+        letter-spacing: 1.5px
+        text-transform: uppercase
+        text-shadow: 1px 1px #000
+
+    .wd-caption h2
+        margin: 0
+        font: inherit
+
+    .wd-caption > span
+        color: #9bb4ce
+        font-size: 11px
+        font-weight: normal
+        letter-spacing: 0
+        text-transform: none
+
+    .wd-filter-body
+        padding: 12px
+        background: #0a1a31
+
+    .wd-toolbar
+        display: flex
+        align-items: flex-end
+        flex-wrap: wrap
+        gap: 12px
+        margin-bottom: 12px
+
+    .wd-search
+        flex: 1 1 220px
+        min-width: 0
+
+    .wd-search label, .wd-value-filters legend
+        display: block
+        margin-bottom: 6px
+        color: #9bb4ce
+        font-size: 11px
+
+    .wd-search input
+        width: 100%
+        min-width: 0
+        min-height: 34px
+        padding: 6px 9px
+        border: 1px solid #315f91
+        border-radius: 0
+        background: #071426
+        box-shadow: inset 0 0 0 1px #071525
+        color: #e7f2ff
+        font: 12px/1.4 Verdana, Arial, sans-serif
+
+    .wd-search input::placeholder
+        color: #9bb4ce
+
+    .wd-value-filters
+        display: flex
+        flex-wrap: wrap
+        gap: 8px
+        margin: 0
+        padding: 0
+        border: 0
+
+    .wd-value-filters label
+        display: flex
+        align-items: center
+        gap: 8px
+        min-height: 34px
+        padding: 6px 9px
+        border: 1px solid #315f91
+        background: #071426
+        cursor: pointer
+
+    .wd-value-filters label:has(input:checked)
+        border-color: #6f9ae4
+        background: #0c2848
+
+    .wd-value-filters input
+        margin: 0
+        accent-color: #2d8cf8
+
+    .wd-value-filters .wd-value
+        margin: 0
+        padding: 0
+        border: 0
+        background: transparent
+
+    .deliveries_tab
+        display: flex
+        flex-wrap: wrap
+        gap: 4px
+        overflow: visible
+        margin: 16px 0
+        padding: 4px
+        border: 1px solid #315f91
+        background: #071326
+
+    .deliveries_tab button
+        flex: 1 1 88px
+        float: none
+        width: auto
+        min-width: 0
+        min-height: 36px
+        margin: 0
+        padding: 8px
+        border: 1px solid transparent
+        border-radius: 0
+        background: transparent
+        color: #9bb4ce
+        font: bold 11px/1.4 Verdana, Arial, sans-serif
+        white-space: normal
+        transition: none
+
+    .deliveries_tab button:hover
+        border-color: #315f91
+        background: #16375f
+        color: #e7f2ff
+
+    .deliveries_tab button.active
+        border-color: #64c7ff
+        background: #23588d
+        color: #e7f2ff
+
+    .tabcontent
+        padding: 0
+
+    button.wd-reset, .wd-empty button
+        min-height: 34px
+        padding: 6px 12px
+        border: 1px solid #315f91
+        border-radius: 0
+        background: linear-gradient(#1a4677, #0c2848)
+        box-shadow: inset 0 0 0 1px #071525
+        color: #e7f2ff
+        font: bold 11px/1.4 Verdana, Arial, sans-serif
+        cursor: pointer
+
+    button.wd-reset:hover, .wd-empty button:hover
+        filter: brightness(1.2)
+
+    button:focus-visible, input:focus-visible, .wd-table-scroll:focus-visible, a:focus-visible, summary:focus-visible
+        outline: 2px solid #2d8cf8
+        outline-offset: 3px
+
+    .wd-table-scroll
+        width: 100%
+        overflow-x: auto
+
+    .deliveries_table
+        display: table
+        width: 100%
+        min-width: 500px
+        margin: 0
+        border-collapse: collapse
+        table-layout: auto
+        font-size: 12px
+
+    .deliveries_table th, .deliveries_table td
+        width: auto
+        padding: 9px 12px
+        border-bottom: 1px solid #173b61
+        text-align: left
+        vertical-align: middle
+        color: #e7f2ff
+
+    .deliveries_table th
+        background: #0c2848
+        color: #9bb4ce
+        font-size: 11px
+        font-weight: normal
+
+    .deliveries_table .wd-icon-heading
+        width: 58px
+
+    .deliveries_table th.delivery-sortable-header
+        padding-right: 28px
+
+    .delivery-sortable-header::after
+        right: 8px
+        color: #9bb4ce
+
+    .delivery-sortable-header.delivery-sort-asc::after, .delivery-sortable-header.delivery-sort-desc::after
+        color: #6f9ae4
+
+    button.wd-sort
+        width: 100%
+        min-height: 30px
+        padding: 0
+        border: 0
+        background: transparent
+        color: inherit
+        font: inherit
+        text-align: left
+        cursor: pointer
+
+    .deliveries_table tbody tr
+        background: #0a1a31
+
+    .deliveries_table tbody tr:nth-child(even)
+        background: #0d2038
+
+    .deliveries_table tbody tr:hover
+        background: #16375f
+
+    .deliveries_table td img
+        display: block
+        width: 32px
+        height: 32px
+        image-rendering: pixelated
+
+    .deliveries_table a
+        color: #e7f2ff
+        text-decoration: none
+        font-weight: bold
+
+    .deliveries_table a:hover
+        color: #6f9ae4
+        text-decoration: underline
+
+    .deliveries_table td.wd-price
+        font-variant-numeric: tabular-nums
+        white-space: nowrap
+        color: #cbd4ff
+
+    .wd-value
+        display: inline-block
+        padding: 3px 6px
+        border: 1px solid #173b61
+        background: #071426
+        font-size: 10px
+        font-weight: bold
+        white-space: nowrap
+
+    .wd-value[data-value="Very High"]
+        color: #ff9a9a
+
+    .wd-value[data-value="High"]
+        color: #ffd28c
+
+    .wd-value[data-value="Medium"]
+        color: #d6df9a
+
+    .wd-value[data-value="Low"]
+        color: #9dd5ba
+
+    .wd-empty
+        padding: 28px 16px
+        text-align: center
+
+    .wd-empty strong
+        display: block
+        margin-bottom: 6px
+
+    .wd-empty button
+        margin-top: 14px
+
+    .wd-guide
+        margin-top: 16px
+        padding: 12px
+        border: 1px solid #173b61
+        background: #0a1a31
+        color: #9bb4ce
+        font-size: 11px
+
+    .wd-guide summary
+        color: #cbd4ff
+        cursor: pointer
+
+    .wd-guide-grid
+        display: grid
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+        gap: 16px
+        margin: 16px 0
+
+    .wd-guide-grid p
+        margin-top: 8px
+
+    .wd-sr-only
+        position: absolute
+        width: 1px
+        height: 1px
+        padding: 0
+        overflow: hidden
+        clip-path: inset(50%)
+        white-space: nowrap
+
+@media (max-width: 600px)
+    .weekly-deliveries
+        button.wd-reset, .wd-value-filters label, .wd-search input, .deliveries_tab button, button.wd-sort
+            min-height: 40px
+
+        .deliveries_table th, .deliveries_table td
+            padding: 8px
+
+        .deliveries_table th.delivery-sortable-header
+            padding-right: 24px
+
+        .wd-guide-grid
+            grid-template-columns: repeat(2, minmax(0, 1fr))

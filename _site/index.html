@@ -57,12 +57,12 @@
     <link rel="shortcut icon" href=/images/crystalcoin.ico type="image/x-icon">
 
     <!-- css files -->
-    <link rel="stylesheet" href="/css/main.css?v=20261130-2">
+    <link rel="stylesheet" href="/css/main.css?v=20261201-29">
     
 
     <!-- javascript files -->
-    
-    <script src=/scripts/onload.js></script>
+    <script src="/scripts/home-news.js?v=20261201-1" defer></script>
+    <script src="/scripts/onload.js?v=20261201-2"></script>
 
     <!-- extra googleapi fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
@@ -82,7 +82,8 @@
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 </head>
 
-<body>
+<body class="tibiapal-site site-home">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div id="mobile-top-ad">
         <!-- Mobile Top Banner (Responsive) -->
         <ins class="adsbygoogle"
@@ -100,19 +101,19 @@
             <div class="tibiatrade_span">
                 Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a>
             </div>
-            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="auto"></iframe>
         </div>
     
         <div id="header">
-            <a href="/">
-                <img src=/images/mainlogo.png style="width:100px" alt="TibiaPal beaver logo">
+            <a class="site-brand" href="/" aria-label="TibiaPal home">
+                <img class="site-brand__logo" src="/images/mainlogo.png" width="144" height="162" alt="">
             </a>
         </div>
 
         <div id="banner">
             
             <span class="tibiatrade_span">Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a></span>
-            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="auto"></iframe>
                 <!--<a href="https://store.steampowered.com/app/2948410/Talus/" target="_blank">
                     <img src=/images/talus/small_capsule.png style="width:300px"  alt="Logo of upcoming ARPG 'Talus'">
                 </a>-->
@@ -122,7 +123,7 @@
     <!--
 <span style="color:red">NEW!</span>
 !-->
-<nav id="left-sidebar">
+<nav id="left-sidebar" aria-label="Main navigation">
     <div class="nav-section">GENERAL</div>
         <div class="active nav-item"> <a href="/">
                 <div class="nav-image-container"><img class="nav-image" src=/images/icon-news.gif>Latest News</div>
@@ -141,7 +142,7 @@
                 <div class="nav-image-container"><img class="nav-image" src=/images/tibiatrade_favicon.png>TibiaTrade.gg - Partner Fansite</div>
                 </a>
         </div>
-    </div>
+
 
     <div class="nav-section">TOOLS</div>
     <div class="nav-item"><a href="/tibialootsplit">
@@ -161,9 +162,9 @@
             <div class="nav-image-container"><img class="nav-image" src=/images/wheel_of_destiny.png>Wheel of Destiny Planner
             </div>
         </a></div>
-    </div>
 
-    <div class="nav-section">GUIDES / REFERENCES</div>
+
+    <div class="nav-section">GUIDES &amp; REFERENCES</div>
     <div class="nav-item"><a href="/hunting">
             <div class="nav-image-container"><img class="nav-image" src=/images/Sword.gif>Hunting
                 Places</div>
@@ -195,7 +196,7 @@
             <div class="nav-image-container"><img class="nav-image" src=/images/youtube-icon.png>YouTube Videos &
                 Guides</div>
         </a></div>
-    </div>
+
 
     <div class="nav-section">CALCULATORS</div>
     <div class="nav-item"><a href="/exercise">
@@ -239,12 +240,48 @@
         </a></div>
 </nav>
 
+
+    <header class="mobile-header">
+        <a class="mobile-header__brand" href="/" aria-label="TibiaPal home">
+            <img src="/images/mainlogo.png" width="44" height="50" alt="">
+            <span>TibiaPal<small>Tools &amp; guides</small></span>
+        </a>
+        <button class="nav-toggle" type="button" onclick="toggleNavigation()" aria-controls="left-sidebar" aria-expanded="false">
+            <span class="nav-toggle__icon" aria-hidden="true">☰</span>
+            <span class="nav-toggle__label">Menu</span>
+        </button>
+    </header>
+    <div class="nav-backdrop" hidden aria-hidden="true"></div>
+
+    <section id="main-content" tabindex="-1">
+    <header class="home-intro">
+    <img class="home-intro__logo" src="/images/mainlogo.png" width="112" height="126" alt="">
+    <span class="home-intro__eyebrow">Welcome to TibiaPal</span>
+    <h1>Tools, calculators &amp; guides</h1>
+</header>
+<nav class="home-tools" aria-label="Featured tools">
+    <a class="home-tool" href="/damage-calculator">
+        <img src="/images/equipment/Stellar_Moonsilver_Sceptre.gif" width="36" height="36" alt="">
+        <span><strong>Damage Calculator</strong><small>Compare your builds</small></span>
+    </a>
+    <a class="home-tool" href="/wheel-planner">
+        <img src="/images/Wheel.gif" width="36" height="36" alt="">
+        <span><strong>Wheel of Destiny</strong><small>Plan your wheel</small></span>
+    </a>
+    <a class="home-tool" href="/hunting">
+        <img src="/images/Sword.gif" width="36" height="36" alt="">
+        <span><strong>Hunting Places</strong><small>Find your next hunt</small></span>
+    </a>
+</nav>
+<h2 class="home-news-title" id="latest-news" tabindex="-1">Latest news</h2>
+
+
+<div id="home-news" data-page-size="6">
+
     
-    <!-- Navigation toggle button for mobile -->
-    <button class="nav-toggle" onclick="toggleNavigation()" style="display: none;">☰ Menu</button>
     
-    <section id="main-content">
-    <div class="article-date-title">
+    <div class="home-news-item">
+        <div class="article-date-title">
     <span class="date">13 September 2026</span>
     <span class="title">Damage Calculator now available!</span>
 </div>
@@ -260,10 +297,14 @@
         If you have suggestions or questions, feel free to join our <a href="https://discord.gg/kbjqY2VRa9" target="_blank">Discord</a>.<br><br>
         Hope you find it useful!<br><br>
         --Kusnier
-    </p>
-</article>
+    </p></article>
+    </div>
+    
 
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item">
+        <div class="article-date-title">
     <span class="date">24 July 2026</span>
     <span class="title">Weapon Proficiency Planner now available!</span>
 </div>
@@ -276,10 +317,14 @@
         Check it out at <b><a href="/weapon-proficiency" target="_blank">Weapon Proficiency Planner</a></b>!<br><br>
         Hope you find it useful!<br><br>
         --Kusnier
-    </p>
-</article>
+    </p></article>
+    </div>
+    
 
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item">
+        <div class="article-date-title">
     <span class="date">20 July 2026</span>
     <span class="title">Proficiency Refinement tool now available!</span>
 </div>
@@ -292,10 +337,14 @@
         If you have suggestions or questions, feel free to join our <a href="https://discord.gg/kbjqY2VRa9" target="_blank">Discord</a>.<br><br>
         Hope you find it useful!<br><br>
         --Kusnier
-    </p>
-</article>
+    </p></article>
+    </div>
+    
 
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item">
+        <div class="article-date-title">
     <span class="date">16 June 2026</span>
     <span class="title">Wheel of Destiny Reference now available!</span>
 </div>
@@ -308,10 +357,14 @@
         If you have suggestions, want to ask questions or discuss your wheel build, feel free to join our <a href="https://discord.gg/kbjqY2VRa9" target="_blank">Discord</a>.<br><br>
         Hope you find it useful!<br><br>
         --Kusnier
-    </p>
-</article>
+    </p></article>
+    </div>
+    
 
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item">
+        <div class="article-date-title">
     <span class="date">23 April 2026</span>
     <span class="title">Quest Reference Tool</span>
 </div>
@@ -323,10 +376,14 @@
         Check it out at <b><a href="/quest-reference" target="_blank">Quest Reference</a></b>!<br><br>
         Hope you find it useful!<br><br>
         --Kusnier
-    </p>
-</article>
+    </p></article>
+    </div>
+    
 
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item">
+        <div class="article-date-title">
     <span class="date">8 January 2026</span>
     <span class="title">Weekly Deliveries Tool</span>
 </div>
@@ -338,10 +395,14 @@
         Check it out at <b><a href="/deliveries" target="_blank">Weekly Deliveries</a></b>!<br><br>
         Hope you find it useful!<br><br>
         --Kusnier
-    </p>
-</article>
+    </p></article>
+    </div>
+    
 
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">11 December 2025</span>
     <span class="title">Weekly Task Calculator now available!</span>
 </div>
@@ -352,10 +413,14 @@
         Check it out at <b><a href="/weekly_tasks" target="_blank">Weekly Task Calculator</a></b>!<br><br>
         Hope you find it useful!<br><br>
         --Kusnier
-    </p>
-</article>
+    </p></article>
+    </div>
+    
 
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">17 August 2025</span>
     <span class="title">Major TibiaPal Updates - New Features & Improvements</span>
 </div>
@@ -400,12 +465,14 @@
         Hope you enjoy the new features!<br><br>
         
         --Kusnier
-    </p>
-</article>
+    </p></article>
+    </div>
+    
 
-
-
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">17 February 2025</span>
     <span class="title">Updates to 'Hunting Places' and 'Vocation Equipment Reference'</span>
 </div>
@@ -418,11 +485,14 @@
         <li>Equipment Reference Knight weapons have been updated to include their respective elemental damage type and a corresponding filter has also been added 
         </ul>
 
-    <br>--Kusnier
+    <br>--Kusnier</article>
+    </div>
+    
 
-</article>
-
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">28 January 2025</span>
     <span class="title">Vocation Equipment Reference now available</span>
 </div>
@@ -432,11 +502,14 @@
         It's purpose is to provide a single page interface to browse all items per vocation/item type.<br><br>
         I always found it a bit cumbersome to find all the relevant gear for a particular vocation so I made this mostly for myself - but I hope it also helps some of you! <br>
 
-    <br>--Kusnier
+    <br>--Kusnier</article>
+    </div>
+    
 
-</article>
-
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">7 April 2024</span>
     <span class="title">Celebration Time - 2k TC Giveaway & TWO Contests</span>
 </div>
@@ -500,11 +573,14 @@
     </ul>
 
     <br>Happy celebrations! It's thanks to all of you that TibiaPal & our <a href="https://discord.gg/kbjqY2VRa9" target="_blank">Discord</a> Server & <a href="https://www.youtube.com/kusnierr" target="_blank">YouTube</a> channel continue growing, thank you!<br>
-    <br>--Kusnier
+    <br>--Kusnier</article>
+    </div>
+    
 
-</article>
-
- <div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">10 Jul 2023</span>
     <span class="title">Winners of - 'New Home for the Beaver of Wisdom'!</span>
 </div>
@@ -520,11 +596,14 @@
     </ul>
 
     <br>Congratulations to all the winners!
-    <br>--Kusnier
+    <br>--Kusnier</article>
+    </div>
+    
 
-</article>
-
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">19 Jun 2023</span>
     <span class="title">Fansite Item Decorating Contest - 'New Home for the Beaver of Wisdom'</span>
 </div>
@@ -555,11 +634,14 @@
         The submissions will be judged by the fansite admin team.<br><br>
     </p>
 
-    <br>GOOD LUCK!<br>--Kusnier
+    <br>GOOD LUCK!<br>--Kusnier</article>
+    </div>
+    
 
-</article>
-
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">18 Jun 2023</span>
     <span class="title">Sunsetting 'Boss Timers'</span>
 </div>
@@ -572,11 +654,14 @@
         <br><br>
         Apologies to any of you who may have still been using it. We hope you enjoyed the feature when it was more useful! <3
 
-    <br><br>Yours,<br>--Kusnier
+    <br><br>Yours,<br>--Kusnier</article>
+    </div>
+    
 
-</article>
-
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">26 Mar 2023</span>
     <span class="title">Bosstiary and Bless calculator now available!</span>
 </div>
@@ -584,11 +669,14 @@
     <p>Hello! <br><br>
         Two new 'tools' are now available, bosstiary reference/guide (corresponding video explaining it can be found <a href="https://www.youtube.com/watch?v=GUK1ZDn5R7o" target="_blank">here</a>) and bless calculator - both can be found in the navigiation menu! <br>
 
-    <br>Hope you find them useful. As always, feel free to reach out to me on <a href="https://discord.gg/kbjqY2VRa9" target="_blank">discord</a> in case of any comments or issues. <br><br>--Kusnier
+    <br>Hope you find them useful. As always, feel free to reach out to me on <a href="https://discord.gg/kbjqY2VRa9" target="_blank">discord</a> in case of any comments or issues. <br><br>--Kusnier</article>
+    </div>
+    
 
-</article>
-
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">16 Jan 2023</span>
     <span class="title">Christmas Contest - 'Letter to Santa' - WINNERS!</span>
 </div>
@@ -601,11 +689,14 @@
         <li>3rd place: Tynusiiaa</li>
     </ul>
 
-    <br>Thanks for all your submissions, they were a great read!<br>--Kusnier
+    <br>Thanks for all your submissions, they were a great read!<br>--Kusnier</article>
+    </div>
+    
 
-</article>
-
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">23 Dec 2022</span>
     <span class="title">Christmas Contest - 'Letter to Santa'</span>
 </div>
@@ -652,12 +743,14 @@
         </li>
     </ul>
 
-    <br><br>GOOD LUCK!<br>--Kusnier
+    <br><br>GOOD LUCK!<br>--Kusnier</article>
+    </div>
+    
 
-</article>
-
-
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">11 Jun 2022</span>
     <span class="title">Fansite contest - 'Origin of Beaver of Wisdom'</span>
 </div>
@@ -703,11 +796,14 @@
         </li>
     </ul>
 
-    <br><br>GOOD LUCK!<br>--Kusnier
+    <br><br>GOOD LUCK!<br>--Kusnier</article>
+    </div>
+    
 
-</article>
-
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">22 Apr 2022</span>
     <span class="title">Major changes! + new navigation menu</span>
 </div>
@@ -717,11 +813,14 @@
     This means that going forward we will be able to work on much interesting tools as we now have access to web scraping and a database. Stay tuned for more information on new features! <br><br>
     For now there should be no impact to users, the only thing you will notice is the re-worked navigation bar on the left, which now has more free space to add new features in the future.<br><br>
     Also, if you would like to inspect the new code, or contribute to the project, TibiaPal.com will always be publicly hosted on <a href="https://github.com/PawelKusnierek/TibiaPal">GitHub</a>. We welcome your contributions!
-    <br><br>Yours,<br>--Kusnier
+    <br><br>Yours,<br>--Kusnier</article>
+    </div>
+    
 
-</article>
-
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">31 Jan 2022</span>
     <span class="title">Fansite item contest!</span>
 </div>
@@ -807,11 +906,14 @@
         <li>CipSoft's content team reserves the right to revise the item</li>
     </ul>
 
-    <br><br>GOOD LUCK!<br>--Kusnier
+    <br><br>GOOD LUCK!<br>--Kusnier</article>
+    </div>
+    
 
-</article>
-
-<div class="article-date-title">
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title">
     <span class="date">5 January 2022</span>
     <span class="title">Level filtering added to 'Hunting Places'</span>
 </div>
@@ -820,9 +922,14 @@
         feature easier, enjoy!
         <br><br>
         --Kusnier
-    </p>
-</article>
-<div class="article-date-title"><span class="date">31 December 2021</span> <span class="title">Small
+    </p></article>
+    </div>
+    
+
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">31 December 2021</span> <span class="title">Small
         improvement to Exercise Weapons Calculator</span></div>
 <article class="main-article">
     <p>Hello everyone, <br><br> Today I added an automatically pre-selected checkbox 'TC over 10500gp' to
@@ -833,9 +940,14 @@
         This will aid clarity on the real (and most cost-efficient) cost of the exercise weapons needed.
         <br><br>
         --Kusnier
-    </p>
-</article>
-<div class="article-date-title"><span class="date">28 December 2021</span> <span class="title">Profiles now
+    </p></article>
+    </div>
+    
+
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">28 December 2021</span> <span class="title">Profiles now
         available for 'Boss Timers'!</span></div>
 <article class="main-article">
     <p>Hello everyone, <br><br> The much requested feature, 'profiles' for Boss Timers is now available!
@@ -848,10 +960,14 @@
 
         <br><br>
         --Kusnier
-    </p>
-</article>
+    </p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">20 October 2021</span> <span class="title">Tournament
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">20 October 2021</span> <span class="title">Tournament
         RADIANCE
         starting on 25th of October!</span></div>
 <article class="main-article">
@@ -868,10 +984,14 @@
         find details about rules, score set and rewards for RADIANCE. The
         Tournament itself will run from October 25, 10:00 CEST, to November 1, 10:00 CEST.<br><br>
         --Kusnier
-    </p>
-</article>
+    </p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">22 June 2021</span> <span class="title">Tournament HONOUR
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">22 June 2021</span> <span class="title">Tournament HONOUR
         starting on 24th of June!</span></div>
 <article class="main-article">
     <p>Hello everyone, <br><br> Tibia tournaments are soon going to be retired! :( <br><br>
@@ -887,10 +1007,14 @@
         find details about rules, score set and rewards for HONOUR. The
         Tournament itself will run from June 24, 10:00 CEST, to June 28, 10:00 CEST.<br><br>
         --Kusnier
-    </p>
-</article>
+    </p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">02 June 2021</span> <span class="title">'Videos & Guides'
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">02 June 2021</span> <span class="title">'Videos & Guides'
         now available!</span></div>
 <article class="main-article">
     <p>Hello everyone, <br><br> Today at TibiaPal.com we are publishing a new feature - <a
@@ -902,10 +1026,14 @@
         <br> <br>
         Hope you enjoy the guides. If you have any suggestions or requests just let me know!<br><br>
         --Kusnier
-    </p>
-</article>
+    </p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">25 May 2021</span> <span class="title">TibiaPal is now an
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">25 May 2021</span> <span class="title">TibiaPal is now an
         official Tibia fansite! Plus some other changes...</span></div>
 <article class="main-article">
     <p>Hello everyone, <br><br> Last week TibiaPal.com became an official Tibia fansite, endorsed by
@@ -927,10 +1055,14 @@
 
     I hope the changes will make it easier to browse the site! And thanks again everyone for your support,
     we made it as a fansite!!!!<br><br>
-    --Kusnier
-</article>
+    --Kusnier</article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">4 May 2021</span> <span class="title">'Exercise Weapons
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">4 May 2021</span> <span class="title">'Exercise Weapons
         Calculator' available - just in time for double XP/skill!</span></div>
 <article class="main-article">
     <p>Hello everyone, <br><br> Today I added an 'Exercise Weapons Calculator' to TibiaPal!<br> You can find
@@ -942,10 +1074,14 @@
         I really tried to get it published before the upcoming double XP/skill event, so I hope you make the
         most of it! :)<br>
     </p>
-    <p>--Kusnier</p>
-</article>
+    <p>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">27 Apr 2021</span> <span class="title">Join TibiaPal.com
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">27 Apr 2021</span> <span class="title">Join TibiaPal.com
         community discord!</span></div>
 <article class="main-article">
     <p>Hello everyone, <br><br> Today I created a discord channel for the TibiaPal.com community! In the
@@ -955,10 +1091,14 @@
         you there!<br><br>
         <a href="https://discord.gg/pJEFWr6Fjw">https://discord.gg/pJEFWr6Fjw</a>
     </p>
-    <p>--Kusnier</p>
-</article>
+    <p>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">31 Mar 2021</span> <span class="title">Changes to
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">31 Mar 2021</span> <span class="title">Changes to
         TibiaLootSplit! History and more.</span></div>
 <article class="main-article">
     <p>Hello everyone, <br><br> Today I added the much requested 'History' feature to
@@ -972,10 +1112,14 @@
         for a much friendlier User Experience!<br><br>
         If you experience any issues with the new features please let me know. <br><br>
     </p>
-    <p>I hope you find the new improvements useful!<br>--Kusnier</p>
-</article>
+    <p>I hope you find the new improvements useful!<br>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">17 Mar 2021</span> <span class="title">'Bestiary
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">17 Mar 2021</span> <span class="title">'Bestiary
         Reference' now available.</span></div>
 <article class="main-article">
     <p>Hello everyone, <br><br> Today I added a new feature called 'Bestiary Reference'.<br><br>
@@ -991,10 +1135,14 @@
     </p>
 
 
-    <p>I hope you find it useful!<br>--Kusnier</p>
-</article>
+    <p>I hope you find it useful!<br>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">27 Feb 2021</span> <span class="title">Inviting you to
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">27 Feb 2021</span> <span class="title">Inviting you to
         come chat with me on my Twitch channel!</span></div>
 <article class="main-article">
     <p>Hi everyone, <br><br> Today I added my Twitch stream to the sidebar for you to be able to come and
@@ -1006,10 +1154,14 @@
         Hope to chat to you on stream!
     </p><br>
 
-    <p>--Kusnier</p>
-</article>
+    <p>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">30 Jan 2021</span> <span class="title">Introducing
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">30 Jan 2021</span> <span class="title">Introducing
         'Hunting Places'! </span></div>
 <article class="main-article">
     <p>Hi everyone, <br><br> Today a new feature has been added to the website - 'Hunting Places'!<br><br>
@@ -1020,10 +1172,14 @@
         <br><br>Hope you find it useful!
     </p><br>
 
-    <p>--Kusnier</p>
-</article>
+    <p>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">06 Jan 2021</span> <span class="title">'Boss Timers' now
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">06 Jan 2021</span> <span class="title">'Boss Timers' now
         available</span></div>
 <article class="main-article">
     <p>Hi all, <br><br> Today a new feature has been added to the website - 'Boss Timers'!<br><br> You can
@@ -1033,10 +1189,14 @@
         <br>
     </p><br>
 
-    <p>Enjoy!<br><br>--Kusnier</p>
-</article>
+    <p>Enjoy!<br><br>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">31 Dec 2020</span> <span class="title">Changes to imbue
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">31 Dec 2020</span> <span class="title">Changes to imbue
         calculator</span></div>
 <article class="main-article">
     <p>As of today, the imbue calculator form with item values and imbue type will no longer disappear, and
@@ -1044,10 +1204,14 @@
         <br><br>You will no longer need to fully refresh the page to calculate multiple imbuements.<br><br>
     </p><br>
 
-    <p>Enjoy!<br><br>--Kusnier</p>
-</article>
+    <p>Enjoy!<br><br>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">30 Dec 2020</span> <span class="title">Introducing
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">30 Dec 2020</span> <span class="title">Introducing
         'Offline Training' calculator!</span></div>
 <article class="main-article">
     <p>Have you ever wondered how long it takes to reach a certain skill while offline training? <br><br>
@@ -1060,10 +1224,14 @@
             alt="Offline training tool output"><br><br>
     </p><br>
 
-    <p>Enjoy!<br><br>--Kusnier</p>
-</article>
+    <p>Enjoy!<br><br>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">30 Dec 2020</span> <span class="title">Rashid tracker now
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">30 Dec 2020</span> <span class="title">Rashid tracker now
         available</span></div>
 <article class="main-article">
     <p>Hi all, <br><br>
@@ -1072,10 +1240,14 @@
     </p>
     <br>
 
-    <p>Hope you find it useful.<br><br>--Kusnier</p>
-</article>
+    <p>Hope you find it useful.<br><br>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">26 Dec 2020</span> <span class="title">Exp calculator now
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">26 Dec 2020</span> <span class="title">Exp calculator now
         available</span></div>
 <article class="main-article">
     <p>Hi all, <br><br>
@@ -1087,20 +1259,28 @@
             alt="Exp calculator tool output"><br>
     </p><br>
 
-    <p></p><br>--Kusnier
-</article>
+    <p></p><br>--Kusnier</article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">20 Dec 2020</span> <span class="title">Improvements to
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">20 Dec 2020</span> <span class="title">Improvements to
         Imbue Calculator</span></div>
 <article class="main-article">
     <p>Hi all, <br><br>
         Today I made some changes to the way Imbue Calculator results are displayed.<br>
         The results are now in a table format which should make them easier to read and digest.</p><br>
 
-    <p>--Kusnier</p>
-</article>
+    <p>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">16 Dec 2020</span> <span class="title">Leech Calculator
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">16 Dec 2020</span> <span class="title">Leech Calculator
         now available!</span></div>
 <article class="main-article">
     <p>Hi all, <br><br>
@@ -1108,10 +1288,14 @@
         Check it out by using the navigation bar on the left!</p><br>
 
     <p>Hope you like it!</p> <br>
-    <p>--Kusnier</p>
-</article>
+    <p>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">11 Dec 2020</span> <span class="title">TibiaLootSplit -
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">11 Dec 2020</span> <span class="title">TibiaLootSplit -
         remove players added</span></div>
 <article class="main-article">
     <p>Hi all, <br><br> A new feature for 'TibiaLootSplit' is available from today.</p><br>
@@ -1124,10 +1308,14 @@
         Once you paste your log, you will be presented with a list of players in the log, simply uncheck the
         players you do not want to share loot with and click 'Calculate!'. </p> <br><br>
     <p>Enjoy!</p> <br>
-    <p>--Kusnier</p>
-</article>
+    <p>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">9 Dec 2020</span> <span class="title">New Calculators and
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">9 Dec 2020</span> <span class="title">New Calculators and
         updates</span></div>
 <article class="main-article">
     <p>Hi all, <br><br> A number of new features available today!</p>
@@ -1137,10 +1325,14 @@
         <li>'Imbue Calculator' enhancement to display the total cost and cost/hour of every imbue</li>
     </ul>
     <br>
-    <p>--Kusnier</p>
-</article>
+    <p>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">7 Dec 2020</span> <span class="title">'Imbue
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">7 Dec 2020</span> <span class="title">'Imbue
         Calculator' now available!</span></div>
 <article class="main-article">
     <p>The 'Imbue calculator' feature is now available! Check it out by clicking on 'Imbue Calculator' in
@@ -1149,10 +1341,14 @@
     <p>Hope you like it!
     </p>
     <br>
-    <p>--Kusnier</p>
-</article>
+    <p>--Kusnier</p></article>
+    </div>
+    
 
-<div class="article-date-title"><span class="date">17 Nov 2020</span> <span class="title"> Welcome to
+    
+    
+    <div class="home-news-item" hidden>
+        <div class="article-date-title"><span class="date">17 Nov 2020</span> <span class="title"> Welcome to
         TibiaPal.com!</span></div>
 <article class="main-article">
     <p>Hello and welcome to TibiaPal.com! You are most likely coming here from tibialootsplit.com, in which
@@ -1168,8 +1364,20 @@
         where using the built-in game house search takes a lot of time.
     </p>
     <p>Anyway, I have plenty more ideas so stay tuned!</p><br>
-    <p>--Kusnier</p>
-</article>
+    <p>--Kusnier</p></article>
+    </div>
+    
+
+    
+    
+
+</div>
+<nav class="home-news-pagination" id="news-pagination" aria-label="News pages" hidden>
+    <button type="button" id="news-previous" aria-controls="home-news" disabled>Previous</button>
+    <span id="news-page-status" role="status" aria-live="polite" aria-atomic="true"></span>
+    <button type="button" id="news-next" aria-controls="home-news">Next</button>
+</nav>
+<noscript><style>.home-news-item[hidden] { display: block !important; }</style></noscript>
 
     </section>
     
@@ -1179,11 +1387,12 @@
                 <article class="feature-item feature-item--discord">
                     <header class="content-top">
                         <span class="feature-item__eyebrow">Community</span>
-                        <h4 class="feature-item__title">Join the TibiaPal & Kusnier Discord</h4>
+                        <h4 class="feature-item__title">TibiaPal Discord</h4>
                     </header>
-                    <a class="feature-item__cta" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
-                        discord.gg/Kusnier
-                    </a><br>
+                    <a class="feature-item__cta discord-join" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
+                        <img src="/images/site-decor/discord.svg" width="20" height="20" alt="">
+                        <span>Join Discord</span>
+                    </a>
                 </article>
                 
                 <!-- IglaOTS -->
@@ -1262,7 +1471,9 @@
             <br>
         </aside>
         <aside id="left-footer-space"></aside>
-        <footer id="footer"><!--
+        <footer id="footer">
+            <div class="site-footer__ornament" aria-hidden="true"></div>
+            <p class="site-footer__text">TibiaPal · Tibia tools &amp; guides · Created by Kusnier</p><!--
             <p id="footerParagraph">
                 Tibia and all products related to Tibia are copyrighted by <a href="https://www.cipsoft.com"
                     target="_blank">CipSoft GmbH</a>. The official

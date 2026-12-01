@@ -115,3 +115,333 @@
         -moz-appearance: textfield
         -webkit-appearance: textfield
         appearance: textfield
+// Bestiary reference refresh: matching the Wheel of Destiny panel skin.
+.bestiary-reference
+    color: #e7f2ff
+    font: 12px/1.45 Verdana, Arial, sans-serif
+    text-align: left
+
+    *, *::before, *::after
+        box-sizing: border-box
+
+    [hidden]
+        display: none !important
+
+    p
+        display: block
+        margin: 0
+
+    .br-header
+        margin-bottom: 12px
+
+    .br-header h1
+        margin: 0 0 6px
+        color: #e7f2ff
+        font: bold 20px/1.3 Verdana, Arial, sans-serif
+
+    .br-header p, .br-empty p
+        color: #9bb4ce
+
+    .br-legend
+        display: flex
+        flex-wrap: wrap
+        gap: 8px 18px
+        margin-bottom: 12px
+        color: #9bb4ce
+        font-size: 11px
+
+    .br-legend > span
+        display: flex
+        align-items: center
+        gap: 6px
+
+    .br-background
+        margin-bottom: 16px
+        border: 1px solid #173b61
+        background: #0a1a31
+        color: #9bb4ce
+        font-size: 11px
+
+    .br-background summary
+        padding: 10px 12px
+        color: #cbd4ff
+        cursor: pointer
+
+    .br-background ol
+        margin: 0
+        padding: 4px 16px 14px 32px
+
+    .br-background li + li
+        margin-top: 10px
+
+    .br-panel
+        min-width: 0
+        border: 1px solid #315f91
+        background: linear-gradient(145deg, #0b1b32, #071326)
+        box-shadow: 0 5px 18px #020814
+
+    .br-caption
+        display: flex
+        justify-content: space-between
+        align-items: center
+        flex-wrap: wrap
+        gap: 6px
+        margin: 0
+        padding: 8px 12px
+        border-bottom: 1px solid #2d8cf8
+        background: linear-gradient(#16375f, #0b203b)
+        color: #eef6ff
+        font: bold 12px/1.4 Verdana, Arial, sans-serif
+        letter-spacing: 1.5px
+        text-transform: uppercase
+        text-shadow: 1px 1px #000
+
+    .br-caption h2
+        margin: 0
+        font: inherit
+
+    .br-caption > span
+        color: #9bb4ce
+        font-size: 11px
+        font-weight: normal
+        letter-spacing: 0
+        text-transform: none
+
+    .br-filter-body
+        padding: 12px
+        background: #0a1a31
+
+    .br-toolbar
+        display: flex
+        align-items: flex-end
+        flex-wrap: wrap
+        gap: 12px
+        margin-bottom: 12px
+
+    .br-search
+        flex: 1 1 220px
+        min-width: 0
+
+    .br-search label, .br-filters-grid label
+        display: block
+        margin-bottom: 6px
+        color: #9bb4ce
+        font-size: 11px
+
+    .br-search input, .br-filters-grid select
+        width: 100%
+        min-width: 0
+        min-height: 34px
+        padding: 6px 9px
+        border: 1px solid #315f91
+        border-radius: 0
+        background: #071426
+        box-shadow: inset 0 0 0 1px #071525
+        color: #e7f2ff
+        font: 12px/1.4 Verdana, Arial, sans-serif
+
+    .br-search input::placeholder
+        color: #9bb4ce
+
+    .br-filters-grid
+        display: grid
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        gap: 12px
+
+    button.br-reset, .br-empty button
+        min-height: 34px
+        padding: 6px 12px
+        border: 1px solid #315f91
+        border-radius: 0
+        background: linear-gradient(#1a4677, #0c2848)
+        box-shadow: inset 0 0 0 1px #071525
+        color: #e7f2ff
+        font: bold 11px/1.4 Verdana, Arial, sans-serif
+        cursor: pointer
+
+    button.br-reset:hover, .br-empty button:hover
+        filter: brightness(1.2)
+
+    button:focus-visible, select:focus-visible, input:focus-visible, .br-table-scroll:focus-visible, a:focus-visible, summary:focus-visible
+        outline: 2px solid #2d8cf8
+        outline-offset: 3px
+
+    .br-tabs
+        display: flex
+        gap: 4px
+        margin: 16px 0
+        padding: 4px
+        border: 1px solid #315f91
+        background: #071326
+
+    .br-tabs button
+        display: flex
+        flex: 1
+        align-items: center
+        justify-content: center
+        flex-wrap: wrap
+        gap: 8px
+        min-width: 0
+        min-height: 40px
+        margin: 0
+        padding: 8px
+        border: 1px solid transparent
+        background: transparent
+        color: #9bb4ce
+        font: bold 12px/1.4 Verdana, Arial, sans-serif
+        cursor: pointer
+
+    .br-tabs button span
+        color: #9bb4ce
+        font-size: 10px
+        font-weight: normal
+        font-variant-numeric: tabular-nums
+
+    .br-tabs button:hover
+        border-color: #315f91
+        background: #16375f
+        color: #e7f2ff
+
+    .br-tabs button.active
+        border-color: #64c7ff
+        background: #23588d
+        color: #e7f2ff
+
+    .tabcontent
+        padding: 0
+
+    .br-section-info
+        padding: 10px 12px
+        border-bottom: 1px solid #173b61
+        background: #0a1a31
+        color: #9bb4ce
+        font-size: 11px
+
+    .br-table-scroll
+        width: 100%
+        overflow-x: auto
+
+    .bestiary_table
+        display: table
+        width: 100%
+        min-width: 600px
+        margin: 0
+        border-collapse: collapse
+        table-layout: auto
+        font-size: 12px
+
+    .bestiary_table th, .bestiary_table td
+        width: auto
+        padding: 10px 12px
+        border-bottom: 1px solid #173b61
+        text-align: left
+        vertical-align: middle
+        color: #e7f2ff
+
+    .bestiary_table th
+        background: #0c2848
+        color: #9bb4ce
+        font-size: 11px
+        font-weight: normal
+
+    .bestiary_table th:first-child
+        width: 29%
+
+    .bestiary_table tbody tr
+        background: #0a1a31
+
+    .bestiary_table tbody tr:nth-child(even)
+        background: #0d2038
+
+    .bestiary_table tbody tr:hover
+        background: #16375f
+
+    .bestiary_table td:first-child
+        font-weight: bold
+
+    .bestiary_table td:nth-child(2)
+        width: 95px
+        color: #cbd4ff
+        font-variant-numeric: tabular-nums
+
+    .bestiary_table td:nth-child(3)
+        width: 100px
+
+    .bestiary_table td:nth-child(4)
+        color: #9bb4ce
+        font-size: 11px
+
+    .br-difficulty
+        display: inline-block
+        padding: 3px 6px
+        border: 1px solid #173b61
+        background: #071426
+        font-size: 10px
+        font-weight: bold
+        white-space: nowrap
+
+    .br-difficulty[data-difficulty="Easy"]
+        color: #9dd5ba
+
+    .br-difficulty[data-difficulty="Medium"]
+        color: #ffd28c
+
+    .br-difficulty[data-difficulty="Hard"]
+        color: #ff9a9a
+
+    .br-empty
+        padding: 28px 16px
+        text-align: center
+
+    .br-empty strong
+        display: block
+        margin-bottom: 6px
+
+    .br-empty button
+        margin-top: 14px
+
+@media (max-width: 600px)
+    .bestiary-reference
+        button.br-reset, .br-search input, .br-filters-grid select, .br-tabs button
+            min-height: 40px
+
+        .br-tabs button
+            padding: 8px 4px
+            font-size: 11px
+
+        .bestiary_table th, .bestiary_table td
+            padding: 8px
+
+        .bestiary_table
+            min-width: 560px
+
+.bosstiary-reference
+    .bs-level
+        max-width: 360px
+
+    .bs-level label span
+        font-weight: normal
+
+    .bestiary_table td:nth-child(3)
+        width: auto
+        color: #9bb4ce
+        font-size: 11px
+
+    .bestiary_table th:nth-child(2)
+        width: 95px
+        white-space: nowrap
+
+    .bs-notes
+        margin: 0
+        border: 0
+        border-bottom: 1px solid #173b61
+
+    .bs-notes > div
+        padding: 0 12px 12px
+
+@media (max-width: 600px)
+    .bosstiary-reference .br-tabs button
+        flex-direction: column
+        gap: 4px
+        padding: 8px 2px
+        font-size: 10px
