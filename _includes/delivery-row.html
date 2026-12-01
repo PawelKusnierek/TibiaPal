@@ -1,0 +1,6 @@
+<tr>
+    <td><img src="{{ '/images/deliveries/' | append: include.delivery.icon | relative_url }}" width="32" height="32" alt="" loading="lazy" decoding="async"></td>
+    <td>{% if include.delivery.link != '' and include.delivery.link != 'https://youtu.be/' %}<a href="{{ include.delivery.link }}" target="_blank" rel="noopener">{{ include.delivery.name | escape }}</a>{% else %}{{ include.delivery.name | escape }}{% endif %}</td>
+    <td class="wd-price">{{ include.delivery.price }}</td>
+    <td><span class="wd-value" data-value="{{ include.delivery.value }}">{{ include.delivery.value }}</span></td>
+</tr>

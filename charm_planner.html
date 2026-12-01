@@ -2,215 +2,343 @@
 layout: default
 title: "Tibia Charm Planner | TibiaPal.com"
 description: "Plan your Tibia charms - assign major and minor charm stages and see how many charm points you've used and how many you have left."
-scripts: <script src="scripts/charm_planner.js"></script>
+scripts: <script src="scripts/charm_planner.js?v=20261201-2"></script>
 ---
 
-<p id="charm_planner_info">
-    <span style="color: gold"><b>HOW TO USE:</b></span> Left/right click to add/remove charm stage.
-</p>
-<br>
+<section class="charm-planner" aria-labelledby="charm-planner-title">
+    <header class="cp-header">
+        <h1 id="charm-planner-title">Charm Planner</h1>
+        <p>Assign charm stages and plan your major points and minor echoes.</p>
+    </header>
 
-<p class="planner_para" id="max_charm_points_para">
-    <label id="max_charm_points_label" for="max_charm_points">(Optional) Your Charm Points:</label>
-    <input type="text" id="max_charm_points" name="max_charm_points" placeholder="Charm points, e.g. 7500"
-        autocomplete="off"><br>
-</p>
+    <section class="cp-panel cp-points" aria-labelledby="cp-points-title">
+        <h2 class="cp-caption" id="cp-points-title">Charm points</h2>
+        <div class="cp-toolbar">
+            <div class="cp-budget">
+                <label for="max_charm_points">Major point budget</label>
+                <input type="number" id="max_charm_points" name="max_charm_points" min="0" step="1" inputmode="numeric" placeholder="No limit" autocomplete="off" aria-describedby="cp-budget-hint">
+                <small id="cp-budget-hint">Optional</small>
+            </div>
+            <button type="button" id="reset_charms" class="cp-reset">Reset charms</button>
+        </div>
+        <div class="cp-summary" aria-label="Charm point summary">
+            <div class="cp-stat"><span>Major points used</span><strong id="charm_planner_summary_total">0</strong></div>
+            <div class="cp-stat"><span>Major points left</span><strong id="charm_planner_summary_remaining">No limit</strong></div>
+            <div class="cp-stat"><span>Minor echoes used</span><strong id="charm_planner_summary_total_echoes">0</strong></div>
+            <div class="cp-stat"><span>Minor echoes left</span><strong id="charm_planner_summary_total_echoes_leftover">100</strong></div>
+        </div>
+    </section>
+    <p id="error_message" class="cp-error" role="alert" hidden></p>
 
-<p class="planner_para" id="charm_planner_summary_total">
-    Total <b>Major</b> charm points used: <b>0</b>
-</p>
-<br>
-<p class="planner_para" id="charm_planner_summary_total_echoes">
-    Total <b>Minor</b> charm points used: <b>0</b>
-</p>
-<br>
-<p class="planner_para" id="charm_planner_summary_total_echoes_leftover">
-    Total <b>Minor</b> charm points available: <b>100</b>
-</p>
-<br>
-<p class="planner_para" id="assigned_majors">
-    Assigned <b>Major</b> charms:
-    </p>
-<br>
-<p class="planner_para" id="assigned_minors">
-    Assigned <b>Minor</b> charms:
-</p>
-<p class="planner_para" id="charm_description">
-    Charm Description: 
-</p>
-<p class="planner_para" id="error_message">
-    Error Message:
-</p>
-<br>
-<div id="reset_button_container">
-    <input type="submit" id="reset_charms" value="Reset All" onclick="event.preventDefault(); reset_charms()" />
-</div>
-<br>
+    <div class="cp-workspace">
+        <aside class="cp-sidebar" aria-label="Charm information and assignments">
+            <section class="cp-panel">
+                <h2 class="cp-caption">Information</h2>
+                <div class="cp-inspector">
+                    <img id="charm_description_icon" src="{{ '/images/charms/low_blow.png' | relative_url }}" width="48" height="48" alt="" hidden>
+                    <h3 id="charm_description_name">Select a charm</h3>
+                    <p id="charm_description">Move the cursor over a charm or focus a control to see its effect.</p>
+                    <small>Effect values follow stages 1 / 2 / 3.</small>
+                </div>
+            </section>
+            <section class="cp-panel cp-plan">
+                <h2 class="cp-caption">Assigned charms <span id="cp-selected-count">0 selected</span></h2>
+                <div class="cp-assigned-columns">
+                    <section aria-labelledby="cp-major-heading"><h3 id="cp-major-heading">Major charms</h3><div id="assigned_majors"><p class="cp-empty">None assigned</p></div></section>
+                    <section aria-labelledby="cp-minor-heading"><h3 id="cp-minor-heading">Minor charms</h3><div id="assigned_minors"><p class="cp-empty">None assigned</p></div></section>
+                </div>
+            </section>
+        </aside>
 
-<!-- Tab links -->
-<div class="charm_tab">
-  <button class="tablinks active" onclick="show_tab(event, 'Major Charms')">Major Charms</button>
-  <button class="tablinks" onclick="show_tab(event, 'Minor Charms')">Minor Charms</button>
-</div>
-
-<!-- Tab content -->
-<div id="Major Charms" class="tabcontent">
-      <div id="planner_major_charms">
-        <div class="charm_div" id="low_blow" onclick="charm_pressed('low_blow')" onmouseover="description_on_hover('low_blow')" oncontextmenu="charm_unpressed('low_blow');return false;">
-            <div>Low Blow</div>
-            <img src="{{"images/charms/low_blow.png" | relative_url}}" alt="low_blow_charm_image" width="80px">
-            <div id="low_blow_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 800, 1200, 4000</span>
-        </div>
-        <div class="charm_div" id="savage_blow" onclick="charm_pressed('savage_blow')" onmouseover="description_on_hover('savage_blow')" oncontextmenu="charm_unpressed('savage_blow');return false;">
-            <div>Savage Blow</div>
-            <img src="{{"images/charms/savage_blow.png" | relative_url}}" alt="savage_blow_charm_image" width="80px">
-            <div id="savage_blow_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 800, 1200, 4000</span>
-        </div>
-        <div class="charm_div" id="overpower" onclick="charm_pressed('overpower')" onmouseover="description_on_hover('overpower')" oncontextmenu="charm_unpressed('overpower');return false;">
-            <div>Overpower</div>
-            <img src="{{"images/charms/overpower.png" | relative_url}}" alt="overpower_charm_image" width="80px">
-            <div id="overpower_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 600, 900, 3000</span>
-        </div>
-        <div class="charm_div" id="overflux" onclick="charm_pressed('overflux')" onmouseover="description_on_hover('overflux')" oncontextmenu="charm_unpressed('overflux');return false;">
-            <div>Overflux</div>
-            <img src="{{"images/charms/overflux.png" | relative_url}}" alt="overflux_charm_image" width="80px">
-            <div id="overflux_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 600, 900, 3000</span>
-        </div>
-        <div class="charm_div" id="carnage" onclick="charm_pressed('carnage')" onmouseover="description_on_hover('carnage')" oncontextmenu="charm_unpressed('carnage');return false;">
-            <div>Carnage</div>
-            <img src="{{"images/charms/carnage.png" | relative_url}}" alt="carnage_charm_image" width="80px">
-            <div id="carnage_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 600, 900, 3000</span>
-        </div>
-        <div class="charm_div" id="parry" onclick="charm_pressed('parry')" onmouseover="description_on_hover('parry')" oncontextmenu="charm_unpressed('parry');return false;">
-            <div>Parry</div>
-            <img src="{{"images/charms/parry.png" | relative_url}}" alt="parry_charm_image" width="80px">
-            <div id="parry_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 400, 600, 2000</span>
-        </div>
-        <div class="charm_div" id="dodge" onclick="charm_pressed('dodge')" onmouseover="description_on_hover('dodge')" oncontextmenu="charm_unpressed('dodge');return false;">
-            <div>Dodge</div>
-            <img src="{{"images/charms/dodge.png" | relative_url}}" alt="dodge_charm_image" width="80px">
-            <div id="dodge_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 240, 360, 1200</span>
-        </div>
-        <div class="charm_div" id="wound" onclick="charm_pressed('wound')" onmouseover="description_on_hover('wound')" oncontextmenu="charm_unpressed('wound');return false;">
-            <div>Wound</div>
-            <img src="{{"images/charms/wound.png" | relative_url}}" alt="wound_charm_image" width="80px">
-            <div id="wound_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 240, 360, 1200</span>
-        </div>
-        <div class="charm_div" id="poison" onclick="charm_pressed('poison')" onmouseover="description_on_hover('poison')" oncontextmenu="charm_unpressed('poison');return false;">
-            <div>Poison</div>
-            <img src="{{"images/charms/poison.png" | relative_url}}" alt="poison_charm_image" width="80px">
-            <div id="poison_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 240, 360, 1200</span>
-        </div>
-
-        <div class="charm_div" id="freeze" onclick="charm_pressed('freeze')" onmouseover="description_on_hover('freeze')" oncontextmenu="charm_unpressed('freeze');return false;">
-            <div>Freeze</div>
-            <img src="{{"images/charms/freeze.png" | relative_url}}" alt="freeze_charm_image" width="80px">
-            <div id="freeze_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 320, 480, 1600</span>
-        </div>
-        <div class="charm_div" id="zap" onclick="charm_pressed('zap')" onmouseover="description_on_hover('zap')" oncontextmenu="charm_unpressed('zap');return false;">
-            <div>Zap</div>
-            <img src="{{"images/charms/zap.png" | relative_url}}" alt="zap_charm_image" width="80px">
-            <div id="zap_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 320, 480, 1600</span>
-        </div>
-        <div class="charm_div" id="curse" onclick="charm_pressed('curse')" onmouseover="description_on_hover('curse')" oncontextmenu="charm_unpressed('curse');return false;">
-            <div>Curse</div>
-            <img src="{{"images/charms/curse.png" | relative_url}}" alt="curse_charm_image" width="80px">
-            <div id="curse_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 360, 540, 1800</span>
-        </div>
-        <div class="charm_div" id="enflame" onclick="charm_pressed('enflame')" onmouseover="description_on_hover('enflame')" oncontextmenu="charm_unpressed('enflame');return false;">
-            <div>Enflame</div>
-            <img src="{{"images/charms/enflame.png" | relative_url}}" alt="enflame_charm_image" width="80px">
-            <div id="enflame_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 400, 600, 2000</span>
-        </div>
-        <div class="charm_div" id="divine_wrath" onclick="charm_pressed('divine_wrath')" onmouseover="description_on_hover('divine_wrath')" oncontextmenu="charm_unpressed('divine_wrath');return false;">
-            <div>Divine Wrath</div>
-            <img src="{{"images/charms/divine_wrath.png" | relative_url}}" alt="divine_wrath_charm_image" width="80px">
-            <div id="divine_wrath_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 600, 900, 3000</span>
+        <section class="cp-panel cp-catalog" aria-label="Available charms">
+            <div class="charm_tab" aria-label="Charm categories">
+                <button type="button" class="tablinks active" data-panel="Major Charms" aria-pressed="true" onclick="show_tab(event, 'Major Charms')">Major charms <span>14</span></button>
+                <button type="button" class="tablinks" data-panel="Minor Charms" aria-pressed="false" onclick="show_tab(event, 'Minor Charms')">Minor charms <span>11</span></button>
+            </div>
+            <p class="cp-help">Choose a stage for each charm. Select 0 to remove it from your plan.</p>
+    <div id="Major Charms" class="tabcontent" style="display: block">
+        <div id="planner_major_charms" class="cp-grid">
+            <article class="charm_div" id="low_blow" data-charm="low_blow" data-stage="0" aria-label="Low Blow">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Low Blow">
+                    <span class="cp-charm-name">Low Blow</span>
+                    <img src="{{ '/images/charms/low_blow.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="low_blow_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Low Blow stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Low Blow: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Low Blow: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Low Blow: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Low Blow: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>800 / 1,200 / 4,000</p>
+            </article>
+            <article class="charm_div" id="savage_blow" data-charm="savage_blow" data-stage="0" aria-label="Savage Blow">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Savage Blow">
+                    <span class="cp-charm-name">Savage Blow</span>
+                    <img src="{{ '/images/charms/savage_blow.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="savage_blow_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Savage Blow stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Savage Blow: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Savage Blow: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Savage Blow: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Savage Blow: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>800 / 1,200 / 4,000</p>
+            </article>
+            <article class="charm_div" id="overpower" data-charm="overpower" data-stage="0" aria-label="Overpower">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Overpower">
+                    <span class="cp-charm-name">Overpower</span>
+                    <img src="{{ '/images/charms/overpower.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="overpower_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Overpower stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Overpower: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Overpower: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Overpower: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Overpower: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>600 / 900 / 3,000</p>
+            </article>
+            <article class="charm_div" id="overflux" data-charm="overflux" data-stage="0" aria-label="Overflux">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Overflux">
+                    <span class="cp-charm-name">Overflux</span>
+                    <img src="{{ '/images/charms/overflux.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="overflux_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Overflux stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Overflux: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Overflux: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Overflux: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Overflux: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>600 / 900 / 3,000</p>
+            </article>
+            <article class="charm_div" id="carnage" data-charm="carnage" data-stage="0" aria-label="Carnage">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Carnage">
+                    <span class="cp-charm-name">Carnage</span>
+                    <img src="{{ '/images/charms/carnage.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="carnage_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Carnage stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Carnage: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Carnage: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Carnage: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Carnage: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>600 / 900 / 3,000</p>
+            </article>
+            <article class="charm_div" id="parry" data-charm="parry" data-stage="0" aria-label="Parry">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Parry">
+                    <span class="cp-charm-name">Parry</span>
+                    <img src="{{ '/images/charms/parry.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="parry_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Parry stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Parry: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Parry: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Parry: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Parry: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>400 / 600 / 2,000</p>
+            </article>
+            <article class="charm_div" id="dodge" data-charm="dodge" data-stage="0" aria-label="Dodge">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Dodge">
+                    <span class="cp-charm-name">Dodge</span>
+                    <img src="{{ '/images/charms/dodge.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="dodge_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Dodge stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Dodge: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Dodge: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Dodge: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Dodge: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>240 / 360 / 1,200</p>
+            </article>
+            <article class="charm_div" id="wound" data-charm="wound" data-stage="0" aria-label="Wound">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Wound">
+                    <span class="cp-charm-name">Wound</span>
+                    <img src="{{ '/images/charms/wound.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="wound_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Wound stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Wound: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Wound: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Wound: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Wound: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>240 / 360 / 1,200</p>
+            </article>
+            <article class="charm_div" id="poison" data-charm="poison" data-stage="0" aria-label="Poison">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Poison">
+                    <span class="cp-charm-name">Poison</span>
+                    <img src="{{ '/images/charms/poison.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="poison_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Poison stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Poison: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Poison: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Poison: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Poison: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>240 / 360 / 1,200</p>
+            </article>
+            <article class="charm_div" id="freeze" data-charm="freeze" data-stage="0" aria-label="Freeze">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Freeze">
+                    <span class="cp-charm-name">Freeze</span>
+                    <img src="{{ '/images/charms/freeze.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="freeze_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Freeze stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Freeze: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Freeze: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Freeze: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Freeze: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>320 / 480 / 1,600</p>
+            </article>
+            <article class="charm_div" id="zap" data-charm="zap" data-stage="0" aria-label="Zap">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Zap">
+                    <span class="cp-charm-name">Zap</span>
+                    <img src="{{ '/images/charms/zap.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="zap_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Zap stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Zap: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Zap: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Zap: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Zap: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>320 / 480 / 1,600</p>
+            </article>
+            <article class="charm_div" id="curse" data-charm="curse" data-stage="0" aria-label="Curse">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Curse">
+                    <span class="cp-charm-name">Curse</span>
+                    <img src="{{ '/images/charms/curse.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="curse_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Curse stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Curse: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Curse: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Curse: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Curse: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>360 / 540 / 1,800</p>
+            </article>
+            <article class="charm_div" id="enflame" data-charm="enflame" data-stage="0" aria-label="Enflame">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Enflame">
+                    <span class="cp-charm-name">Enflame</span>
+                    <img src="{{ '/images/charms/enflame.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="enflame_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Enflame stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Enflame: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Enflame: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Enflame: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Enflame: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>400 / 600 / 2,000</p>
+            </article>
+            <article class="charm_div" id="divine_wrath" data-charm="divine_wrath" data-stage="0" aria-label="Divine Wrath">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Divine Wrath">
+                    <span class="cp-charm-name">Divine Wrath</span>
+                    <img src="{{ '/images/charms/divine_wrath.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="divine_wrath_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Divine Wrath stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Divine Wrath: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Divine Wrath: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Divine Wrath: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Divine Wrath: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>600 / 900 / 3,000</p>
+            </article>
         </div>
     </div>
-</div>
-
-<div id="Minor Charms" class="tabcontent">
-  <div id="planner_minor_charms">
-        <div class="charm_div" id="fatal_hold" onclick="charm_pressed('fatal_hold')" onmouseover="description_on_hover('fatal_hold')" oncontextmenu="charm_unpressed('fatal_hold');return false;">
-            <div>Fatal Hold</div>
-            <img src="{{"images/charms/fatal_hold.png" | relative_url}}" alt="fatal_hold_charm_image" width="80px">
-            <div id="fatal_hold_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 100, 150, 225</span>
-        </div>
-        <div class="charm_div" id="void_inversion" onclick="charm_pressed('void_inversion')" onmouseover="description_on_hover('void_inversion')" oncontextmenu="charm_unpressed('void_inversion');return false;">
-            <div>Void Inversion</div>
-            <img src="{{"images/charms/void_inversion.png" | relative_url}}" alt="void_inversion_charm_image" width="80px">
-            <div id="void_inversion_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 100, 150, 225</span>
-        </div>
-        <div class="charm_div" id="vampiric_embrace" onclick="charm_pressed('vampiric_embrace')" onmouseover="description_on_hover('vampiric_embrace')" oncontextmenu="charm_unpressed('vampiric_embrace');return false;">
-            <div>Vampiric Embrace</div>
-            <img src="{{"images/charms/vampiric_embrace.png" | relative_url}}" alt="vampiric_embrace_charm_image" width="80px">
-            <div id="vampiric_embrace_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 100, 150, 225</span>
-        </div>
-        <div class="charm_div" id="voids_call" onclick="charm_pressed('voids_call')" onmouseover="description_on_hover('voids_call')" oncontextmenu="charm_unpressed('voids_call');return false;">
-            <div>Void's Call</div>
-            <img src="{{"images/charms/voids_call.png" | relative_url}}" alt="voids_call_charm_image" width="80px">
-            <div id="voids_call_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 100, 150, 225</span>
-        </div>
-        <div class="charm_div" id="gut" onclick="charm_pressed('gut')" onmouseover="description_on_hover('gut')" oncontextmenu="charm_unpressed('gut');return false;">
-            <div>Gut</div>
-            <img src="{{"images/charms/gut.png" | relative_url}}" alt="gut_charm_image" width="80px">
-            <div id="gut_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 100, 150, 225</span>
-        </div>
-        <div class="charm_div" id="scavenge" onclick="charm_pressed('scavenge')" onmouseover="description_on_hover('scavenge')" oncontextmenu="charm_unpressed('scavenge');return false;">
-            <div>Scavenge</div>
-            <img src="{{"images/charms/scavenge.png" | relative_url}}" alt="scavenge_charm_image" width="80px">
-            <div id="scavenge_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 100, 150, 225</span>
-        </div>
-        <div class="charm_div" id="adrenaline_burst" onclick="charm_pressed('adrenaline_burst')" onmouseover="description_on_hover('adrenaline_burst')" oncontextmenu="charm_unpressed('adrenaline_burst');return false;">
-            <div>Adrenaline Burst</div>
-            <img src="{{"images/charms/adrenaline_burst.png" | relative_url}}" alt="adrenaline_burst_charm_image" width="80px">
-            <div id="adrenaline_burst_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 100, 150, 225</span>
-        </div>
-        <div class="charm_div" id="cleanse" onclick="charm_pressed('cleanse')" onmouseover="description_on_hover('cleanse')" oncontextmenu="charm_unpressed('cleanse');return false;">
-            <div>Cleanse</div>
-            <img src="{{"images/charms/cleanse.png" | relative_url}}" alt="cleanse_charm_image" width="80px">
-            <div id="cleanse_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 100, 150, 225</span>
-        </div>
-        <div class="charm_div" id="cripple" onclick="charm_pressed('cripple')" onmouseover="description_on_hover('cripple')" oncontextmenu="charm_unpressed('cripple');return false;">
-            <div>Cripple</div>
-            <img src="{{"images/charms/cripple.png" | relative_url}}" alt="cripple_charm_image" width="80px">
-            <div id="cripple_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 100, 150, 225</span>
-        </div>
-        <div class="charm_div" id="numb" onclick="charm_pressed('numb')" onmouseover="description_on_hover('numb')" oncontextmenu="charm_unpressed('numb');return false;">
-            <div>Numb</div>
-            <img src="{{"images/charms/numb.png" | relative_url}}" alt="numb_charm_image" width="80px">
-            <div id="numb_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 100, 150, 225</span>
-        </div>
-        <div class="charm_div" id="bless" onclick="charm_pressed('bless')" onmouseover="description_on_hover('bless')" oncontextmenu="charm_unpressed('bless');return false;">
-            <div>Bless</div>
-            <img src="{{"images/charms/bless.png" | relative_url}}" alt="bless_charm_image" width="80px">
-            <div id="bless_stage">Stage: 0</div>
-            <span style="font-size:12px">Cost: 100, 150, 225</span>
+    <div id="Minor Charms" class="tabcontent">
+        <div id="planner_minor_charms" class="cp-grid">
+            <article class="charm_div" id="fatal_hold" data-charm="fatal_hold" data-stage="0" aria-label="Fatal Hold">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Fatal Hold">
+                    <span class="cp-charm-name">Fatal Hold</span>
+                    <img src="{{ '/images/charms/fatal_hold.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="fatal_hold_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Fatal Hold stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Fatal Hold: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Fatal Hold: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Fatal Hold: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Fatal Hold: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
+            </article>
+            <article class="charm_div" id="void_inversion" data-charm="void_inversion" data-stage="0" aria-label="Void Inversion">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Void Inversion">
+                    <span class="cp-charm-name">Void Inversion</span>
+                    <img src="{{ '/images/charms/void_inversion.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="void_inversion_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Void Inversion stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Void Inversion: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Void Inversion: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Void Inversion: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Void Inversion: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
+            </article>
+            <article class="charm_div" id="vampiric_embrace" data-charm="vampiric_embrace" data-stage="0" aria-label="Vampiric Embrace">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Vampiric Embrace">
+                    <span class="cp-charm-name">Vampiric Embrace</span>
+                    <img src="{{ '/images/charms/vampiric_embrace.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="vampiric_embrace_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Vampiric Embrace stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Vampiric Embrace: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Vampiric Embrace: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Vampiric Embrace: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Vampiric Embrace: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
+            </article>
+            <article class="charm_div" id="voids_call" data-charm="voids_call" data-stage="0" aria-label="Void's Call">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Void's Call">
+                    <span class="cp-charm-name">Void's Call</span>
+                    <img src="{{ '/images/charms/voids_call.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="voids_call_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Void's Call stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Void's Call: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Void's Call: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Void's Call: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Void's Call: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
+            </article>
+            <article class="charm_div" id="gut" data-charm="gut" data-stage="0" aria-label="Gut">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Gut">
+                    <span class="cp-charm-name">Gut</span>
+                    <img src="{{ '/images/charms/gut.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="gut_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Gut stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Gut: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Gut: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Gut: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Gut: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
+            </article>
+            <article class="charm_div" id="scavenge" data-charm="scavenge" data-stage="0" aria-label="Scavenge">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Scavenge">
+                    <span class="cp-charm-name">Scavenge</span>
+                    <img src="{{ '/images/charms/scavenge.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="scavenge_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Scavenge stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Scavenge: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Scavenge: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Scavenge: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Scavenge: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
+            </article>
+            <article class="charm_div" id="adrenaline_burst" data-charm="adrenaline_burst" data-stage="0" aria-label="Adrenaline Burst">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Adrenaline Burst">
+                    <span class="cp-charm-name">Adrenaline Burst</span>
+                    <img src="{{ '/images/charms/adrenaline_burst.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="adrenaline_burst_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Adrenaline Burst stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Adrenaline Burst: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Adrenaline Burst: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Adrenaline Burst: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Adrenaline Burst: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
+            </article>
+            <article class="charm_div" id="cleanse" data-charm="cleanse" data-stage="0" aria-label="Cleanse">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Cleanse">
+                    <span class="cp-charm-name">Cleanse</span>
+                    <img src="{{ '/images/charms/cleanse.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="cleanse_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Cleanse stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Cleanse: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Cleanse: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Cleanse: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Cleanse: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
+            </article>
+            <article class="charm_div" id="cripple" data-charm="cripple" data-stage="0" aria-label="Cripple">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Cripple">
+                    <span class="cp-charm-name">Cripple</span>
+                    <img src="{{ '/images/charms/cripple.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="cripple_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Cripple stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Cripple: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Cripple: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Cripple: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Cripple: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
+            </article>
+            <article class="charm_div" id="numb" data-charm="numb" data-stage="0" aria-label="Numb">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Numb">
+                    <span class="cp-charm-name">Numb</span>
+                    <img src="{{ '/images/charms/numb.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="numb_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Numb stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Numb: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Numb: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Numb: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Numb: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
+            </article>
+            <article class="charm_div" id="bless" data-charm="bless" data-stage="0" aria-label="Bless">
+                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Bless">
+                    <span class="cp-charm-name">Bless</span>
+                    <img src="{{ '/images/charms/bless.png' | relative_url }}" width="64" height="64" alt="">
+                </button>
+                <div class="cp-stage-picker">
+                    <span class="cp-stage-label" id="bless_stage">Stage 0 / 3</span>
+                    <div class="cp-stage-options" role="group" aria-label="Bless stage"><button type="button" class="selected" data-charm-stage="0" aria-pressed="true" aria-label="Bless: stage 0">0</button><button type="button" data-charm-stage="1" aria-pressed="false" aria-label="Bless: stage 1">I</button><button type="button" data-charm-stage="2" aria-pressed="false" aria-label="Bless: stage 2">II</button><button type="button" data-charm-stage="3" aria-pressed="false" aria-label="Bless: stage 3">III</button></div>
+                </div>
+                <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
+            </article>
         </div>
     </div>
-</div>
+        </section>
+    </div>
+</section>

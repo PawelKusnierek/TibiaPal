@@ -78,7 +78,7 @@
 html:not(.planner-embed) body {
   background-image: url(../images/Background_Artwork.webp?v=20261130-2) !important;
   background-size: 1600px 800px !important;
-  background-position: 300px top !important;
+  background-position: center top !important;
   background-repeat: no-repeat !important;
 }
 

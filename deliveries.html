@@ -2,379 +2,62 @@
 layout: default
 title: "Tibia Weekly Deliveries - Item Market Values | TibiaPal.com"
 description: "Tibia weekly delivery items with NPC prices and approximate market values for Rashid, the Djinns and more - see which items to sell on the market or to NPCs."
-scripts: <script src="../scripts/deliveries.js"></script>
+scripts: <script src="/scripts/deliveries.js?v=20261201-1"></script>
 ---
-<p id="equipment_info">
-    <span style="color: purple"><b>PURPOSE:</b></span> Complete Weekly Deliveries item list with approximate Market Value.<br><br> The '<b>Market Values</b>' will never be 100% accurate and <b>WILL VARY BETWEEN WORLDS</b>, use as an approximation only.<br><br>
-    <span style="color: red"><b>Very High</b></span> & <span style="color: orange"><b>High</b></span> value items should <b>always</b> be sold on the market.<br>
-    <span style="color: yellow"><b>Medium</b></span> items should be sold on the market, but usually only for a little bit more than the NPC price.<br>
-    <span style="color: green"><b>Low</b></span> value items can generally be <b>safely sold to NPCs</b>, unless the supply is really low on your server.<br><br>
 
-    <span style="color: red"><b>NO LONGER MAINTAINED/UPDATED WITH NEW ITEMS AS OF SUMMER UPDATE 2026.</b></span><br>
+<section class="weekly-deliveries" aria-labelledby="wd-title">
+    <header class="wd-header">
+        <div><h1 id="wd-title">Weekly deliveries</h1><p>Browse delivery items, NPC prices, and approximate market values.</p></div>
+        <span class="wd-archive">Archived reference</span>
+    </header>
+    <p class="wd-info"><strong>Archived after Summer Update 2026.</strong> The item list is no longer maintained. Market values are approximate and vary between worlds.</p>
 
-
-    
-</p>
-<div class="deliveries_tab">
-    <button id="everything" class="tablinks active" onclick="show_tab(event, 'Everything')">Everything</button>
-    <button id="rashid" class="tablinks" onclick="show_tab(event, 'RashidTab')">Rashid</button>
-    <button id="djinn" class="tablinks" onclick="show_tab(event, 'Djinn')">Djinns</button>
-    <button id="yasir" class="tablinks" onclick="show_tab(event, 'Yasir')">Yasir</button>
-    <button id="telas" class="tablinks" onclick="show_tab(event, 'Telas')">Telas</button>
-    <button id="gladys" class="tablinks" onclick="show_tab(event, 'Gladys')">Gladys</button>
-    <button id="esrik" class="tablinks" onclick="show_tab(event, 'Esrik')">Esrik/Pompan</button>
-    <button id="flint" class="tablinks" onclick="show_tab(event, 'Flint')">Flint</button>
-    <button id="others" class="tablinks" onclick="show_tab(event, 'Others')">Others</button>
-</div>
-
-<div id="filter_selection" style="margin-top: 20px; margin-bottom: 20px; display: flex; flex-direction: column; align-items: center;">
-    <div style="display: flex; align-items: center; margin-bottom: 15px; width: 370px;">
-        <label for="nameFilter" style="color: #ebebeb; margin-right: 10px; font-weight: bold; min-width: 120px;">Item Name:</label>
-        <input type="text" id="nameFilter" placeholder="Filter items by name..." style="padding: 8px; width: 240px; background-color: #061021; color: #ebebeb; border: 1px solid #2d8cf8b6; border-radius: 4px;">
-    </div>
-    <div style="display: flex; align-items: center; gap: 20px; width: 370px;">
-        <label style="color: #ebebeb; font-weight: bold; min-width: 120px;">Market Value:</label>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-            <label style="color: #ebebeb; cursor: pointer; display: flex; align-items: center;">
-                <input type="checkbox" id="filter_veryhigh" value="Very High" checked style="margin-right: 5px; cursor: pointer;">
-                <span><b>Very High</b></span>
-            </label>
-            <label style="color: #ebebeb; cursor: pointer; display: flex; align-items: center;">
-                <input type="checkbox" id="filter_high" value="High" checked style="margin-right: 5px; cursor: pointer;">
-                <span><b>High</b></span>
-            </label>
-            <label style="color: #ebebeb; cursor: pointer; display: flex; align-items: center;">
-                <input type="checkbox" id="filter_medium" value="Medium" checked style="margin-right: 5px; cursor: pointer;">
-                <span><b>Medium</b></span>
-            </label>
-            <label style="color: #ebebeb; cursor: pointer; display: flex; align-items: center;">
-                <input type="checkbox" id="filter_low" value="Low" checked style="margin-right: 5px; cursor: pointer;">
-                <span><b>Low</b></span>
-            </label>
+    <section class="wd-panel" aria-labelledby="wd-filters-title">
+        <h2 class="wd-caption" id="wd-filters-title">Find delivery items</h2>
+        <div id="filter_selection" class="wd-filter-body">
+            <div class="wd-toolbar">
+                <div class="wd-search"><label for="nameFilter">Item name</label><input type="search" id="nameFilter" placeholder="Search delivery items…" autocomplete="off"></div>
+                <button type="button" class="wd-reset" onclick="reset_delivery_filters()">Clear filters</button>
+            </div>
+            <fieldset class="wd-value-filters">
+                <legend>Market value</legend>
+                <label><input type="checkbox" id="filter_veryhigh" value="Very High" checked><span class="wd-value" data-value="Very High">Very High</span></label>
+                <label><input type="checkbox" id="filter_high" value="High" checked><span class="wd-value" data-value="High">High</span></label>
+                <label><input type="checkbox" id="filter_medium" value="Medium" checked><span class="wd-value" data-value="Medium">Medium</span></label>
+                <label><input type="checkbox" id="filter_low" value="Low" checked><span class="wd-value" data-value="Low">Low</span></label>
+            </fieldset>
         </div>
-    </div>
-</div>
+    </section>
 
-<div id="Everything" class="tabcontent">
-    <table id="deliveries_table_everything" class="deliveries_table">
-        <tr>
-            <th>Icon</th>
-            <th>Name</th>
-            <th>NPC Price</th>
-            <th>Market Value</th>
-        </tr>
-        {% for delivery in site.data.deliveries.everything %}
-            <tr>
-                <td><img src="/images/deliveries/{{ delivery.icon }}" height="32" width="32"></td>
-                {% if delivery.link != "" and delivery.link != "https://youtu.be/" %}
-                <td><a href="{{ delivery.link }}" target="_blank">{{ delivery.name }}</a></td>
-                {% else %}
-                <td>{{ delivery.name }}</td>
-                {% endif %}
-                <td>{{ delivery.price }}</td>
-                {% if delivery.value == "Very High" %}
-                <td style="color: red"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "High" %}
-                <td style="color: orange"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Medium" %}
-                <td style="color: yellow"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Low" %}
-                <td style="color: green"><b>{{ delivery.value }}</b></td>
-                {% else %}
-                <td>{{ delivery.value }}</td>
-                {% endif %}
-            </tr>
-        {% endfor %}
-    </table>
-</div>
+    <nav class="deliveries_tab" aria-label="Choose an NPC item list">
+        <button type="button" id="everything" class="tablinks active" aria-controls="Everything" aria-pressed="true" onclick="show_tab(event, 'Everything')">All items</button>
+        <button type="button" id="rashid" class="tablinks" aria-controls="RashidTab" aria-pressed="false" onclick="show_tab(event, 'RashidTab')">Rashid</button>
+        <button type="button" id="djinn" class="tablinks" aria-controls="Djinn" aria-pressed="false" onclick="show_tab(event, 'Djinn')">Djinns</button>
+        <button type="button" id="yasir" class="tablinks" aria-controls="Yasir" aria-pressed="false" onclick="show_tab(event, 'Yasir')">Yasir</button>
+        <button type="button" id="telas" class="tablinks" aria-controls="Telas" aria-pressed="false" onclick="show_tab(event, 'Telas')">Telas</button>
+        <button type="button" id="gladys" class="tablinks" aria-controls="Gladys" aria-pressed="false" onclick="show_tab(event, 'Gladys')">Gladys</button>
+        <button type="button" id="esrik" class="tablinks" aria-controls="Esrik" aria-pressed="false" onclick="show_tab(event, 'Esrik')">Esrik / Pompan</button>
+        <button type="button" id="flint" class="tablinks" aria-controls="Flint" aria-pressed="false" onclick="show_tab(event, 'Flint')">Flint</button>
+        <button type="button" id="others" class="tablinks" aria-controls="Others" aria-pressed="false" onclick="show_tab(event, 'Others')">Others</button>
+    </nav>
+    {% include deliveries-table.html key="everything" panel="Everything" title="All delivery items" %}
+    {% include deliveries-table.html key="rashid" panel="RashidTab" title="Rashid items" %}
+    {% include deliveries-table.html key="djinn" panel="Djinn" title="Djinn items" %}
+    {% include deliveries-table.html key="yasir" panel="Yasir" title="Yasir items" %}
+    {% include deliveries-table.html key="telas" panel="Telas" title="Telas items" %}
+    {% include deliveries-table.html key="gladys" panel="Gladys" title="Gladys items" %}
+    {% include deliveries-table.html key="esrik" panel="Esrik" title="Esrik / Pompan items" %}
+    {% include deliveries-table.html key="flint" panel="Flint" title="Flint items" %}
+    {% include deliveries-table.html key="others" panel="Others" title="Other delivery items" %}
 
-<div id="RashidTab" class="tabcontent">
-    <table id="deliveries_table_rashid" class="deliveries_table">
-        <tr>
-            <th>Icon</th>
-            <th>Name</th>
-            <th>NPC Price</th>
-            <th>Market Value</th>
-        </tr>
-        {% for item_name in site.data.deliveries.rashid %}
-            {% assign delivery = site.data.deliveries.everything | where: "name", item_name | first %}
-            {% if delivery %}
-            <tr>
-                <td><img src="/images/deliveries/{{ delivery.icon }}" height="32" width="32"></td>
-                {% if delivery.link != "" and delivery.link != "https://youtu.be/" %}
-                <td><a href="{{ delivery.link }}" target="_blank">{{ delivery.name }}</a></td>
-                {% else %}
-                <td>{{ delivery.name }}</td>
-                {% endif %}
-                <td>{{ delivery.price }}</td>
-                {% if delivery.value == "Very High" %}
-                <td style="color: red"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "High" %}
-                <td style="color: orange"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Medium" %}
-                <td style="color: yellow"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Low" %}
-                <td style="color: green"><b>{{ delivery.value }}</b></td>
-                {% else %}
-                <td>{{ delivery.value }}</td>
-                {% endif %}
-            </tr>
-            {% endif %}
-        {% endfor %}
-    </table>
-</div>
-
-<div id="Djinn" class="tabcontent">
-    <table id="deliveries_table_djinn" class="deliveries_table">
-        <tr>
-            <th>Icon</th>
-            <th>Name</th>
-            <th>NPC Price</th>
-            <th>Market Value</th>
-        </tr>
-        {% for item_name in site.data.deliveries.djinn %}
-            {% assign delivery = site.data.deliveries.everything | where: "name", item_name | first %}
-            {% if delivery %}
-            <tr>
-                <td><img src="/images/deliveries/{{ delivery.icon }}" height="32" width="32"></td>
-                {% if delivery.link != "" and delivery.link != "https://youtu.be/" %}
-                <td><a href="{{ delivery.link }}" target="_blank">{{ delivery.name }}</a></td>
-                {% else %}
-                <td>{{ delivery.name }}</td>
-                {% endif %}
-                <td>{{ delivery.price }}</td>
-                {% if delivery.value == "Very High" %}
-                <td style="color: red"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "High" %}
-                <td style="color: orange"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Medium" %}
-                <td style="color: yellow"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Low" %}
-                <td style="color: green"><b>{{ delivery.value }}</b></td>
-                {% else %}
-                <td>{{ delivery.value }}</td>
-                {% endif %}
-            </tr>
-            {% endif %}
-        {% endfor %}
-    </table>
-</div>
-
-<div id="Yasir" class="tabcontent">
-    <table id="deliveries_table_yasir" class="deliveries_table">
-        <tr>
-            <th>Icon</th>
-            <th>Name</th>
-            <th>NPC Price</th>
-            <th>Market Value</th>
-        </tr>
-        {% for item_name in site.data.deliveries.yasir %}
-            {% assign delivery = site.data.deliveries.everything | where: "name", item_name | first %}
-            {% if delivery %}
-            <tr>
-                <td><img src="/images/deliveries/{{ delivery.icon }}" height="32" width="32"></td>
-                {% if delivery.link != "" and delivery.link != "https://youtu.be/" %}
-                <td><a href="{{ delivery.link }}" target="_blank">{{ delivery.name }}</a></td>
-                {% else %}
-                <td>{{ delivery.name }}</td>
-                {% endif %}
-                <td>{{ delivery.price }}</td>
-                {% if delivery.value == "Very High" %}
-                <td style="color: red"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "High" %}
-                <td style="color: orange"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Medium" %}
-                <td style="color: yellow"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Low" %}
-                <td style="color: green"><b>{{ delivery.value }}</b></td>
-                {% else %}
-                <td>{{ delivery.value }}</td>
-                {% endif %}
-            </tr>
-            {% endif %}
-        {% endfor %}
-    </table>
-</div>
-
-<div id="Telas" class="tabcontent">
-    <table id="deliveries_table_telas" class="deliveries_table">
-        <tr>
-            <th>Icon</th>
-            <th>Name</th>
-            <th>NPC Price</th>
-            <th>Market Value</th>
-        </tr>
-        {% for item_name in site.data.deliveries.telas %}
-            {% assign delivery = site.data.deliveries.everything | where: "name", item_name | first %}
-            {% if delivery %}
-            <tr>
-                <td><img src="/images/deliveries/{{ delivery.icon }}" height="32" width="32"></td>
-                {% if delivery.link != "" and delivery.link != "https://youtu.be/" %}
-                <td><a href="{{ delivery.link }}" target="_blank">{{ delivery.name }}</a></td>
-                {% else %}
-                <td>{{ delivery.name }}</td>
-                {% endif %}
-                <td>{{ delivery.price }}</td>
-                {% if delivery.value == "Very High" %}
-                <td style="color: red"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "High" %}
-                <td style="color: orange"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Medium" %}
-                <td style="color: yellow"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Low" %}
-                <td style="color: green"><b>{{ delivery.value }}</b></td>
-                {% else %}
-                <td>{{ delivery.value }}</td>
-                {% endif %}
-            </tr>
-            {% endif %}
-        {% endfor %}
-    </table>
-</div>
-
-<div id="Gladys" class="tabcontent">
-    <table id="deliveries_table_gladys" class="deliveries_table">
-        <tr>
-            <th>Icon</th>
-            <th>Name</th>
-            <th>NPC Price</th>
-            <th>Market Value</th>
-        </tr>
-        {% for item_name in site.data.deliveries.gladys %}
-            {% assign delivery = site.data.deliveries.everything | where: "name", item_name | first %}
-            {% if delivery %}
-            <tr>
-                <td><img src="/images/deliveries/{{ delivery.icon }}" height="32" width="32"></td>
-                {% if delivery.link != "" and delivery.link != "https://youtu.be/" %}
-                <td><a href="{{ delivery.link }}" target="_blank">{{ delivery.name }}</a></td>
-                {% else %}
-                <td>{{ delivery.name }}</td>
-                {% endif %}
-                <td>{{ delivery.price }}</td>
-                {% if delivery.value == "Very High" %}
-                <td style="color: red"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "High" %}
-                <td style="color: orange"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Medium" %}
-                <td style="color: yellow"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Low" %}
-                <td style="color: green"><b>{{ delivery.value }}</b></td>
-                {% else %}
-                <td>{{ delivery.value }}</td>
-                {% endif %}
-            </tr>
-            {% endif %}
-        {% endfor %}
-    </table>
-</div>
-
-<div id="Others" class="tabcontent">
-    <table id="deliveries_table_others" class="deliveries_table">
-        <tr>
-            <th>Icon</th>
-            <th>Name</th>
-            <th>NPC Price</th>
-            <th>Market Value</th>
-        </tr>
-        {% for item_name in site.data.deliveries.others %}
-            {% assign delivery = site.data.deliveries.everything | where: "name", item_name | first %}
-            {% if delivery %}
-            <tr>
-                <td><img src="/images/deliveries/{{ delivery.icon }}" height="32" width="32"></td>
-                {% if delivery.link != "" and delivery.link != "https://youtu.be/" %}
-                <td><a href="{{ delivery.link }}" target="_blank">{{ delivery.name }}</a></td>
-                {% else %}
-                <td>{{ delivery.name }}</td>
-                {% endif %}
-                <td>{{ delivery.price }}</td>
-                {% if delivery.value == "Very High" %}
-                <td style="color: red"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "High" %}
-                <td style="color: orange"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Medium" %}
-                <td style="color: yellow"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Low" %}
-                <td style="color: green"><b>{{ delivery.value }}</b></td>
-                {% else %}
-                <td>{{ delivery.value }}</td>
-                {% endif %}
-            </tr>
-            {% endif %}
-        {% endfor %}
-    </table>
-</div>
-
-<div id="Esrik" class="tabcontent">
-    <table id="deliveries_table_esrik" class="deliveries_table">
-        <tr>
-            <th>Icon</th>
-            <th>Name</th>
-            <th>NPC Price</th>
-            <th>Market Value</th>
-        </tr>
-        {% for item_name in site.data.deliveries.esrik %}
-            {% assign delivery = site.data.deliveries.everything | where: "name", item_name | first %}
-            {% if delivery %}
-            <tr>
-                <td><img src="/images/deliveries/{{ delivery.icon }}" height="32" width="32"></td>
-                {% if delivery.link != "" and delivery.link != "https://youtu.be/" %}
-                <td><a href="{{ delivery.link }}" target="_blank">{{ delivery.name }}</a></td>
-                {% else %}
-                <td>{{ delivery.name }}</td>
-                {% endif %}
-                <td>{{ delivery.price }}</td>
-                {% if delivery.value == "Very High" %}
-                <td style="color: red"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "High" %}
-                <td style="color: orange"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Medium" %}
-                <td style="color: yellow"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Low" %}
-                <td style="color: green"><b>{{ delivery.value }}</b></td>
-                {% else %}
-                <td>{{ delivery.value }}</td>
-                {% endif %}
-            </tr>
-            {% endif %}
-        {% endfor %}
-    </table>
-</div>
-
-<div id="Flint" class="tabcontent">
-    <table id="deliveries_table_flint" class="deliveries_table">
-        <tr>
-            <th>Icon</th>
-            <th>Name</th>
-            <th>NPC Price</th>
-            <th>Market Value</th>
-        </tr>
-        {% for item_name in site.data.deliveries.flint %}
-            {% assign delivery = site.data.deliveries.everything | where: "name", item_name | first %}
-            {% if delivery %}
-            <tr>
-                <td><img src="/images/deliveries/{{ delivery.icon }}" height="32" width="32"></td>
-                {% if delivery.link != "" and delivery.link != "https://youtu.be/" %}
-                <td><a href="{{ delivery.link }}" target="_blank">{{ delivery.name }}</a></td>
-                {% else %}
-                <td>{{ delivery.name }}</td>
-                {% endif %}
-                <td>{{ delivery.price }}</td>
-                {% if delivery.value == "Very High" %}
-                <td style="color: red"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "High" %}
-                <td style="color: orange"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Medium" %}
-                <td style="color: yellow"><b>{{ delivery.value }}</b></td>
-                {% elsif delivery.value == "Low" %}
-                <td style="color: green"><b>{{ delivery.value }}</b></td>
-                {% else %}
-                <td>{{ delivery.value }}</td>
-                {% endif %}
-            </tr>
-            {% endif %}
-        {% endfor %}
-    </table>
-</div>
-
-*The '<b>Market Values</b>' were manually derived based on a number of factors: absolute value (500gp vs 50k market value), 
-relative value compared to NPC price (50% vs 5000% more than NPC), market availability and demand (5 buy offers vs 500 buy offers).<br>
+    <details class="wd-guide">
+        <summary>How to read market values</summary>
+        <div class="wd-guide-grid">
+            <div><span class="wd-value" data-value="Very High">Very High</span><p>Sell on the market.</p></div>
+            <div><span class="wd-value" data-value="High">High</span><p>Sell on the market.</p></div>
+            <div><span class="wd-value" data-value="Medium">Medium</span><p>Usually worth a little more than the NPC price.</p></div>
+            <div><span class="wd-value" data-value="Low">Low</span><p>Generally suitable for NPC sale, unless supply is low on your world.</p></div>
+        </div>
+        <p>Ratings were manually derived from absolute value, the difference from NPC price, market availability, and demand.</p>
+    </details>
+</section>

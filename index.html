@@ -2,8 +2,30 @@
 layout: default
 title: "TibiaPal.com - Tibia Tools, Calculators & Guides"
 description: "Free Tibia tools, calculators and guides: TibiaLootSplit, Damage Calculator, Wheel of Destiny and Weapon Proficiency planners, Hunting Places and more."
-scripts:
+scripts: <script src="/scripts/home-news.js?v=20261201-1" defer></script>
 ---
+<header class="home-intro">
+    <img class="home-intro__logo" src="{{ '/images/mainlogo.png' | relative_url }}" width="112" height="126" alt="">
+    <span class="home-intro__eyebrow">Welcome to TibiaPal</span>
+    <h1>Tools, calculators &amp; guides</h1>
+    <span class="home-intro__ornament" aria-hidden="true"></span>
+</header>
+<nav class="home-tools" aria-label="Featured tools">
+    <a class="home-tool" href="{{ '/damage-calculator' | relative_url }}">
+        <img src="{{ '/images/equipment/Stellar_Moonsilver_Sceptre.gif' | relative_url }}" width="36" height="36" alt="">
+        <span><strong>Damage Calculator</strong><small>Compare your builds</small></span>
+    </a>
+    <a class="home-tool" href="{{ '/wheel-planner' | relative_url }}">
+        <img src="{{ '/images/Wheel.gif' | relative_url }}" width="36" height="36" alt="">
+        <span><strong>Wheel of Destiny</strong><small>Plan your wheel</small></span>
+    </a>
+    <a class="home-tool" href="{{ '/hunting' | relative_url }}">
+        <img src="{{ '/images/Sword.gif' | relative_url }}" width="36" height="36" alt="">
+        <span><strong>Hunting Places</strong><small>Find your next hunt</small></span>
+    </a>
+</nav>
+<h2 class="home-news-title" id="latest-news" tabindex="-1">Latest news</h2>
+{% capture home_news %}
 <div class="article-date-title">
     <span class="date">13 September 2026</span>
     <span class="title">Damage Calculator now available!</span>
@@ -930,3 +952,21 @@ scripts:
     <p>Anyway, I have plenty more ideas so stay tuned!</p><br>
     <p>--Kusnier</p>
 </article>
+{% endcapture %}
+{% assign news_items = home_news | split: '</article>' %}
+<div id="home-news" data-page-size="6">
+{% for news_item in news_items %}
+    {% assign news_content = news_item | strip %}
+    {% if news_content != '' %}
+    <div class="home-news-item"{% if forloop.index > 6 %} hidden{% endif %}>
+        {{ news_content }}</article>
+    </div>
+    {% endif %}
+{% endfor %}
+</div>
+<nav class="home-news-pagination" id="news-pagination" aria-label="News pages" hidden>
+    <button type="button" id="news-previous" aria-controls="home-news" disabled>Previous</button>
+    <span id="news-page-status" role="status" aria-live="polite" aria-atomic="true"></span>
+    <button type="button" id="news-next" aria-controls="home-news">Next</button>
+</nav>
+<noscript><style>.home-news-item[hidden] { display: block !important; }</style></noscript>

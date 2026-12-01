@@ -47,12 +47,12 @@
     <link rel="shortcut icon" href=/images/crystalcoin.ico type="image/x-icon">
 
     <!-- css files -->
-    <link rel="stylesheet" href="/css/main.css?v=20261130-2">
+    <link rel="stylesheet" href="/css/main.css?v=20261201-25">
     
 
     <!-- javascript files -->
-    <script src="scripts/tibialootsplit.js"></script>
-    <script src=/scripts/onload.js></script>
+    <script src="scripts/tibialootsplit.js?v=20261201-2"></script>
+    <script src="/scripts/onload.js?v=20261201-2"></script>
 
     <!-- extra googleapi fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
@@ -72,7 +72,8 @@
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 </head>
 
-<body>
+<body class="tibiapal-site">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div id="mobile-top-ad">
         <!-- Mobile Top Banner (Responsive) -->
         <ins class="adsbygoogle"
@@ -90,19 +91,19 @@
             <div class="tibiatrade_span">
                 Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a>
             </div>
-            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="auto"></iframe>
         </div>
     
         <div id="header">
-            <a href="/">
-                <img src=/images/mainlogo.png style="width:100px" alt="TibiaPal beaver logo">
+            <a class="site-brand" href="/" aria-label="TibiaPal home">
+                <img class="site-brand__logo" src="/images/mainlogo.png" width="144" height="162" alt="">
             </a>
         </div>
 
         <div id="banner">
             
             <span class="tibiatrade_span">Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a></span>
-            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="auto"></iframe>
                 <!--<a href="https://store.steampowered.com/app/2948410/Talus/" target="_blank">
                     <img src=/images/talus/small_capsule.png style="width:300px"  alt="Logo of upcoming ARPG 'Talus'">
                 </a>-->
@@ -112,7 +113,7 @@
     <!--
 <span style="color:red">NEW!</span>
 !-->
-<nav id="left-sidebar">
+<nav id="left-sidebar" aria-label="Main navigation">
     <div class="nav-section">GENERAL</div>
         <div class="nav-item"> <a href="/">
                 <div class="nav-image-container"><img class="nav-image" src=/images/icon-news.gif>Latest News</div>
@@ -131,7 +132,7 @@
                 <div class="nav-image-container"><img class="nav-image" src=/images/tibiatrade_favicon.png>TibiaTrade.gg - Partner Fansite</div>
                 </a>
         </div>
-    </div>
+
 
     <div class="nav-section">TOOLS</div>
     <div class="active nav-item"><a href="/tibialootsplit">
@@ -151,9 +152,9 @@
             <div class="nav-image-container"><img class="nav-image" src=/images/wheel_of_destiny.png>Wheel of Destiny Planner
             </div>
         </a></div>
-    </div>
 
-    <div class="nav-section">GUIDES / REFERENCES</div>
+
+    <div class="nav-section">GUIDES &amp; REFERENCES</div>
     <div class="nav-item"><a href="/hunting">
             <div class="nav-image-container"><img class="nav-image" src=/images/Sword.gif>Hunting
                 Places</div>
@@ -185,7 +186,7 @@
             <div class="nav-image-container"><img class="nav-image" src=/images/youtube-icon.png>YouTube Videos &
                 Guides</div>
         </a></div>
-    </div>
+
 
     <div class="nav-section">CALCULATORS</div>
     <div class="nav-item"><a href="/exercise">
@@ -229,69 +230,109 @@
         </a></div>
 </nav>
 
-    
-    <!-- Navigation toggle button for mobile -->
-    <button class="nav-toggle" onclick="toggleNavigation()" style="display: none;">☰ Menu</button>
-    
-    <section id="main-content">
-    <h4 id="howtouse"><br>How to use TibiaLootSplit:</h4>
-<ol id="instruction-list">
-    <li class="instructions-list">In your 'Party Hunt' analyser select 'Copy to Clipboard'</li>
-    <li class="instructions-list">Paste the values into the input field and click 'Submit'</li>
-</ol>
-<img id="analyser_image" src=/images/analyser.png
-    alt="Picture of 'Party Hunt' analsyer highlighting which button to click">
-<form id="tibialootsplitform">
-    <!--suppress HtmlFormInputWithoutLabel -->
-    <input type="text" id="analyserData" name="analyserData" placeholder="Paste party hunt session log here..."
-        autocomplete="off"><br>
 
-    <input type="radio" id="regularlootsplit" name="lootsplittype" value="regularlootsplit" checked="checked">
-    <label for="regularlootsplit">Regular</label>
-    <input type="radio" id="extraexpenseslootsplit" name="lootsplittype" value="extraexpenseslootsplit">
-    <label for="extraexpenseslootsplit">Add Extra Expenses</label>
-    <input type="radio" id="removeplayerslootsplit" name="lootsplittype" value="removeplayerslootsplit">
-    <label for="removeplayerslootsplit">Remove Players</label><br>
+    <header class="mobile-header">
+        <a class="mobile-header__brand" href="/" aria-label="TibiaPal home">
+            <img src="/images/mainlogo.png" width="44" height="50" alt="">
+            <span>TibiaPal<small>Tools &amp; guides</small></span>
+        </a>
+        <button class="nav-toggle" type="button" onclick="toggleNavigation()" aria-controls="left-sidebar" aria-expanded="false">
+            <span class="nav-toggle__icon" aria-hidden="true">☰</span>
+            <span class="nav-toggle__label">Menu</span>
+        </button>
+    </header>
+    <div class="nav-backdrop" hidden aria-hidden="true"></div>
 
-    <input type="submit" id="submitbutton" value="Submit" onclick="event.preventDefault(); initial_submit()" />
-    <input type="button" onclick="location.href='https:/\/tibiapal.com/tibialootsplit';" value="Refresh page" />
-    <input type="button" onclick="view_tibialootsplit_history()" value="History" />
-</form>
-<section id="list-remove-players">
+    <section id="main-content" tabindex="-1">
+    <section class="loot-split" aria-labelledby="tls-title">
+    <header class="tls-header">
+        <h1 id="tls-title">TibiaLootSplit</h1>
+        <p>Split your party's loot, settle transfers, and review your hunt.</p>
+    </header>
 
+    <div class="tls-workspace">
+        <aside class="tls-panel tls-help" aria-labelledby="howtouse">
+            <h2 class="tls-caption" id="howtouse">How to use</h2>
+            <div class="tls-panel-body">
+                <ol id="instruction-list">
+                    <li>Open the <strong>Party Hunt</strong> analyser in Tibia.</li>
+                    <li>Select <strong>Copy to Clipboard</strong>.</li>
+                    <li>Paste the log and select <strong>Calculate split</strong>.</li>
+                </ol>
+                <details>
+                    <summary>Where to copy the log</summary>
+                    <img id="analyser_image" src="/images/analyser.png" alt="Party Hunt analyser with the Copy to Clipboard button highlighted" loading="lazy">
+                </details>
+                <p class="tls-hint">Use extra expenses for costs outside the analyser, or remove players who aren't sharing the loot.</p>
+            </div>
+        </aside>
+
+        <section class="tls-panel" aria-labelledby="tls-log-title">
+            <h2 class="tls-caption" id="tls-log-title">Party hunt log</h2>
+            <form id="tibialootsplitform" class="tls-panel-body" onsubmit="event.preventDefault(); initial_submit()">
+                <label class="tls-field-label" for="analyserData">Paste your analyser data</label>
+                <textarea id="analyserData" name="analyserData" rows="9" placeholder="Session data: From …&#10;Session: 01:00h&#10;Loot Type: Market&#10;…" autocomplete="off" spellcheck="false" aria-describedby="tls-log-hint"></textarea>
+                <p id="tls-log-hint" class="tls-hint">Paste the complete session, including every player.</p>
+                <fieldset class="tls-modes">
+                    <legend>Split options</legend>
+                    <label for="regularlootsplit"><input type="radio" id="regularlootsplit" name="lootsplittype" value="regularlootsplit" checked><span>Regular split</span></label>
+                    <label for="extraexpenseslootsplit"><input type="radio" id="extraexpenseslootsplit" name="lootsplittype" value="extraexpenseslootsplit"><span>Extra expenses</span></label>
+                    <label for="removeplayerslootsplit"><input type="radio" id="removeplayerslootsplit" name="lootsplittype" value="removeplayerslootsplit"><span>Remove players</span></label>
+                </fieldset>
+                <div class="tls-actions">
+                    <button type="submit" id="submitbutton" class="tls-primary">Calculate split</button>
+                    <button type="button" onclick="reset_tibialootsplit()">New split</button>
+                    <button type="button" onclick="view_tibialootsplit_history()">History</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <section id="tls-players-panel" class="tls-panel tls-output" aria-labelledby="tls-players-title" hidden>
+        <h2 class="tls-caption" id="tls-players-title">Choose players</h2>
+        <div class="tls-panel-body">
+            <div id="list-remove-players"></div>
+            <button type="button" id="submitremoveplayers" class="tls-primary" onclick="calculate_remove_players_click()">Calculate split</button>
+        </div>
+    </section>
+
+    <section id="tls-expenses-panel" class="tls-panel tls-output" aria-labelledby="tls-expenses-title" hidden>
+        <h2 class="tls-caption" id="tls-expenses-title">Extra expenses</h2>
+        <div class="tls-panel-body">
+            <p class="tls-hint">Enter each player's additional expenses. Gold amounts are in thousands (k).</p>
+            <div id="extra-expenses-div"></div>
+            <div class="tls-table-scroll" tabindex="0" role="region" aria-label="Player extra expenses">
+                <table id="extra-expense-table">
+                    <tbody><tr><th scope="col">Player</th><th scope="col">Tibia Coins</th><th scope="col">Gold (k)</th></tr></tbody>
+                </table>
+            </div>
+            <div id="extra-container">
+                <label for="TCvalue">Tibia Coin price (gp)</label>
+                <input type="number" id="TCvalue" name="TCvalue" min="0" step="1" inputmode="numeric" placeholder="e.g. 40000" autocomplete="off">
+                <button type="button" id="submitextrabutton" class="tls-primary" onclick="calculate_extra_expenses_click()">Calculate with expenses</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="tls-results-panel" class="tls-panel tls-output" aria-labelledby="tls-results-title" hidden>
+        <h2 class="tls-caption" id="tls-results-title">Split results</h2>
+        <div id="results" class="tls-panel-body"></div>
+    </section>
+
+    <section id="tls-history-panel" class="tls-panel tls-output" aria-labelledby="h4_history_tls" hidden>
+        <h2 id="h4_history_tls" class="tls-caption">Loot split history</h2>
+        <div class="tls-panel-body">
+            <p id="tls-history-empty" class="tls-hint" hidden>No saved splits yet. Calculate a split to start your history.</p>
+            <div class="tls-table-scroll" tabindex="0" role="region" aria-label="Saved loot splits">
+                <table id="tibialootsplit-history-table">
+                    <tbody><tr><th scope="col">Date</th><th scope="col">Duration</th><th scope="col">Players</th><th scope="col">Total profit</th><th scope="col">Per player</th><th scope="col">Results</th><th scope="col">Log</th></tr></tbody>
+                </table>
+            </div>
+            <p class="tls-hint tls-history-note">History is saved in this browser.</p>
+        </div>
+    </section>
 </section>
 
-<input type="submit" id="submitremoveplayers" value="Calculate!"
-    onclick="event.preventDefault(); calculate_remove_players_click()" />
-<section id="results"></section>
-<section id="extra-expenses-div"></section>
-<table id="extra-expense-table" style="width:100%">
-    <tr>
-        <th>Player</th>
-        <th>Extra TC expense</th>
-        <th>Extra gold expense (in k)</th>
-    </tr>
-</table>
-<section id="extra-container">
-    <!--suppress HtmlFormInputWithoutLabel -->
-    <input type="text" id="TCvalue" name="TCvalue" placeholder="Tibia Coin gold value" autocomplete="off">
-    <input type="submit" id="submitextrabutton" value="Recalculate"
-        onclick="event.preventDefault(); calculate_extra_expenses_click()" />
-</section>
-
-<p id="h4_history_tls"><br>TibiaLootSplit History</p>
-
-<table id="tibialootsplit-history-table" style="width:100%">
-    <tr>
-        <th>Date</th>
-        <th>Time</th>
-        <th>Players</th>
-        <th>Total Profit</th>
-        <th>Profit per player</th>
-        <th>Results</th>
-        <th>Log</th>
-    </tr>
-</table>
     </section>
     
     <aside id="right-sidebar" class="right-sidebar">
@@ -300,11 +341,12 @@
                 <article class="feature-item feature-item--discord">
                     <header class="content-top">
                         <span class="feature-item__eyebrow">Community</span>
-                        <h4 class="feature-item__title">Join the TibiaPal & Kusnier Discord</h4>
+                        <h4 class="feature-item__title">TibiaPal Discord</h4>
                     </header>
-                    <a class="feature-item__cta" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
-                        discord.gg/Kusnier
-                    </a><br>
+                    <a class="feature-item__cta discord-join" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
+                        <img src="/images/site-decor/discord.svg" width="20" height="20" alt="">
+                        <span>Join Discord</span>
+                    </a>
                 </article>
                 
                 <!-- IglaOTS -->
@@ -383,7 +425,9 @@
             <br>
         </aside>
         <aside id="left-footer-space"></aside>
-        <footer id="footer"><!--
+        <footer id="footer">
+            <div class="site-footer__ornament" aria-hidden="true"></div>
+            <p class="site-footer__text">TibiaPal · Tibia tools &amp; guides · Created by Kusnier</p><!--
             <p id="footerParagraph">
                 Tibia and all products related to Tibia are copyrighted by <a href="https://www.cipsoft.com"
                     target="_blank">CipSoft GmbH</a>. The official

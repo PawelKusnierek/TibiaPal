@@ -47,12 +47,12 @@
     <link rel="shortcut icon" href=/images/crystalcoin.ico type="image/x-icon">
 
     <!-- css files -->
-    <link rel="stylesheet" href="/css/main.css?v=20261130-2">
+    <link rel="stylesheet" href="/css/main.css?v=20261201-25">
     
 
     <!-- javascript files -->
-    
-    <script src=/scripts/onload.js></script>
+    <script src="scripts/bosstiary-reference.js?v=20261201-1"></script>
+    <script src="/scripts/onload.js?v=20261201-2"></script>
 
     <!-- extra googleapi fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
@@ -72,7 +72,8 @@
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 </head>
 
-<body>
+<body class="tibiapal-site">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div id="mobile-top-ad">
         <!-- Mobile Top Banner (Responsive) -->
         <ins class="adsbygoogle"
@@ -90,19 +91,19 @@
             <div class="tibiatrade_span">
                 Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a>
             </div>
-            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="auto"></iframe>
         </div>
     
         <div id="header">
-            <a href="/">
-                <img src=/images/mainlogo.png style="width:100px" alt="TibiaPal beaver logo">
+            <a class="site-brand" href="/" aria-label="TibiaPal home">
+                <img class="site-brand__logo" src="/images/mainlogo.png" width="144" height="162" alt="">
             </a>
         </div>
 
         <div id="banner">
             
             <span class="tibiatrade_span">Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a></span>
-            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="auto"></iframe>
                 <!--<a href="https://store.steampowered.com/app/2948410/Talus/" target="_blank">
                     <img src=/images/talus/small_capsule.png style="width:300px"  alt="Logo of upcoming ARPG 'Talus'">
                 </a>-->
@@ -112,7 +113,7 @@
     <!--
 <span style="color:red">NEW!</span>
 !-->
-<nav id="left-sidebar">
+<nav id="left-sidebar" aria-label="Main navigation">
     <div class="nav-section">GENERAL</div>
         <div class="nav-item"> <a href="/">
                 <div class="nav-image-container"><img class="nav-image" src=/images/icon-news.gif>Latest News</div>
@@ -131,7 +132,7 @@
                 <div class="nav-image-container"><img class="nav-image" src=/images/tibiatrade_favicon.png>TibiaTrade.gg - Partner Fansite</div>
                 </a>
         </div>
-    </div>
+
 
     <div class="nav-section">TOOLS</div>
     <div class="nav-item"><a href="/tibialootsplit">
@@ -151,9 +152,9 @@
             <div class="nav-image-container"><img class="nav-image" src=/images/wheel_of_destiny.png>Wheel of Destiny Planner
             </div>
         </a></div>
-    </div>
 
-    <div class="nav-section">GUIDES / REFERENCES</div>
+
+    <div class="nav-section">GUIDES &amp; REFERENCES</div>
     <div class="nav-item"><a href="/hunting">
             <div class="nav-image-container"><img class="nav-image" src=/images/Sword.gif>Hunting
                 Places</div>
@@ -185,7 +186,7 @@
             <div class="nav-image-container"><img class="nav-image" src=/images/youtube-icon.png>YouTube Videos &
                 Guides</div>
         </a></div>
-    </div>
+
 
     <div class="nav-section">CALCULATORS</div>
     <div class="nav-item"><a href="/exercise">
@@ -229,32 +230,52 @@
         </a></div>
 </nav>
 
-    
-    <!-- Navigation toggle button for mobile -->
-    <button class="nav-toggle" onclick="toggleNavigation()" style="display: none;">☰ Menu</button>
-    
-    <section id="main-content">
-    <h1 style="color: gold; letter-spacing: 2px; border-bottom: 2px solid #2d8cf8; padding-bottom: 10px; margin-bottom: 20px;">Tibia Bosstiary Reference</h1>
 
-<div class="tasks_tab">
-    <button class="tablinks active" style="width:20%" onclick="show_tab(event, 'SoloBossesLow')">Solo &lt;400</button>
-    <button class="tablinks" style="width:20%" onclick="show_tab(event, 'SoloBossesHigh')">Solo 400+</button>
-    <button class="tablinks" style="width:20%" onclick="show_tab(event, 'TeamBosses')">Team</button>
-    <button class="tablinks" style="width:20%" onclick="show_tab(event, 'EventBosses')">Event</button>
-    <button class="tablinks" style="width:20%" onclick="show_tab(event, 'RaidBosses')">Raid</button>
-</div>
+    <header class="mobile-header">
+        <a class="mobile-header__brand" href="/" aria-label="TibiaPal home">
+            <img src="/images/mainlogo.png" width="44" height="50" alt="">
+            <span>TibiaPal<small>Tools &amp; guides</small></span>
+        </a>
+        <button class="nav-toggle" type="button" onclick="toggleNavigation()" aria-controls="left-sidebar" aria-expanded="false">
+            <span class="nav-toggle__icon" aria-hidden="true">☰</span>
+            <span class="nav-toggle__label">Menu</span>
+        </button>
+    </header>
+    <div class="nav-backdrop" hidden aria-hidden="true"></div>
 
-<div id="SoloBossesLow" class="tabcontent">
-    <table class="bestiary_table">
-        <tr>
-            <th>Boss</th>
-            <th>Rec. Level</th>
-            <th>Access Quest</th>
-        </tr>
+    <section id="main-content" tabindex="-1">
+    <section class="bestiary-reference bosstiary-reference" aria-labelledby="bs-title">
+    <header class="br-header"><h1 id="bs-title">Bosstiary reference</h1><p>Browse solo, team, event, and raid bosses with recommended levels and access details.</p></header>
+    <section class="br-panel" aria-labelledby="bs-filters-title">
+        <h2 class="br-caption" id="bs-filters-title">Find bosses</h2>
+        <div class="br-filter-body">
+            <div class="br-toolbar"><div class="br-search"><label for="bosstiary_search">Boss, access quest, or raid</label><input type="search" id="bosstiary_search" placeholder="Search bosses or access details…" autocomplete="off"></div><button type="button" class="br-reset" id="bosstiary_reset">Clear filters</button></div>
+            <div class="br-search bs-level"><label for="bosstiary_level">Your level <span>(optional)</span></label><input type="number" id="bosstiary_level" min="1" step="1" placeholder="Show recommendations up to your level" inputmode="numeric"></div>
+        </div>
+    </section>
+    <nav class="br-tabs" aria-label="Choose a boss category">
+        <button type="button" class="tablinks active" aria-controls="SoloBossesLow" aria-pressed="true" onclick="show_tab(event, 'SoloBossesLow')">Solo &lt;400<span id="boss_tab_count_SoloBossesLow">21</span></button>
+        <button type="button" class="tablinks" aria-controls="SoloBossesHigh" aria-pressed="false" onclick="show_tab(event, 'SoloBossesHigh')">Solo 400+<span id="boss_tab_count_SoloBossesHigh">12</span></button>
+        <button type="button" class="tablinks" aria-controls="TeamBosses" aria-pressed="false" onclick="show_tab(event, 'TeamBosses')">Team<span id="boss_tab_count_TeamBosses">60</span></button>
+        <button type="button" class="tablinks" aria-controls="EventBosses" aria-pressed="false" onclick="show_tab(event, 'EventBosses')">Event<span id="boss_tab_count_EventBosses">11</span></button>
+        <button type="button" class="tablinks" aria-controls="RaidBosses" aria-pressed="false" onclick="show_tab(event, 'RaidBosses')">Raid<span id="boss_tab_count_RaidBosses">12</span></button>
+    </nav>
+    <div id="SoloBossesLow" class="tabcontent" style="display: block">
+        <section class="br-panel" aria-labelledby="boss_heading_SoloBossesLow">
+            <div class="br-caption"><h2 id="boss_heading_SoloBossesLow">Solo &lt;400 bosses</h2><span id="boss_count_SoloBossesLow" role="status">21 of 21 bosses</span></div>
+
+            <div class="br-table-scroll" id="boss_wrap_SoloBossesLow" role="region" aria-labelledby="boss_heading_SoloBossesLow" tabindex="0">
+    <table class="bestiary_table" id="boss_table_SoloBossesLow">
+        <thead><tr>
+            <th scope="col">Boss</th>
+            <th scope="col">Rec. Level</th>
+            <th scope="col">Access Quest</th>
+        </tr></thead>
+        <tbody>
         <tr>
             <td>Bibby Bloodbath</td>
             <td>100</td>
-            <td><a href="https://tibia.fandom.com/wiki/Warpath_Mini_World_Change" target="_blank">Warpath Mini World Change</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Warpath_Mini_World_Change" target="_blank" rel="noopener">Warpath Mini World Change</a></td>
         </tr>
         <tr>
             <td>Raxias</td>
@@ -264,559 +285,588 @@
         <tr>
             <td>Black Vixen</td>
             <td>100</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank">Grimvale Quest - The Curse Spreads</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank" rel="noopener">Grimvale Quest - The Curse Spreads</a></td>
         </tr>
         <tr>
             <td>Bloodback</td>
             <td>100</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank">Grimvale Quest - The Curse Spreads</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank" rel="noopener">Grimvale Quest - The Curse Spreads</a></td>
         </tr>
         <tr>
             <td>Darkfang</td>
             <td>100</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank">Grimvale Quest - The Curse Spreads</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank" rel="noopener">Grimvale Quest - The Curse Spreads</a></td>
         </tr>
         <tr>
             <td>Sharpclaw</td>
             <td>100</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank">Grimvale Quest - The Curse Spreads</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank" rel="noopener">Grimvale Quest - The Curse Spreads</a></td>
         </tr>
         <tr>
             <td>Shadowpelt</td>
             <td>100</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank">Grimvale Quest - The Curse Spreads</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank" rel="noopener">Grimvale Quest - The Curse Spreads</a></td>
         </tr>
         <tr>
             <td>Katex Blood Tongue</td>
             <td>250</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank">Grimvale Quest - An Ancient Feud</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank" rel="noopener">Grimvale Quest - An Ancient Feud</a></td>
         </tr>
         <tr>
             <td>Srezz Yellow Eyes</td>
             <td>250</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank">Grimvale Quest - An Ancient Feud</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank" rel="noopener">Grimvale Quest - An Ancient Feud</a></td>
         </tr>
         <tr>
             <td>Utua Stone Sting</td>
             <td>250</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank">Grimvale Quest - An Ancient Feud</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank" rel="noopener">Grimvale Quest - An Ancient Feud</a></td>
         </tr>
         <tr>
             <td>Yirkas Blue Scales</td>
             <td>250</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank">Grimvale Quest - An Ancient Feud</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank" rel="noopener">Grimvale Quest - An Ancient Feud</a></td>
         </tr>
         <tr>
             <td>Scarlett Etzel</td>
             <td>250</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank">Grave Danger</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank" rel="noopener">Grave Danger</a></td>
         </tr>
         <tr>
             <td>Drume</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Order_of_the_Lion_Quest" target="_blank">The Order of the Lion Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Order_of_the_Lion_Quest" target="_blank" rel="noopener">The Order of the Lion Quest</a></td>
         </tr>
         <tr>
             <td>Kusuma</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Within_the_Tides_Quest" target="_blank">Within the Tides Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Within_the_Tides_Quest" target="_blank" rel="noopener">Within the Tides Quest</a></td>
         </tr>
         <tr>
             <td>Ahau</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Adventures_of_Galthen_Quest" target="_blank">Adventures of Galthen</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Adventures_of_Galthen_Quest" target="_blank" rel="noopener">Adventures of Galthen</a></td>
         </tr>
         <tr>
             <td>The Flaming Orchid</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Asura_Palace_Quest" target="_blank">Asura Palace Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Asura_Palace_Quest" target="_blank" rel="noopener">Asura Palace Quest</a></td>
         </tr>
         <tr>
             <td>The Moonlight Aster</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Asura_Palace_Quest" target="_blank">Asura Palace Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Asura_Palace_Quest" target="_blank" rel="noopener">Asura Palace Quest</a></td>
         </tr>
         <tr>
             <td>The Winter Bloom</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Asura_Palace_Quest" target="_blank">Asura Palace Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Asura_Palace_Quest" target="_blank" rel="noopener">Asura Palace Quest</a></td>
         </tr>
         <tr>
             <td>Wrathful Archivist</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Between_the_Lines_Quest" target="_blank">Between the Lines Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Between_the_Lines_Quest" target="_blank" rel="noopener">Between the Lines Quest</a></td>
         </tr>
         <tr>
             <td>Blight Mariner</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Between_the_Lines_Quest" target="_blank">Between the Lines Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Between_the_Lines_Quest" target="_blank" rel="noopener">Between the Lines Quest</a></td>
         </tr>
         <tr>
             <td>Tropical Desolator</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Between_the_Lines_Quest" target="_blank">Between the Lines Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Between_the_Lines_Quest" target="_blank" rel="noopener">Between the Lines Quest</a></td>
         </tr>
+        </tbody>
     </table>
-</div>
+            </div>
+            <div class="br-empty" id="boss_empty_SoloBossesLow" hidden><strong>No bosses match in this category.</strong><p>Try another category or clear your filters.</p><button type="button" onclick="reset_bosstiary_filters()">Clear filters</button></div>
+        </section>
+    </div>
+    <div id="SoloBossesHigh" class="tabcontent">
+        <section class="br-panel" aria-labelledby="boss_heading_SoloBossesHigh">
+            <div class="br-caption"><h2 id="boss_heading_SoloBossesHigh">Solo 400+ bosses</h2><span id="boss_count_SoloBossesHigh" role="status">12 of 12 bosses</span></div>
 
-<div id="SoloBossesHigh" class="tabcontent">
-    <table class="bestiary_table">
-        <tr>
-            <th>Boss</th>
-            <th>Rec. Level</th>
-            <th>Access Quest</th>
-        </tr>
+            <div class="br-table-scroll" id="boss_wrap_SoloBossesHigh" role="region" aria-labelledby="boss_heading_SoloBossesHigh" tabindex="0">
+    <table class="bestiary_table" id="boss_table_SoloBossesHigh">
+        <thead><tr>
+            <th scope="col">Boss</th>
+            <th scope="col">Rec. Level</th>
+            <th scope="col">Access Quest</th>
+        </tr></thead>
+        <tbody>
         <tr>
             <td>Tentugly's Head</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/A_Pirate%27s_Tail_Quest" target="_blank">A Pirate's Tail Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/A_Pirate%27s_Tail_Quest" target="_blank" rel="noopener">A Pirate's Tail Quest</a></td>
         </tr>
         <tr>
             <td>Mitmah Vanguard</td>
             <td>500</td>
-            <td><a href="https://tibia.fandom.com/wiki/Adventures_of_Galthen_Quest" target="_blank">Adventures of Galthen Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Adventures_of_Galthen_Quest" target="_blank" rel="noopener">Adventures of Galthen Quest</a></td>
         </tr>
         <tr>
             <td>Amenef the Burning</td>
             <td>500</td>
-            <td><a href="https://tibia.fandom.com/wiki/Kilmaresh_Quest" target="_blank">Kilmaresh Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Kilmaresh_Quest" target="_blank" rel="noopener">Kilmaresh Quest</a></td>
         </tr>
         <tr>
             <td>Sister Hetai</td>
             <td>500</td>
-            <td><a href="https://tibia.fandom.com/wiki/Kilmaresh_Quest" target="_blank">Kilmaresh Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Kilmaresh_Quest" target="_blank" rel="noopener">Kilmaresh Quest</a></td>
         </tr>
         <tr>
             <td>Neferi the Spy</td>
             <td>500</td>
-            <td><a href="https://tibia.fandom.com/wiki/Kilmaresh_Quest" target="_blank">Kilmaresh Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Kilmaresh_Quest" target="_blank" rel="noopener">Kilmaresh Quest</a></td>
         </tr>
         <tr>
             <td>Irgix the Flimsy</td>
             <td>500</td>
-            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank">Feaster of Souls Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank" rel="noopener">Feaster of Souls Quest</a></td>
         </tr>
         <tr>
             <td>Unaz the Mean</td>
             <td>500</td>
-            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank">Feaster of Souls Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank" rel="noopener">Feaster of Souls Quest</a></td>
         </tr>
         <tr>
             <td>Vok the Freakish</td>
             <td>500</td>
-            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank">Feaster of Souls Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank" rel="noopener">Feaster of Souls Quest</a></td>
         </tr>
         <tr>
             <td>The Blazing Rose</td>
             <td>650</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank">The Secret Library Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank" rel="noopener">The Secret Library Quest</a></td>
         </tr>
         <tr>
             <td>The Diamond Blossom</td>
             <td>650</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank">The Secret Library Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank" rel="noopener">The Secret Library Quest</a></td>
         </tr>
         <tr>
             <td>The Lily of Night</td>
             <td>650</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank">The Secret Library Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank" rel="noopener">The Secret Library Quest</a></td>
         </tr>
         <tr>
             <td>The Moonsnow Magnolia</td>
             <td>650</td>
-            <td><a href="https://tibia.fandom.com/wiki/Shards_of_a_Broken_Moon_Quest" target="_blank">Shards of a Broken Moon Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Shards_of_a_Broken_Moon_Quest" target="_blank" rel="noopener">Shards of a Broken Moon Quest</a></td>
         </tr>
+        </tbody>
     </table>
-</div>
+            </div>
+            <div class="br-empty" id="boss_empty_SoloBossesHigh" hidden><strong>No bosses match in this category.</strong><p>Try another category or clear your filters.</p><button type="button" onclick="reset_bosstiary_filters()">Clear filters</button></div>
+        </section>
+    </div>
+    <div id="TeamBosses" class="tabcontent">
+        <section class="br-panel" aria-labelledby="boss_heading_TeamBosses">
+            <div class="br-caption"><h2 id="boss_heading_TeamBosses">Team bosses</h2><span id="boss_count_TeamBosses" role="status">60 of 60 bosses</span></div>
 
-<div id="TeamBosses" class="tabcontent">
-    <p><b>Common Team Bosses</b></p> <br>
-    <table class="bestiary_table">
-        <tr>
-            <th>Boss</th>
-            <th>Rec. Level</th>
-            <th>Access Quest</th>
-        </tr>
+            <div class="br-table-scroll" id="boss_wrap_TeamBosses" role="region" aria-labelledby="boss_heading_TeamBosses" tabindex="0">
+    <table class="bestiary_table" id="boss_table_TeamBosses">
+        <thead><tr>
+            <th scope="col">Boss</th>
+            <th scope="col">Rec. Level</th>
+            <th scope="col">Access Quest</th>
+        </tr></thead>
+        <tbody>
         <tr>
             <td>The Greedking</td>
             <td>150</td>
-            <td><a href="https://www.tibiawiki.com.br/wiki/I_Smell_a_Rat_Quest" target="_blank">I Smell a Rat Quest</a></td>
+            <td><a href="https://www.tibiawiki.com.br/wiki/I_Smell_a_Rat_Quest" target="_blank" rel="noopener">I Smell a Rat Quest</a></td>
         </tr>
         <tr>
             <td>Abyssador</td>
             <td>200</td>
-            <td><a href="https://tibia.fandom.com/wiki/Bigfoot%27s_Burden_Quest" target="_blank">Bigfoot's Burden</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Bigfoot%27s_Burden_Quest" target="_blank" rel="noopener">Bigfoot's Burden</a></td>
         </tr>
         <tr>
             <td>Gnomevil</td>
             <td>200</td>
-            <td><a href="https://tibia.fandom.com/wiki/Bigfoot%27s_Burden_Quest" target="_blank">Bigfoot's Burden</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Bigfoot%27s_Burden_Quest" target="_blank" rel="noopener">Bigfoot's Burden</a></td>
         </tr>
         <tr>
             <td>Deathstrike</td>
             <td>200</td>
-            <td><a href="https://tibia.fandom.com/wiki/Bigfoot%27s_Burden_Quest" target="_blank">Bigfoot's Burden</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Bigfoot%27s_Burden_Quest" target="_blank" rel="noopener">Bigfoot's Burden</a></td>
         </tr>
         <tr>
             <td>Lizard Gate Guardian</td>
             <td>200</td>
-            <td><a href="https://tibia.fandom.com/wiki/Children_of_the_Revolution_Quest" target="_blank">Children of the Revolution</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Children_of_the_Revolution_Quest" target="_blank" rel="noopener">Children of the Revolution</a></td>
         </tr>
         <tr>
             <td>Urmahlullu the Weakened</td>
             <td>250</td>
-            <td><a href="https://tibia.fandom.com/wiki/Kilmaresh_Quest" target="_blank">Kilmaresh Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Kilmaresh_Quest" target="_blank" rel="noopener">Kilmaresh Quest</a></td>
         </tr>
         <tr>
             <td>Lloyd</td>
             <td>250</td>
-            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank">Forgotten Knowledge Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank" rel="noopener">Forgotten Knowledge Quest</a></td>
         </tr>
         <tr>
             <td>Lady Tenebris</td>
             <td>250</td>
-            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank">Forgotten Knowledge Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank" rel="noopener">Forgotten Knowledge Quest</a></td>
         </tr>
         <tr>
             <td>Mounted Thorn Knight</td>
             <td>250</td>
-            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank">Forgotten Knowledge Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank" rel="noopener">Forgotten Knowledge Quest</a></td>
         </tr>
         <tr>
             <td>Solid Frozen Horror</td>
             <td>250</td>
-            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank">Forgotten Knowledge Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank" rel="noopener">Forgotten Knowledge Quest</a></td>
         </tr>
         <tr>
             <td>Dragonking Zyrtarch</td>
             <td>250</td>
-            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank">Forgotten Knowledge Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank" rel="noopener">Forgotten Knowledge Quest</a></td>
         </tr>
         <tr>
             <td>The Time Guardian</td>
             <td>250</td>
-            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank">Forgotten Knowledge Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank" rel="noopener">Forgotten Knowledge Quest</a></td>
         </tr>
         <tr>
             <td>Faceless Bane</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank">The Dream Courts Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank" rel="noopener">The Dream Courts Quest</a></td>
         </tr>
         <tr>
             <td>Leiden</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Cults_of_Tibia_Quest" target="_blank">Cults of Tibia Quest (Ab)</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Cults_of_Tibia_Quest" target="_blank" rel="noopener">Cults of Tibia Quest (Ab)</a></td>
         </tr>
         <tr>
             <td>Timira the Many-Headed</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Within_the_Tides_Quest" target="_blank">Within the Tides Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Within_the_Tides_Quest" target="_blank" rel="noopener">Within the Tides Quest</a></td>
         </tr>
         <tr>
             <td>Oberon</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank">The Secret Library Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank" rel="noopener">The Secret Library Quest</a></td>
         </tr>
         <tr>
             <td>Anomaly</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank">Heart of Destruction Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank" rel="noopener">Heart of Destruction Quest</a></td>
         </tr>
         <tr>
             <td>Outburst</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank">Heart of Destruction Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank" rel="noopener">Heart of Destruction Quest</a></td>
         </tr>
         <tr>
             <td>Eradicator</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank">Heart of Destruction Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank" rel="noopener">Heart of Destruction Quest</a></td>
         </tr>
         <tr>
             <td>Realityquake</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank">Heart of Destruction Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank" rel="noopener">Heart of Destruction Quest</a></td>
         </tr>
         <tr>
             <td>Rupture</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank">Heart of Destruction Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank" rel="noopener">Heart of Destruction Quest</a></td>
         </tr>
         <tr>
             <td>World Devourer</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank">Heart of Destruction Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank" rel="noopener">Heart of Destruction Quest</a></td>
         </tr>
         <tr>
             <td>Brokul</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank">The Secret Library Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank" rel="noopener">The Secret Library Quest</a></td>
         </tr>
         <tr>
             <td>Ratmiral Blackwhiskers</td>
             <td>350</td>
-            <td><a href="https://tibia.fandom.com/wiki/A_Pirate%27s_Tail_Quest" target="_blank">A Pirate's Tail Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/A_Pirate%27s_Tail_Quest" target="_blank" rel="noopener">A Pirate's Tail Quest</a></td>
         </tr>
         <tr>
             <td>Count Vlarkorth</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank">Grave Danger</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank" rel="noopener">Grave Danger</a></td>
         </tr>
         <tr>
             <td>Earl Osam</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank">Grave Danger</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank" rel="noopener">Grave Danger</a></td>
         </tr>
         <tr>
             <td>Lord Azaram</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank">Grave Danger</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank" rel="noopener">Grave Danger</a></td>
         </tr>
         <tr>
             <td>Sir Baeloc</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank">Grave Danger</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank" rel="noopener">Grave Danger</a></td>
         </tr>
         <tr>
             <td>Sir Nictros</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank">Grave Danger</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank" rel="noopener">Grave Danger</a></td>
         </tr>
         <tr>
             <td>Duke Krule</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank">Grave Danger</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank" rel="noopener">Grave Danger</a></td>
         </tr>
         <tr>
             <td>King Zelos</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank">Grave Danger</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank" rel="noopener">Grave Danger</a></td>
         </tr>
         <tr>
             <td>Brainhead</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank">Feaster of Souls</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank" rel="noopener">Feaster of Souls</a></td>
         </tr>
         <tr>
             <td>Thaian</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank">Feaster of Souls</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank" rel="noopener">Feaster of Souls</a></td>
         </tr>
         <tr>
             <td>The Unwelcome</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank">Feaster of Souls</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank" rel="noopener">Feaster of Souls</a></td>
         </tr>
         <tr>
             <td>The Fear Fester</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank">Feaster of Souls</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank" rel="noopener">Feaster of Souls</a></td>
         </tr>
         <tr>
             <td>The Dread Maiden</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank">Feaster of Souls</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank" rel="noopener">Feaster of Souls</a></td>
         </tr>
         <tr>
             <td>The Pale Worm</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank">Feaster of Souls</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank" rel="noopener">Feaster of Souls</a></td>
         </tr>
         <tr>
             <td>Arbaziloth</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/No_Rest_for_the_Wicked_Quest" target="_blank">No Rest for the Wicked</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/No_Rest_for_the_Wicked_Quest" target="_blank" rel="noopener">No Rest for the Wicked</a></td>
         </tr>
         <tr>
             <td>Ascending Ferumbras</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Ferumbras%27_Ascension_Quest" target="_blank">Ferumbras' Ascendant Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Ferumbras%27_Ascension_Quest" target="_blank" rel="noopener">Ferumbras' Ascendant Quest</a></td>
         </tr>
         <tr>
             <td>The Nightmare Beast</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank">The Dream Courts Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank" rel="noopener">The Dream Courts Quest</a></td>
         </tr>
         <tr>
             <td>Malofur Mangrinder</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank">The Dream Courts Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank" rel="noopener">The Dream Courts Quest</a></td>
         </tr>
         <tr>
             <td>Plagueroot</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank">The Dream Courts Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank" rel="noopener">The Dream Courts Quest</a></td>
         </tr>
         <tr>
             <td>Alptramun</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank">The Dream Courts Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank" rel="noopener">The Dream Courts Quest</a></td>
         </tr>
         <tr>
             <td>Maxxenius</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank">The Dream Courts Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank" rel="noopener">The Dream Courts Quest</a></td>
         </tr>
         <tr>
             <td>Izcandar Champion of Winter</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank">The Dream Courts Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank" rel="noopener">The Dream Courts Quest</a></td>
         </tr>
         <tr>
             <td>Izcandar Champion of Summer</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank">The Dream Courts Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank" rel="noopener">The Dream Courts Quest</a></td>
         </tr>
         <tr>
             <td>Izcandar the Banished</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank">The Dream Courts Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank" rel="noopener">The Dream Courts Quest</a></td>
         </tr>
         <tr>
             <td>The Last Lore Keeper</td>
             <td>400</td>
-            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank">Forgotten Knowledge</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank" rel="noopener">Forgotten Knowledge</a></td>
         </tr>
         <tr>
             <td>The Brainstealer</td>
             <td>500</td>
-            <td><a href="https://tibia.fandom.com/wiki/Too_Hot_to_Handle_Quest" target="_blank">Too Hot to Handle Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Too_Hot_to_Handle_Quest" target="_blank" rel="noopener">Too Hot to Handle Quest</a></td>
         </tr>
         <tr>
             <td>The Monster</td>
             <td>500</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Cradle_of_Monsters_Quest" target="_blank">The Cradle of Monsters Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Cradle_of_Monsters_Quest" target="_blank" rel="noopener">The Cradle of Monsters Quest</a></td>
         </tr>
         <tr>
             <td>Dragon Hoard</td>
             <td>500</td>
-            <td><a href="https://tibia.fandom.com/wiki/20_Years_a_Cook_Quest" target="_blank">20 Years a Cook Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/20_Years_a_Cook_Quest" target="_blank" rel="noopener">20 Years a Cook Quest</a></td>
         </tr>
         <tr>
             <td>Vladrukh</td>
             <td>500</td>
-            <td><a href="https://tibia.fandom.com/wiki/Bloody_Tusks_Quest" target="_blank">Bloody Tusks</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Bloody_Tusks_Quest" target="_blank" rel="noopener">Bloody Tusks</a></td>
         </tr>
         <tr>
             <td>Court Warlock</td>
             <td>600</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Order_of_the_Stag_Quest" target="_blank">Order of the Stag</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Order_of_the_Stag_Quest" target="_blank" rel="noopener">Order of the Stag</a></td>
         </tr>
         <tr>
             <td>Magma Bubble</td>
             <td>600</td>
-            <td><a href="https://tibia.fandom.com/wiki/Primal_Ordeal_Quest" target="_blank">Primal Ordeal</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Primal_Ordeal_Quest" target="_blank" rel="noopener">Primal Ordeal</a></td>
         </tr>
         <tr>
             <td>Lokathmor</td>
             <td>600</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank">The Secret Library Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank" rel="noopener">The Secret Library Quest</a></td>
         </tr>
         <tr>
             <td>Gorzindel</td>
             <td>600</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank">The Secret Library Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank" rel="noopener">The Secret Library Quest</a></td>
         </tr>
         <tr>
             <td>Ghulosh</td>
             <td>600</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank">The Secret Library Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank" rel="noopener">The Secret Library Quest</a></td>
         </tr>
         <tr>
             <td>Mazzinor</td>
             <td>600</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank">The Secret Library Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank" rel="noopener">The Secret Library Quest</a></td>
         </tr>
         <tr>
             <td>Ichgahal</td>
             <td>600</td>
-            <td><a href="https://tibia.fandom.com/wiki/Rotten_Blood_Quest" target="_blank">Rotten Blood Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Rotten_Blood_Quest" target="_blank" rel="noopener">Rotten Blood Quest</a></td>
         </tr>
         <tr>
             <td>Banner's Nemesis</td>
             <td>700</td>
-            <td><a href="https://www.tibiawiki.com.br/wiki/Banner%27s_Return_Quest" target="_blank">Banner's Return Quest</a></td>
+            <td><a href="https://www.tibiawiki.com.br/wiki/Banner%27s_Return_Quest" target="_blank" rel="noopener">Banner's Return Quest</a></td>
         </tr>
+        </tbody>
     </table>
-</div>
-
-<div id="EventBosses" class="tabcontent">
-    <p>Bosses in this section are only completable during certain world events. <br>Most of them are relatively easy and only require 5 kills, therefore are definitely worth doing during the events.<br><br></p>
-    <table class="bestiary_table">
-        <tr>
-            <th>Boss</th>
-            <th>Rec. Level</th>
-            <th>Event</th>
-        </tr>
+            </div>
+            <div class="br-empty" id="boss_empty_TeamBosses" hidden><strong>No bosses match in this category.</strong><p>Try another category or clear your filters.</p><button type="button" onclick="reset_bosstiary_filters()">Clear filters</button></div>
+        </section>
+    </div>
+    <div id="EventBosses" class="tabcontent">
+        <section class="br-panel" aria-labelledby="boss_heading_EventBosses">
+            <div class="br-caption"><h2 id="boss_heading_EventBosses">Event bosses</h2><span id="boss_count_EventBosses" role="status">11 of 11 bosses</span></div>
+            <details class="br-background bs-notes"><summary>Event boss notes</summary><div>Bosses in this section are only completable during certain world events. <br>Most of them are relatively easy and only require 5 kills, therefore are definitely worth doing during the events.<br><br></div></details>
+            <div class="br-table-scroll" id="boss_wrap_EventBosses" role="region" aria-labelledby="boss_heading_EventBosses" tabindex="0">
+    <table class="bestiary_table" id="boss_table_EventBosses">
+        <thead><tr>
+            <th scope="col">Boss</th>
+            <th scope="col">Rec. Level</th>
+            <th scope="col">Event</th>
+        </tr></thead>
+        <tbody>
         <tr>
             <td>The Mutated Pumpkin</td>
             <td>100</td>
-            <td><a href="https://tibia.fandom.com/wiki/Halloween" target="_blank">Halloween Event</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Halloween" target="_blank" rel="noopener">Halloween Event</a></td>
         </tr>
         <tr>
             <td>The Percht Queen</td>
             <td>150</td>
-            <td><a href="https://tibia.fandom.com/wiki/Winterlight_Solstice" target="_blank">Winterlight Solstice</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Winterlight_Solstice" target="_blank" rel="noopener">Winterlight Solstice</a></td>
         </tr>
         <tr>
             <td>King Chuck</td>
             <td>200</td>
-            <td><a href="https://tibia.fandom.com/wiki/Orcsoberfest" target="_blank">Orcsoberfest event</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Orcsoberfest" target="_blank" rel="noopener">Orcsoberfest event</a></td>
         </tr>
         <tr>
             <td>The First Dragon</td>
             <td>200</td>
-            <td><a href="https://tibia.fandom.com/wiki/The_First_Dragon_Quest" target="_blank">First Dragon Quest</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/The_First_Dragon_Quest" target="_blank" rel="noopener">First Dragon Quest</a></td>
         </tr>
         <tr>
             <td>Feroxa</td>
             <td>200</td>
-            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Mini_World_Change" target="_blank">Monthly Grimvale Mini World Change</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Mini_World_Change" target="_blank" rel="noopener">Monthly Grimvale Mini World Change</a></td>
         </tr>
         <tr>
             <td>Anmothra</td>
             <td>200</td>
-            <td><a href="https://tibia.fandom.com/wiki/Devovorga%27s_Essence_Mini_World_Change" target="_blank">Devovorga's Essence Mini World Change</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Devovorga%27s_Essence_Mini_World_Change" target="_blank" rel="noopener">Devovorga's Essence Mini World Change</a></td>
         </tr>
         <tr>
             <td>Irahsae</td>
             <td>200</td>
-            <td><a href="https://tibia.fandom.com/wiki/Devovorga%27s_Essence_Mini_World_Change" target="_blank">Devovorga's Essence Mini World Change</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Devovorga%27s_Essence_Mini_World_Change" target="_blank" rel="noopener">Devovorga's Essence Mini World Change</a></td>
         </tr>
         <tr>
             <td>Teneshpar</td>
             <td>200</td>
-            <td><a href="https://tibia.fandom.com/wiki/Devovorga%27s_Essence_Mini_World_Change" target="_blank">Devovorga's Essence Mini World Change</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Devovorga%27s_Essence_Mini_World_Change" target="_blank" rel="noopener">Devovorga's Essence Mini World Change</a></td>
         </tr>
         <tr>
             <td>Chikhaton</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Rise_of_Devovorga" target="_blank">Rise of Devovorga Event</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Rise_of_Devovorga" target="_blank" rel="noopener">Rise of Devovorga Event</a></td>
         </tr>
         <tr>
             <td>Phrodomo</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Rise_of_Devovorga" target="_blank">Rise of Devovorga Event</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Rise_of_Devovorga" target="_blank" rel="noopener">Rise of Devovorga Event</a></td>
         </tr>
         <tr>
             <td>Devovorga</td>
             <td>300</td>
-            <td><a href="https://tibia.fandom.com/wiki/Rise_of_Devovorga" target="_blank">Rise of Devovorga Event</a></td>
+            <td><a href="https://tibia.fandom.com/wiki/Rise_of_Devovorga" target="_blank" rel="noopener">Rise of Devovorga Event</a></td>
         </tr>
+        </tbody>
     </table>
-</div>
-
-<div id="RaidBosses" class="tabcontent">
-    <p>Bosses in this section only appear during announced raids. Some of them are very weak, some are more tough.<br><br>
+            </div>
+            <div class="br-empty" id="boss_empty_EventBosses" hidden><strong>No bosses match in this category.</strong><p>Try another category or clear your filters.</p><button type="button" onclick="reset_bosstiary_filters()">Clear filters</button></div>
+        </section>
+    </div>
+    <div id="RaidBosses" class="tabcontent">
+        <section class="br-panel" aria-labelledby="boss_heading_RaidBosses">
+            <div class="br-caption"><h2 id="boss_heading_RaidBosses">Raid bosses</h2><span id="boss_count_RaidBosses" role="status">12 of 12 bosses</span></div>
+            <details class="br-background bs-notes"><summary>Raid boss notes</summary><div>Bosses in this section only appear during announced raids. Some of them are very weak, some are more tough.<br><br>
         <b>IMPORTANT:</b> when attempting to kill bosses with low health (e.g. Willi Wasp, Zomba) you should 'tag' the boss only ONCE, either with a weak rune
         (e.g. a poison/fire bomb) or preferably using wand/rod obtainable from Thais Museum (plain mayhem rod, valuable carving wand).<br><br>
-        This is so other people on your server can also get the boss kill contribution.<br>People who one-shot/UE/SD/Avalanche etc. raid bosses like this are extremely rude, do NOT be like them.<br><br></p>
-    <table class="bestiary_table">
-        <tr>
-            <th>Boss</th>
-            <th>Rec. Level</th>
-            <th>Raid</th>
-        </tr>
+        This is so other people on your server can also get the boss kill contribution.<br>People who one-shot/UE/SD/Avalanche etc. raid bosses like this are extremely rude, do NOT be like them.<br><br></div></details>
+            <div class="br-table-scroll" id="boss_wrap_RaidBosses" role="region" aria-labelledby="boss_heading_RaidBosses" tabindex="0">
+    <table class="bestiary_table" id="boss_table_RaidBosses">
+        <thead><tr>
+            <th scope="col">Boss</th>
+            <th scope="col">Rec. Level</th>
+            <th scope="col">Raid</th>
+        </tr></thead>
+        <tbody>
         <tr>
             <td>Willi Wasp</td>
             <td>50</td>
@@ -877,8 +927,13 @@
             <td>300</td>
             <td>Formorgar Mines Demon Raid</td>
         </tr>
+        </tbody>
     </table>
-</div>
+            </div>
+            <div class="br-empty" id="boss_empty_RaidBosses" hidden><strong>No bosses match in this category.</strong><p>Try another category or clear your filters.</p><button type="button" onclick="reset_bosstiary_filters()">Clear filters</button></div>
+        </section>
+    </div>
+</section>
 
     </section>
     
@@ -888,11 +943,12 @@
                 <article class="feature-item feature-item--discord">
                     <header class="content-top">
                         <span class="feature-item__eyebrow">Community</span>
-                        <h4 class="feature-item__title">Join the TibiaPal & Kusnier Discord</h4>
+                        <h4 class="feature-item__title">TibiaPal Discord</h4>
                     </header>
-                    <a class="feature-item__cta" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
-                        discord.gg/Kusnier
-                    </a><br>
+                    <a class="feature-item__cta discord-join" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
+                        <img src="/images/site-decor/discord.svg" width="20" height="20" alt="">
+                        <span>Join Discord</span>
+                    </a>
                 </article>
                 
                 <!-- IglaOTS -->
@@ -971,7 +1027,9 @@
             <br>
         </aside>
         <aside id="left-footer-space"></aside>
-        <footer id="footer"><!--
+        <footer id="footer">
+            <div class="site-footer__ornament" aria-hidden="true"></div>
+            <p class="site-footer__text">TibiaPal · Tibia tools &amp; guides · Created by Kusnier</p><!--
             <p id="footerParagraph">
                 Tibia and all products related to Tibia are copyrighted by <a href="https://www.cipsoft.com"
                     target="_blank">CipSoft GmbH</a>. The official

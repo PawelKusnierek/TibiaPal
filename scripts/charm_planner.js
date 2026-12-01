@@ -90,180 +90,167 @@ var total_major_charm_points = 0
 var total_minor_charm_points = 0
 var total_minor_charm_points_available = 100
 
+function charm_budget() {
+    var value = document.getElementById('max_charm_points').value.trim()
+    var points = Number(value)
+    return value !== '' && Number.isFinite(points) && points >= 0 ? Math.floor(points) : null
+}
+
+function charm_error(message) {
+    var element = document.getElementById('error_message')
+    element.textContent = message
+    element.hidden = !message
+}
+
+function select_charm_stage(charm_name, target) {
+    var major = charm_name in major_charm_state_dict
+    var state = major ? major_charm_state_dict : minor_charm_state_dict
+    if (!(charm_name in state) || !Number.isInteger(target) || target < 0 || target > 3) return
+    var current = state[charm_name]
+    if (target === current) { charm_error(''); return }
+    var direction = target > current ? 1 : -1
+    var cost_delta = 0
+    var echoes_delta = 0
+    for (var stage = Math.min(current, target) + 1; stage <= Math.max(current, target); stage++) {
+        cost_delta += direction * (major ? major_charms_costs[charm_name][stage - 1] : minor_charms_costs[stage])
+        if (major) echoes_delta += direction * minor_echoes_gain[stage]
+    }
+    if (major) {
+        var budget = charm_budget()
+        if (cost_delta > 0 && budget !== null && total_major_charm_points + cost_delta > budget) {
+            charm_error('Not enough major charm points. You need ' + (total_major_charm_points + cost_delta - budget).toLocaleString('en-US') + ' more points for this stage.')
+            return
+        }
+        if (total_minor_charm_points_available + echoes_delta < 0) {
+            charm_error('Lower a minor charm stage first. Its echoes are still in use.')
+            return
+        }
+        total_major_charm_points += cost_delta
+        total_minor_charm_points_available += echoes_delta
+    } else {
+        if (cost_delta > total_minor_charm_points_available) {
+            charm_error('Not enough minor echoes. You need ' + (cost_delta - total_minor_charm_points_available).toLocaleString('en-US') + ' more echoes for this stage.')
+            return
+        }
+        total_minor_charm_points += cost_delta
+        total_minor_charm_points_available -= cost_delta
+    }
+    state[charm_name] = target
+    update_html_after_change(charm_name)
+}
+
 function charm_pressed(charm_name) {
-    if (charm_name in major_charm_state_dict) {
-        var max_charm_points = document.getElementById('max_charm_points').value
-        console.log(max_charm_points)
-        if (max_charm_points > 0) {
-            if ((total_major_charm_points + major_charms_costs[charm_name][major_charm_state_dict[charm_name]]) > max_charm_points) {
-                var missing_points = total_major_charm_points + major_charms_costs[charm_name][major_charm_state_dict[charm_name]] - max_charm_points
-                var error_message_div = document.getElementById('error_message')
-                error_message_div.innerHTML = 'Error Message: ' + '<span style="color: red">Not enough Major charm points. You need ' + missing_points + ' more charm points.'
-            }
-            else {
-                if (major_charm_state_dict[charm_name] < 3) {
-                    total_major_charm_points += major_charms_costs[charm_name][major_charm_state_dict[charm_name]]
-
-                    major_charm_state_dict[charm_name] += 1
-
-                    total_minor_charm_points_available += minor_echoes_gain[major_charm_state_dict[charm_name]]
-
-                    update_html_after_change(charm_name, true)
-
-                }
-            }
-        }
-        else {
-            if (major_charm_state_dict[charm_name] < 3) {
-                total_major_charm_points += major_charms_costs[charm_name][major_charm_state_dict[charm_name]]
-
-                major_charm_state_dict[charm_name] += 1
-
-                total_minor_charm_points_available += minor_echoes_gain[major_charm_state_dict[charm_name]]
-
-                update_html_after_change(charm_name, true)
-
-            }
-        }
-    }
-    else if (charm_name in minor_charm_state_dict) {
-        if (minor_charm_state_dict[charm_name] < 3) {
-            if (total_minor_charm_points_available < minor_charms_costs[minor_charm_state_dict[charm_name] + 1]) {
-                var missing_points = minor_charms_costs[minor_charm_state_dict[charm_name] + 1] - total_minor_charm_points_available
-                var error_message_div = document.getElementById('error_message')
-                error_message_div.innerHTML = 'Error Message: ' + '<span style="color: red">Not enough Minor charm points (echoes). You need ' + missing_points + ' more minor charm points.'
-            }
-            else {
-                minor_charm_state_dict[charm_name] += 1
-                total_minor_charm_points_available -= minor_charms_costs[minor_charm_state_dict[charm_name]]
-                total_minor_charm_points += minor_charms_costs[minor_charm_state_dict[charm_name]]
-                update_html_after_change(charm_name, false)
-            }
-        }
-    }
+    var state = charm_name in major_charm_state_dict ? major_charm_state_dict : minor_charm_state_dict
+    select_charm_stage(charm_name, state[charm_name] + 1)
 }
 
 function charm_unpressed(charm_name) {
-    if (charm_name in major_charm_state_dict) {
-        if (major_charm_state_dict[charm_name] > 0) {
-            if ((total_minor_charm_points_available - minor_echoes_gain[major_charm_state_dict[charm_name]]) < 0) {
-                var error_message_div = document.getElementById('error_message')
-                error_message_div.innerHTML = 'Error Message: ' + '<span style="color: red">Unassign a Minor charm first, otherwise would result in negative minor points.'
-            }
-            else {
-                total_minor_charm_points_available -= minor_echoes_gain[major_charm_state_dict[charm_name]]
-                major_charm_state_dict[charm_name] -= 1
-                total_major_charm_points -= major_charms_costs[charm_name][major_charm_state_dict[charm_name]]
-                update_html_after_change(charm_name, true)
-            }
-        }
-    }
-    else if (charm_name in minor_charm_state_dict) {
-        if (minor_charm_state_dict[charm_name] > 0) {
-            total_minor_charm_points_available += minor_charms_costs[minor_charm_state_dict[charm_name]]
-            total_minor_charm_points -= minor_charms_costs[minor_charm_state_dict[charm_name]]
-            minor_charm_state_dict[charm_name] -= 1
-            update_html_after_change(charm_name, false)
-        }
-    }
+    var state = charm_name in major_charm_state_dict ? major_charm_state_dict : minor_charm_state_dict
+    select_charm_stage(charm_name, state[charm_name] - 1)
 }
 
-function update_html_after_change(charm_name, major) {
-    var charm_stage_div = document.getElementById(charm_name + '_stage')
-    if (major) {
-        charm_stage_div.innerHTML = 'Stage: ' + major_charm_state_dict[charm_name]
-    }
-    else {
-        charm_stage_div.innerHTML = 'Stage: ' + minor_charm_state_dict[charm_name]
-    }
-
-    var charm_planner_summary_total = document.getElementById('charm_planner_summary_total')
-    var charm_planner_summary_total_echoes = document.getElementById('charm_planner_summary_total_echoes')
-    var charm_planner_summary_total_echoes_leftover = document.getElementById('charm_planner_summary_total_echoes_leftover')
-
-    charm_planner_summary_total.innerHTML = 'Total <b>Major</b> charm points used: <b>' + total_major_charm_points + '</b>'
-    charm_planner_summary_total_echoes.innerHTML = 'Total <b>Minor</b> charm points used: <b>' + total_minor_charm_points + '</b>'
-    charm_planner_summary_total_echoes_leftover.innerHTML = 'Total <b>Minor</b> charm points available: <b>' + total_minor_charm_points_available + '</b>'
-
-    var error_message_div = document.getElementById('error_message')
-    error_message_div.innerHTML = 'Error Message: '
-
-    var assigned_majors = document.getElementById('assigned_majors')
-    var assigned_minors = document.getElementById('assigned_minors')
-
-    assigned_majors.innerHTML = 'Assigned <b>Major</b> charms: '
-    assigned_minors.innerHTML = 'Assigned <b>Minor</b> charms: '
-
-    var has_major_charm = false
-    for (charm in major_charm_state_dict) {
-        if (major_charm_state_dict[charm] > 0) {
-            has_major_charm = true
-            var humanized_charm = humanize(charm)
-            assigned_majors.innerHTML += '<span style="color: orange">T' + major_charm_state_dict[charm] + ' ' + humanized_charm + ', '
-        }
-    }
-    if (has_major_charm) {
-        assigned_majors.innerHTML = assigned_majors.innerHTML.slice(0, -9)
-    }
-
-    var has_minor_charm = false
-    for (charm in minor_charm_state_dict) {
-        if (minor_charm_state_dict[charm] > 0) {
-            has_minor_charm = true
-            var humanized_charm = humanize(charm)
-            assigned_minors.innerHTML += '<span style="color: violet">T' + minor_charm_state_dict[charm] + ' ' + humanized_charm + ', '
-        }
-    }
-    if (has_minor_charm) {
-        assigned_minors.innerHTML = assigned_minors.innerHTML.slice(0, -9)
-    }
-
+function render_charm(charm_name) {
+    var state = charm_name in major_charm_state_dict ? major_charm_state_dict : minor_charm_state_dict
+    var stage = state[charm_name]
+    var card = document.getElementById(charm_name)
+    card.dataset.stage = String(stage)
+    document.getElementById(charm_name + '_stage').textContent = 'Stage ' + stage + ' / 3'
+    card.querySelectorAll('[data-charm-stage]').forEach(function (button) {
+        var selected = Number(button.dataset.charmStage) === stage
+        button.classList.toggle('selected', selected)
+        button.setAttribute('aria-pressed', String(selected))
+    })
 }
 
-function humanize(string) {
-    string = string.replace('_', ' ')
-    return string[0].toUpperCase() + string.slice(1);
+function render_assignments(element_id, state) {
+    var selected = Object.keys(state).filter(function (name) { return state[name] > 0 })
+    document.getElementById(element_id).innerHTML = selected.length ? selected.map(function (name) {
+        return '<div class="cp-assigned"><span>' + humanize(name) + '</span><strong>Stage ' + state[name] + '</strong></div>'
+    }).join('') : '<p class="cp-empty">None assigned</p>'
+    return selected.length
+}
+
+function render_charm_summary() {
+    document.getElementById('charm_planner_summary_total').textContent = total_major_charm_points.toLocaleString('en-US')
+    document.getElementById('charm_planner_summary_total_echoes').textContent = total_minor_charm_points.toLocaleString('en-US')
+    document.getElementById('charm_planner_summary_total_echoes_leftover').textContent = total_minor_charm_points_available.toLocaleString('en-US')
+    var budget = charm_budget()
+    var remaining = document.getElementById('charm_planner_summary_remaining')
+    remaining.textContent = budget === null ? 'No limit' : (budget - total_major_charm_points).toLocaleString('en-US')
+    remaining.classList.toggle('is-over-budget', budget !== null && total_major_charm_points > budget)
+    var selected = render_assignments('assigned_majors', major_charm_state_dict) + render_assignments('assigned_minors', minor_charm_state_dict)
+    document.getElementById('cp-selected-count').textContent = selected + ' selected'
+}
+
+function update_html_after_change(charm_name) {
+    render_charm(charm_name)
+    render_charm_summary()
+    charm_error('')
+}
+
+function humanize(name) {
+    if (name === 'voids_call') return "Void's Call"
+    return name.split('_').map(function (word) { return word[0].toUpperCase() + word.slice(1) }).join(' ')
 }
 
 function reset_charms() {
-    var charm_stage_div
-    for (charm in major_charm_state_dict) {
-        major_charm_state_dict[charm] = 0
-        charm_stage_div = document.getElementById(charm + '_stage')
-        charm_stage_div.innerHTML = 'Stage: 0'
-    }
-    for (charm in minor_charm_state_dict) {
-        minor_charm_state_dict[charm] = 0
-        charm_stage_div = document.getElementById(charm + '_stage')
-        charm_stage_div.innerHTML = 'Stage: 0'
-    }
-
+    Object.keys(major_charm_state_dict).forEach(function (name) { major_charm_state_dict[name] = 0; render_charm(name) })
+    Object.keys(minor_charm_state_dict).forEach(function (name) { minor_charm_state_dict[name] = 0; render_charm(name) })
     total_major_charm_points = 0
     total_minor_charm_points = 0
     total_minor_charm_points_available = 100
-
-    var charm_planner_summary_total = document.getElementById('charm_planner_summary_total')
-    var charm_planner_summary_total_echoes = document.getElementById('charm_planner_summary_total_echoes')
-    var charm_planner_summary_total_echoes_leftover = document.getElementById('charm_planner_summary_total_echoes_leftover')
-
-    charm_planner_summary_total.innerHTML = 'Total <b>Major</b> charm points used: <b>' + total_major_charm_points + '</b>'
-    charm_planner_summary_total_echoes.innerHTML = 'Total <b>Minor</b> charm points used: <b>' + total_minor_charm_points + '</b>'
-    charm_planner_summary_total_echoes_leftover.innerHTML = 'Total <b>Minor</b> charm points available: <b>' + total_minor_charm_points_available + '</b>'
-
-    var error_message_div = document.getElementById('error_message')
-    error_message_div.innerHTML = 'Error Message: '
-
-    var assigned_majors = document.getElementById('assigned_majors')
-    var assigned_minors = document.getElementById('assigned_minors')
-
-    assigned_majors.innerHTML = 'Assigned <b>Major</b> charms: '
-    assigned_minors.innerHTML = 'Assigned <b>Minor</b> charms: '
-
-    var charm_description = document.getElementById('charm_description')
-    charm_description.innerHTML = 'Charm Description: '
+    render_charm_summary()
+    charm_error('')
+    document.getElementById('charm_description_name').textContent = 'Select a charm'
+    document.getElementById('charm_description').textContent = 'Move the cursor over a charm or focus a control to see its effect.'
+    document.getElementById('charm_description_icon').hidden = true
 }
 
 function description_on_hover(charm_name) {
-    var charm_description = document.getElementById('charm_description')
-    charm_description.innerHTML = 'Charm Description: <span style="color: gold">' + humanize(charm_name) + ' - ' + charm_description_dict[charm_name]
+    document.getElementById('charm_description_name').textContent = humanize(charm_name)
+    document.getElementById('charm_description').textContent = charm_description_dict[charm_name]
+    var icon = document.getElementById('charm_description_icon')
+    icon.src = document.getElementById(charm_name).querySelector('img').src
+    icon.hidden = false
 }
+
+function update_charm_tabs() {
+    document.querySelectorAll('.charm-planner .tablinks').forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.classList.contains('active')))
+    })
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    var planner = document.querySelector('.charm-planner')
+    if (!planner) return
+    reset_charms()
+    document.getElementById('max_charm_points').addEventListener('input', function () {
+        render_charm_summary()
+        charm_error('')
+    })
+    document.getElementById('reset_charms').addEventListener('click', reset_charms)
+    planner.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-charm-stage], [data-charm-inspect]')
+        if (button) {
+            var card = button.closest('[data-charm]')
+            description_on_hover(card.dataset.charm)
+            if (button.dataset.charmStage !== undefined) select_charm_stage(card.dataset.charm, Number(button.dataset.charmStage))
+        }
+        if (event.target.closest('.tablinks')) update_charm_tabs()
+    })
+    planner.addEventListener('contextmenu', function (event) {
+        var card = event.target.closest('[data-charm]')
+        if (!card) return
+        event.preventDefault()
+        description_on_hover(card.dataset.charm)
+        charm_unpressed(card.dataset.charm)
+    })
+    function inspect(event) {
+        var card = event.target.closest('[data-charm]')
+        if (card) description_on_hover(card.dataset.charm)
+    }
+    planner.addEventListener('mouseover', inspect)
+    planner.addEventListener('focusin', inspect)
+    // Shared site code initializes hash-selected tabs in its DOMContentLoaded listener.
+    setTimeout(update_charm_tabs, 0)
+})
