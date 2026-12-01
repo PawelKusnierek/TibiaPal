@@ -2,273 +2,213 @@
 layout: default
 title: "Tibia Hunting Places - Best Spawns by Level | TibiaPal.com"
 description: "Find the best Tibia hunting places for your level and vocation - filter by level, sort by experience and loot, and see recommended weapon types and runes."
-scripts: <script src="../scripts/hunting.js"></script>
+main_css_version: "20261201-27"
+scripts: <script src="/scripts/hunting.js?v=20261201-3"></script>
 ---
 
-<style>
-/* Remove scroll elements from number inputs */
-.level-filter::-webkit-outer-spin-button,
-.level-filter::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-.level-filter[type=number] {
-    -moz-appearance: textfield;
-}
-</style>
-
-<div style="text-align: center; margin-bottom: 24px; padding: 12px 20px; border: 1px solid #2d8cf8b6; border-radius: 6px; background-color: #071428;">
-    <span style="font-size: 1.15em; font-weight: bold; color: #f0c040;">Data from before Vocation Rebalance 2026:</span>
-    <a href="/hunting-old" style="color: #2d8cf8; font-size: 1.05em; margin-left: 6px;">tibiapal.com/hunting-old</a>
-    <br>
-    <span style="color: #ababab; font-size: 0.9em;">All places will be re-tested and updated results added here over time.</span>
-</div>
-
-<div class="hunting_tab">
-    <button id="knight" class="tablinks active" onclick="show_tab(event, 'Knight')">Knight</button>
-    <button id="paladin" class="tablinks" onclick="show_tab(event, 'Paladin')">Paladin</button>
-    <button id="monk" class="tablinks" onclick="show_tab(event, 'Monk')">Monk</button>
-    <button id="sorcerer" class="tablinks" onclick="show_tab(event, 'Sorcerer')">Sorcerer</button>
-    <button id="druid" class="tablinks" onclick="show_tab(event, 'Druid')">Druid</button>
-    <button id="teamhunt" class="tablinks" onclick="show_tab(event, 'Teamhunt')">Teamhunts</button>
-</div>
-
-<div style="text-align: center; margin: 12px 0 8px 0; padding: 8px 16px; border: 1px solid #c8a020; border-radius: 6px; background-color: #1a1200;">
-    <span style="color: #f0c040; font-size: 0.9em;">Profit values are based on MARKET values on established worlds. Actual profit may vary based on your server's imbue & weekly delivery prices.</span>
-</div>
-
-<p>Winter Update 2026 hunting levels are preliminary. Red Gullet and Greed Dimension are the hardest areas in their respective questlines.</p>
-
-<div id="Knight" class="tabcontent">
-    <div id="filter_selection">
-        <div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
-            <label for="levelFilter_knight" style="color: #ebebeb; margin-right: 10px; font-weight: bold; min-width: 120px;">Character Level:</label>
-            <input type="number" id="levelFilter_knight" class="level-filter" placeholder="Shows spawns suitable for your level..." min="0" style="padding: 8px; width: 240px; background-color: #061021; color: #ebebeb; border: 1px solid #2d8cf8b6; border-radius: 4px;">
+<section class="hunting-places" aria-labelledby="hp-title">
+    <header class="hp-header">
+        <div><h1 id="hp-title">Hunting places</h1><p>Find your next hunt. Choose a vocation and compare experience, loot, and recommended setups.</p></div>
+        <div class="hp-header-actions">
+            <span class="hp-update">Vocation Rebalance 2026</span>
+            <button type="button" class="hp-reset" id="hunting_copy" onclick="copy_hunting_link()">Copy link</button>
+            <span id="hunting_share_status" role="status"></span>
         </div>
-        <div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
-            <label for="weaponTypeFilter_knight" style="color: #ebebeb; margin-right: 10px; font-weight: bold; min-width: 120px;">Weapon Type:</label>
-            <select id="weaponTypeFilter_knight" onchange="apply_weapon_type_filter()" style="padding: 8px; width: 240px; background-color: #061021; color: #ebebeb; border: 1px solid #2d8cf8b6; border-radius: 4px;">
-                <option value="All">All</option>
-                <option value="Physical">Physical</option>
-                <option value="Ice">Ice</option>
-                <option value="Energy">Energy</option>
-                <option value="Fire">Fire</option>
-                <option value="Earth">Earth</option>
-                <option value="Death">Death</option>
-            </select>
+    </header>
+
+    <details class="hp-notes">
+        <summary>About the data &amp; older hunting results</summary>
+        <div>
+            <p>All places are being re-tested after the Vocation Rebalance 2026. <a href="/hunting-old">View hunting results from before the rebalance.</a></p>
+            <p>Profit uses market values on established worlds and varies with your world's imbuement and weekly delivery prices.</p>
+            <p>Winter Update 2026 hunting levels are preliminary. Red Gullet and Greed Dimension are the hardest areas in their respective questlines.</p>
         </div>
+    </details>
+
+    <nav class="hunting_tab hp-tabs" aria-label="Hunting vocation">
+        <button type="button" id="knight" class="tablinks active" aria-pressed="true" aria-controls="Knight" onclick="show_tab(event, 'Knight')">Knight</button>
+        <button type="button" id="paladin" class="tablinks" aria-pressed="false" aria-controls="Paladin" onclick="show_tab(event, 'Paladin')">Paladin</button>
+        <button type="button" id="monk" class="tablinks" aria-pressed="false" aria-controls="Monk" onclick="show_tab(event, 'Monk')">Monk</button>
+        <button type="button" id="sorcerer" class="tablinks" aria-pressed="false" aria-controls="Sorcerer" onclick="show_tab(event, 'Sorcerer')">Sorcerer</button>
+        <button type="button" id="druid" class="tablinks" aria-pressed="false" aria-controls="Druid" onclick="show_tab(event, 'Druid')">Druid</button>
+        <button type="button" id="teamhunt" class="tablinks" aria-pressed="false" aria-controls="Teamhunt" onclick="show_tab(event, 'Teamhunt')">Teamhunts</button>
+    </nav>
+
+    <div id="Knight" class="tabcontent">
+        <section class="hp-panel hp-filters" aria-labelledby="hunting_filters_knight">
+            <div class="hp-caption"><h2 id="hunting_filters_knight">Find a hunting place</h2><button type="button" class="hp-reset" onclick="reset_hunting_filters('knight')">Clear filters</button></div>
+            <div class="hp-filter-body">
+                <div class="hp-field">
+                    <label for="levelFilter_knight">Character level</label>
+                    <input type="number" id="levelFilter_knight" class="level-filter" placeholder="Any level" min="0" inputmode="numeric" aria-describedby="hunting_level_hint_knight">
+                    <small id="hunting_level_hint_knight">Enter your level to show suitable hunts, ordered by raw exp.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="rawExpFilter_knight">Minimum raw exp</label>
+                    <select id="rawExpFilter_knight" aria-describedby="hunting_exp_hint_knight"><option value="">Any raw exp</option></select>
+                    <small id="hunting_exp_hint_knight">Available raw exp values per hour, or higher.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="lootFilter_knight">Minimum loot</label>
+                    <select id="lootFilter_knight" aria-describedby="hunting_loot_hint_knight"><option value="">Any loot</option></select>
+                    <small id="hunting_loot_hint_knight">Available loot values in gp per hour, or higher.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="weaponTypeFilter_knight">Weapon type</label>
+                    <select id="weaponTypeFilter_knight" onchange="apply_weapon_type_filter()">
+                        <option value="All">All weapon types</option>
+                        <option value="Physical">Physical</option>
+                        <option value="Ice">Ice</option>
+                        <option value="Energy">Energy</option>
+                        <option value="Fire">Fire</option>
+                        <option value="Earth">Earth</option>
+                        <option value="Death">Death</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+        {% include hunting-table.html vocation="knight" title="Knight" key="soloknight" field="weapon_type" column="Weapon type" %}
     </div>
 
-    <table id="hunting_table_knight" class="hunting_table">
-        <tr>
-            <th class="level_row">Level</th>
-            <th class="place_row">Place</th>
-            <th class="exp_row">Raw exp</th>
-            <th class="loot_row">Loot</th>
-            <th class="weapon_row">Weapon Type</th>
-        </tr>
-        {% for hunt in site.data.hunting.soloknight %}
-            <tr>
-                <td>{{ hunt.level }}</td>
-
-                {% if hunt.link != "https://youtu.be/" %}
-                <td><a href="{{ hunt.link }}" target="_blank">{{ hunt.place }}</a></td>
-                {% else %}
-                <td>{{ hunt.place }}</td>
-                {% endif %}
-
-                <td>{{ hunt.raw_exp }}</td>
-                <td>{{ hunt.loot }}</td>
-                <td>{{ hunt.weapon_type }}</td>
-            </tr>
-        {% endfor %}
-    </table>
-</div>
-
-<div id="Paladin" class="tabcontent">
-    <div id="filter_selection">
-        <div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
-            <label for="levelFilter_paladin" style="color: #ebebeb; margin-right: 10px; font-weight: bold; min-width: 120px;">Character Level:</label>
-            <input type="number" id="levelFilter_paladin" class="level-filter" placeholder="Shows spawns suitable for your level..." min="0" style="padding: 8px; width: 240px; background-color: #061021; color: #ebebeb; border: 1px solid #2d8cf8b6; border-radius: 4px;">
-        </div>
+    <div id="Paladin" class="tabcontent">
+        <section class="hp-panel hp-filters" aria-labelledby="hunting_filters_paladin">
+            <div class="hp-caption"><h2 id="hunting_filters_paladin">Find a hunting place</h2><button type="button" class="hp-reset" onclick="reset_hunting_filters('paladin')">Clear filters</button></div>
+            <div class="hp-filter-body">
+                <div class="hp-field">
+                    <label for="levelFilter_paladin">Character level</label>
+                    <input type="number" id="levelFilter_paladin" class="level-filter" placeholder="Any level" min="0" inputmode="numeric" aria-describedby="hunting_level_hint_paladin">
+                    <small id="hunting_level_hint_paladin">Enter your level to show suitable hunts, ordered by raw exp.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="rawExpFilter_paladin">Minimum raw exp</label>
+                    <select id="rawExpFilter_paladin" aria-describedby="hunting_exp_hint_paladin"><option value="">Any raw exp</option></select>
+                    <small id="hunting_exp_hint_paladin">Available raw exp values per hour, or higher.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="lootFilter_paladin">Minimum loot</label>
+                    <select id="lootFilter_paladin" aria-describedby="hunting_loot_hint_paladin"><option value="">Any loot</option></select>
+                    <small id="hunting_loot_hint_paladin">Available loot values in gp per hour, or higher.</small>
+                </div>
+            </div>
+        </section>
+        {% include hunting-table.html vocation="paladin" title="Paladin" key="solopaladin" field="runes" column="Ammo / barrage" %}
     </div>
 
-    <table id="hunting_table_paladin" class="hunting_table">
-        <tr>
-            <th class="level_row">Level</th>
-            <th class="place_row">Place</th>
-            <th class="exp_row">Raw exp</th>
-            <th class="loot_row">Loot</th>
-            <th class="runes_row">Ammo/Barrage</th>
-        </tr>
-        {% for hunt in site.data.hunting.solopaladin %}
-            <tr>
-                <td>{{ hunt.level }}</td>
-
-                {% if hunt.link != "https://youtu.be/" %}
-                <td><a href="{{ hunt.link }}" target="_blank">{{ hunt.place }}</a></td>
-                {% else %}
-                <td>{{ hunt.place }}</td>
-                {% endif %}
-
-                <td>{{ hunt.raw_exp }}</td>
-                <td>{{ hunt.loot }}</td>
-                <td>{{ hunt.runes }}</td>
-            </tr>
-        {% endfor %}
-    </table>
-</div>
-
-<div id="Monk" class="tabcontent">
-    <div id="filter_selection">
-        <div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
-            <label for="levelFilter_monk" style="color: #ebebeb; margin-right: 10px; font-weight: bold; min-width: 120px;">Character Level:</label>
-            <input type="number" id="levelFilter_monk" class="level-filter" placeholder="Shows spawns suitable for your level..." min="0" style="padding: 8px; width: 240px; background-color: #061021; color: #ebebeb; border: 1px solid #2d8cf8b6; border-radius: 4px;">
-        </div>
-        <div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
-            <label for="weaponTypeFilter_monk" style="color: #ebebeb; margin-right: 10px; font-weight: bold; min-width: 120px;">Weapon Type:</label>
-            <select id="weaponTypeFilter_monk" onchange="apply_weapon_type_filter()" style="padding: 8px; width: 240px; background-color: #061021; color: #ebebeb; border: 1px solid #2d8cf8b6; border-radius: 4px;">
-                <option value="All">All</option>
-                <option value="Physical">Physical</option>
-                <option value="Energy">Energy</option>
-                <option value="Earth">Earth</option>
-            </select>
-        </div>
+    <div id="Monk" class="tabcontent">
+        <section class="hp-panel hp-filters" aria-labelledby="hunting_filters_monk">
+            <div class="hp-caption"><h2 id="hunting_filters_monk">Find a hunting place</h2><button type="button" class="hp-reset" onclick="reset_hunting_filters('monk')">Clear filters</button></div>
+            <div class="hp-filter-body">
+                <div class="hp-field">
+                    <label for="levelFilter_monk">Character level</label>
+                    <input type="number" id="levelFilter_monk" class="level-filter" placeholder="Any level" min="0" inputmode="numeric" aria-describedby="hunting_level_hint_monk">
+                    <small id="hunting_level_hint_monk">Enter your level to show suitable hunts, ordered by raw exp.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="rawExpFilter_monk">Minimum raw exp</label>
+                    <select id="rawExpFilter_monk" aria-describedby="hunting_exp_hint_monk"><option value="">Any raw exp</option></select>
+                    <small id="hunting_exp_hint_monk">Available raw exp values per hour, or higher.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="lootFilter_monk">Minimum loot</label>
+                    <select id="lootFilter_monk" aria-describedby="hunting_loot_hint_monk"><option value="">Any loot</option></select>
+                    <small id="hunting_loot_hint_monk">Available loot values in gp per hour, or higher.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="weaponTypeFilter_monk">Weapon type</label>
+                    <select id="weaponTypeFilter_monk" onchange="apply_weapon_type_filter()">
+                        <option value="All">All weapon types</option>
+                        <option value="Physical">Physical</option>
+                        <option value="Energy">Energy</option>
+                        <option value="Earth">Earth</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+        {% include hunting-table.html vocation="monk" title="Monk" key="solomonk" field="weapon_type" column="Weapon type" %}
     </div>
-    <table id="hunting_table_monk" class="hunting_table">
-        <tr>
-            <th class="level_row">Level</th>
-            <th class="place_row">Place</th>
-            <th class="exp_row">Raw exp</th>
-            <th class="loot_row">Loot</th>
-            <th class="weapon_row">Weapon Type</th>
-        </tr>
-        {% for hunt in site.data.hunting.solomonk %}
-            <tr>
-                <td>{{ hunt.level }}</td>
 
-                {% if hunt.link != "https://youtu.be/" %}
-                <td><a href="{{ hunt.link }}" target="_blank">{{ hunt.place }}</a></td>
-                {% else %}
-                <td>{{ hunt.place }}</td>
-                {% endif %}
-
-                <td>{{ hunt.raw_exp }}</td>
-                <td>{{ hunt.loot }}</td>
-                <td>{{ hunt.weapon_type }}</td>
-            </tr>
-        {% endfor %}
-    </table>
-</div>
-
-<div id="Sorcerer" class="tabcontent">
-    <div id="filter_selection">
-        <div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
-            <label for="levelFilter_sorcerer" style="color: #ebebeb; margin-right: 10px; font-weight: bold; min-width: 120px;">Character Level:</label>
-            <input type="number" id="levelFilter_sorcerer" class="level-filter" placeholder="Shows spawns suitable for your level..." min="0" style="padding: 8px; width: 240px; background-color: #061021; color: #ebebeb; border: 1px solid #2d8cf8b6; border-radius: 4px;">
-        </div>
-        <div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
-            <label for="weaponTypeFilter_sorcerer" style="color: #ebebeb; margin-right: 10px; font-weight: bold; min-width: 120px;">Mastery:</label>
-            <select id="weaponTypeFilter_sorcerer" onchange="apply_weapon_type_filter()" style="padding: 8px; width: 240px; background-color: #061021; color: #ebebeb; border: 1px solid #2d8cf8b6; border-radius: 4px;">
-                <option value="All">All</option>
-                <option value="Fire">Fire</option>
-                <option value="Energy">Energy</option>
-                <option value="Death">Death</option>
-            </select>
-        </div>
+    <div id="Sorcerer" class="tabcontent">
+        <section class="hp-panel hp-filters" aria-labelledby="hunting_filters_sorcerer">
+            <div class="hp-caption"><h2 id="hunting_filters_sorcerer">Find a hunting place</h2><button type="button" class="hp-reset" onclick="reset_hunting_filters('sorcerer')">Clear filters</button></div>
+            <div class="hp-filter-body">
+                <div class="hp-field">
+                    <label for="levelFilter_sorcerer">Character level</label>
+                    <input type="number" id="levelFilter_sorcerer" class="level-filter" placeholder="Any level" min="0" inputmode="numeric" aria-describedby="hunting_level_hint_sorcerer">
+                    <small id="hunting_level_hint_sorcerer">Enter your level to show suitable hunts, ordered by raw exp.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="rawExpFilter_sorcerer">Minimum raw exp</label>
+                    <select id="rawExpFilter_sorcerer" aria-describedby="hunting_exp_hint_sorcerer"><option value="">Any raw exp</option></select>
+                    <small id="hunting_exp_hint_sorcerer">Available raw exp values per hour, or higher.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="lootFilter_sorcerer">Minimum loot</label>
+                    <select id="lootFilter_sorcerer" aria-describedby="hunting_loot_hint_sorcerer"><option value="">Any loot</option></select>
+                    <small id="hunting_loot_hint_sorcerer">Available loot values in gp per hour, or higher.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="weaponTypeFilter_sorcerer">Mastery</label>
+                    <select id="weaponTypeFilter_sorcerer" onchange="apply_weapon_type_filter()">
+                        <option value="All">All masteries</option>
+                        <option value="Fire">Fire</option>
+                        <option value="Energy">Energy</option>
+                        <option value="Death">Death</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+        {% include hunting-table.html vocation="sorcerer" title="Sorcerer" key="solosorcerer" field="mastery" column="Mastery" %}
     </div>
-    <table id="hunting_table_sorcerer" class="hunting_table">
-        <tr>
-            <th class="level_row">Level</th>
-            <th class="place_row">Place</th>
-            <th class="exp_row">Raw exp</th>
-            <th class="loot_row">Loot</th>
-            <th class="mastery_row">Mastery</th>
-        </tr>
-        {% for hunt in site.data.hunting.solosorcerer %}
-            <tr>
-                <td>{{ hunt.level }}</td>
 
-                {% if hunt.link != "https://youtu.be/" %}
-                <td><a href="{{ hunt.link }}" target="_blank">{{ hunt.place }}</a></td>
-                {% else %}
-                <td>{{ hunt.place }}</td>
-                {% endif %}
-
-                <td>{{ hunt.raw_exp }}</td>
-                <td>{{ hunt.loot }}</td>
-                <td>{{ hunt.mastery }}</td>
-            </tr>
-        {% endfor %}
-    </table>
-</div>
-
-<div id="Druid" class="tabcontent">
-    <div id="filter_selection">
-        <div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
-            <label for="levelFilter_druid" style="color: #ebebeb; margin-right: 10px; font-weight: bold; min-width: 120px;">Character Level:</label>
-            <input type="number" id="levelFilter_druid" class="level-filter" placeholder="Shows spawns suitable for your level..." min="0" style="padding: 8px; width: 240px; background-color: #061021; color: #ebebeb; border: 1px solid #2d8cf8b6; border-radius: 4px;">
-        </div>
-        <div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
-            <label style="color: #ebebeb; display: flex; align-items: center; gap: 8px; cursor: pointer; min-width: 376px;font-weight: bold;">
-                Both Forks only <input type="checkbox" id="bothForksFilter_druid" onchange="apply_combined_filters('druid')" style="width: 16px; height: 16px; accent-color: #2d8cf8; cursor: pointer;">
-            </label>
-        </div>
+    <div id="Druid" class="tabcontent">
+        <section class="hp-panel hp-filters" aria-labelledby="hunting_filters_druid">
+            <div class="hp-caption"><h2 id="hunting_filters_druid">Find a hunting place</h2><button type="button" class="hp-reset" onclick="reset_hunting_filters('druid')">Clear filters</button></div>
+            <div class="hp-filter-body">
+                <div class="hp-field">
+                    <label for="levelFilter_druid">Character level</label>
+                    <input type="number" id="levelFilter_druid" class="level-filter" placeholder="Any level" min="0" inputmode="numeric" aria-describedby="hunting_level_hint_druid">
+                    <small id="hunting_level_hint_druid">Enter your level to show suitable hunts, ordered by raw exp.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="rawExpFilter_druid">Minimum raw exp</label>
+                    <select id="rawExpFilter_druid" aria-describedby="hunting_exp_hint_druid"><option value="">Any raw exp</option></select>
+                    <small id="hunting_exp_hint_druid">Available raw exp values per hour, or higher.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="lootFilter_druid">Minimum loot</label>
+                    <select id="lootFilter_druid" aria-describedby="hunting_loot_hint_druid"><option value="">Any loot</option></select>
+                    <small id="hunting_loot_hint_druid">Available loot values in gp per hour, or higher.</small>
+                </div>
+                <label class="hp-checkbox" for="bothForksFilter_druid">
+                    <input type="checkbox" id="bothForksFilter_druid" onchange="apply_combined_filters('druid')">
+                    <span>Both forks only<small>Forked Thorns and Forked Glacier</small></span>
+                </label>
+            </div>
+        </section>
+        {% include hunting-table.html vocation="druid" title="Druid" key="solodruid" field="playstyle" column="Playstyle" %}
     </div>
-    <table id="hunting_table_druid" class="hunting_table">
-        <tr>
-            <th class="level_row">Level</th>
-            <th class="place_row">Place</th>
-            <th class="exp_row">Raw exp</th>
-            <th class="loot_row">Loot</th>
-            <th class="runes_row">Playstyle</th>
-        </tr>
-        {% for hunt in site.data.hunting.solodruid %}
-            <tr>
-                <td>{{ hunt.level }}</td>
 
-                {% if hunt.link != "https://youtu.be/" %}
-                <td><a href="{{ hunt.link }}" target="_blank">{{ hunt.place }}</a></td>
-                {% else %}
-                <td>{{ hunt.place }}</td>
-                {% endif %}
-
-                <td>{{ hunt.raw_exp }}</td>
-                <td>{{ hunt.loot }}</td>
-                <td>{{ hunt.playstyle }}</td>
-            </tr>
-        {% endfor %}
-    </table>
-</div>
-
-<div id="Teamhunt" class="tabcontent">
-    <div id="filter_selection">
-        <div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
-            <label for="levelFilter_teamhunt" style="color: #ebebeb; margin-right: 10px; font-weight: bold; min-width: 120px;">Character Level:</label>
-            <input type="number" id="levelFilter_teamhunt" class="level-filter" placeholder="Shows spawns suitable for your level..." min="0" style="padding: 8px; width: 240px; background-color: #061021; color: #ebebeb; border: 1px solid #2d8cf8b6; border-radius: 4px;">
-        </div>
+    <div id="Teamhunt" class="tabcontent">
+        <section class="hp-panel hp-filters" aria-labelledby="hunting_filters_teamhunt">
+            <div class="hp-caption"><h2 id="hunting_filters_teamhunt">Find a hunting place</h2><button type="button" class="hp-reset" onclick="reset_hunting_filters('teamhunt')">Clear filters</button></div>
+            <div class="hp-filter-body">
+                <div class="hp-field">
+                    <label for="levelFilter_teamhunt">Character level</label>
+                    <input type="number" id="levelFilter_teamhunt" class="level-filter" placeholder="Any level" min="0" inputmode="numeric" aria-describedby="hunting_level_hint_teamhunt">
+                    <small id="hunting_level_hint_teamhunt">Enter your level to show suitable hunts, ordered by raw exp.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="rawExpFilter_teamhunt">Minimum raw exp</label>
+                    <select id="rawExpFilter_teamhunt" aria-describedby="hunting_exp_hint_teamhunt"><option value="">Any raw exp</option></select>
+                    <small id="hunting_exp_hint_teamhunt">Available raw exp values per hour, or higher.</small>
+                </div>
+                <div class="hp-field">
+                    <label for="lootFilter_teamhunt">Minimum loot</label>
+                    <select id="lootFilter_teamhunt" aria-describedby="hunting_loot_hint_teamhunt"><option value="">Any loot</option></select>
+                    <small id="hunting_loot_hint_teamhunt">Available loot values in gp per hour, or higher.</small>
+                </div>
+            </div>
+        </section>
+        {% include hunting-table.html vocation="teamhunt" title="Teamhunt" key="teamhunt" %}
     </div>
-    <table id="hunting_table_teamhunt" class="hunting_table">
-        <tr>
-            <th class="level_row">Level</th>
-            <th class="place_row">Place</th>
-            <th class="exp_row">Raw exp</th>
-            <th class="loot_row">Loot</th>
-        </tr>
-        {% for hunt in site.data.hunting.teamhunt %}
-            <tr>
-                <td>{{ hunt.level }}</td>
-
-                {% if hunt.link != "https://youtu.be/" %}
-                <td><a href="{{ hunt.link }}" target="_blank">{{ hunt.place }}</a></td>
-                {% else %}
-                <td>{{ hunt.place }}</td>
-                {% endif %}
-
-                <td>{{ hunt.raw_exp }}</td>
-                <td>{{ hunt.loot }}</td>
-            </tr>
-        {% endfor %}
-    </table>
-</div>
+</section>
