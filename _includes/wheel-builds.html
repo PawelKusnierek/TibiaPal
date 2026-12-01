@@ -32,19 +32,21 @@
         </div>
     </div>
     {% if include.show_builds %}
+    {% assign notes = wheel.builds | map: "notes" | join: "" %}
+    {% assign mastery = wheel.builds | map: "mastery" | join: "" %}
     <table class="equipment_table wheels_table" id="wheels_table_{{ vocation_key }}">
         <tr>
             <th class="points_row">Points</th>
-            <th class="description_row">Description</th>
-            {% if vocation_key == "paladin" %}<th class="notes_row">Notes</th>{% endif %}
-            {% if vocation_key == "sorcerer" %}<th class="mastery_row">Mastery</th>{% endif %}
+            {% unless include.hide_descriptions %}<th class="description_row">Description</th>{% endunless %}
+            {% if notes != empty %}<th class="notes_row">Notes</th>{% endif %}
+            {% if mastery != empty %}<th class="mastery_row">Mastery</th>{% endif %}
         </tr>
         {% for build in wheel.builds %}
         <tr>
             <td><a href="{{ build.link }}" target="_blank">{{ build.points }}</a></td>
-            <td>{{ build.description }}</td>
-            {% if vocation_key == "paladin" %}<td>{{ build.notes }}</td>{% endif %}
-            {% if vocation_key == "sorcerer" %}<td>{{ build.mastery }}</td>{% endif %}
+            {% unless include.hide_descriptions %}<td>{{ build.description }}</td>{% endunless %}
+            {% if notes != empty %}<td>{{ build.notes }}</td>{% endif %}
+            {% if mastery != empty %}<td>{{ build.mastery }}</td>{% endif %}
         </tr>
         {% endfor %}
     </table>

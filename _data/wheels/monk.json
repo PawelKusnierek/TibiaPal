@@ -4,63 +4,63 @@
     "builds": [
         {
             "points": 50,
-            "description": "T1 Chain",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=M0Y2DABEZo_P9IAAA"
+            "description": "T1 Chained Penance",
+            "link": "/wheel-planner?code=M1Y2DABEZo_P84AAA",
+            "notes": "0 Gems · T1 Chained Penance"
         },
         {
             "points": 100,
-            "description": "T1 Chain + 1x Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=M0Y2DABEZGqPz_SAAA"
+            "description": "T1 Chained Penance + 1 Lesser Gem Slot",
+            "link": "/wheel-planner?code=M1Y2DABEZGqHz5_9gBAA",
+            "notes": "1 Gem · T1 Chained Penance"
         },
         {
             "points": 150,
-            "description": "T1 Chain + 2x Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=M0Y2BABkYQ0ghFkOE_EgAA"
+            "description": "T1 Chained Penance + 2 Gem Slots",
+            "link": "/wheel-planner?code=M1Y2BABkYQ0ghFkEH-_395hv-YAAA",
+            "notes": "2 Gems · T1 Chained Penance"
+        },
+        {
+            "points": 175,
+            "description": "T1 Ascetic + T1 Chained Penance + 1 Lesser Gem Slot",
+            "link": "/wheel-planner?code=M1Y2DAAN5GRqgC8v__yzP8xwQA",
+            "notes": "1 Gem · T1 Ascetic · T1 Chained Penance"
         },
         {
             "points": 225,
-            "description": "T1 Chain + 3x Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=M0Y2BABkYQEkx5w0X_IwEA"
+            "description": "T1 Ascetic + T1 Chained Penance + 2 Gem Slots",
+            "link": "/wheel-planner?code=M1Y2BABkYgwtvICEWQQf7_f3mG_5gAAA",
+            "notes": "2 Gems · T1 Ascetic · T1 Chained Penance"
         },
         {
-            "points": 250,
-            "description": "T1 Ascetic",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=M0Y2DAAN5GEApMgtj_kQAA"
+            "points": 300,
+            "description": "T2 Ascetic + T1 Chained Penance + 3 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=M1Y2BABkYgwtsIQsFF5f__l2cAotj_qAAA",
+            "notes": "3 Gems (1 Greater) · T2 Ascetic · T1 Chained Penance"
         },
         {
-            "points": 500,
-            "description": "T2 Ascetic + 1x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=M0Y2BABykMRmDKG0hITgMx_yMBAA"
+            "points": 375,
+            "description": "T2 Ascetic + T1 Chained Penance + 3 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=M1Y2CAAG8waQRmGhkhREBA_v9_eQYgiv2PCgA",
+            "notes": "3 Gems (1 Greater) · T2 Ascetic · T1 Chained Penance"
         },
         {
-            "points": 600,
-            "description": "T2 Ascetic + 1x Greater Gem + T1 FoB",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=M0Y2BAgBQoaQSmvIGE5DQQ8z8SAAA"
+            "points": 525,
+            "description": "T2 Ascetic + T1 Spiritual Outburst + T1 Chained Penance + 4 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=M1Y2CAAG9vEGnEAKS8jYzAIgwwIP__vzwDEMUCGcgAAA",
+            "notes": "4 Gems (1 Greater) · T2 Ascetic · T1 Spiritual Outburst · T1 Chained Penance"
         },
         {
-            "points": 625,
-            "description": "T2 Chain + T2 Outburst",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=M0Y2BgYJh2Akh4pwAJBiM4gQT-IwEA"
+            "points": 950,
+            "description": "T3 Spiritual Outburst + T2 Ascetic + Fist Fighting Skill Boost + T1 Thousand Fist Blows + T2 Chained Penance + 5 Gem Slots (2 Greater)",
+            "link": "/wheel-planner?code=M1Y2BgSJl2goGBwRuIGYyMgJS3kREDTAAM5P__l2cAolgwI-Y_DAAA",
+            "notes": "5 Gems (2 Greater) · T3 Spiritual Outburst · T2 Ascetic · T2 Chained Penance · T1 Thousand Fist Blows"
         },
         {
-            "points": 725,
-            "description": "T2 Chain + T2 Outburst + 1x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=M0Y2BgYJh2Akh4pwAJBiOGFBCBCv4jAQA"
-        },
-        {
-            "points": 775,
-            "description": "T2 Ascetic + T2 FoB + 1x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=M0Y2BAgBQoaQSmvL1TGCSngZj_kQAA"
-        },
-        {
-            "points": 900,
-            "description": "Sanctuary + T2 FoB + 1x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=M0Y2BAgBRvIwjDyBvCnwYiGE7I_YcCOYYgAA"
-        },
-        {
-            "points": 1125,
-            "description": "T2 Ascetic + Sanctuary + T2 FoB + 1x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=M0Y2BAgBQoaQSmvL1TpklOA7JO_AcDOYag____AwA"
+            "points": 950,
+            "description": "T3 Ascetic + T2 Spiritual Outburst + Fist Fighting Skill Boost + T2 Thousand Fist Blows + T1 Chained Penance + 5 Gem Slots (2 Greater)",
+            "link": "/wheel-planner?code=M1Y2CAAm8QYWQEpLyNjGACJ6alAEn5___lGYAoFsyI-Q8DAA",
+            "notes": "5 Gems (2 Greater) · T3 Ascetic · T2 Spiritual Outburst · T1 Chained Penance · T2 Thousand Fist Blows"
         }
     ]
 }

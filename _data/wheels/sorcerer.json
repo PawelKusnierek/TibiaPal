@@ -4,105 +4,69 @@
     "builds": [
         {
             "points": 50,
-            "description": "1x Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2DAAoxQuf-RAAA",
-            "mastery": "N/A"
+            "description": "1 Lesser Gem Slot",
+            "link": "/wheel-planner?code=S1Y2DAAoxQufL_sQMA",
+            "notes": "1 Gem"
         },
         {
             "points": 100,
-            "description": "2x Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2BABkYoFAz8RwIA",
-            "mastery": "N/A"
+            "description": "2 Gem Slots",
+            "link": "/wheel-planner?code=S1Y2BABkYoFAzI__8vz_AfEwAA",
+            "notes": "2 Gems"
         },
         {
-            "points": 150,
-            "description": "2x Gem + T1 Focus Spells",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2BABkYQ0ghFkOE_EgAA",
-            "mastery": "N/A"
-        },
-        {
-            "points": 225,
-            "description": "3x Gem + T1 Focus Spells",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2BABkYQEkx5w0X_IwEA",
-            "mastery": "N/A"
+            "points": 175,
+            "description": "2 Gem Slots",
+            "link": "/wheel-planner?code=S1Y2CAAG8wacSATMGA_P__8gz_MQEA",
+            "notes": "2 Gems"
         },
         {
             "points": 225,
-            "description": "T1 Death Echo",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2DABEYgIsUbzv-PBAA",
-            "mastery": "N/A"
+            "description": "T1 Beam Mastery + T1 Great Fire Wave + T1 Death Echo",
+            "link": "/wheel-planner?code=S1Y2CAgRQQYeTNgAnk__-XZ_iPCQA",
+            "notes": "0 Gems · T1 Beam Mastery · T1 Death Echo"
         },
         {
-            "points": 250,
-            "description": "T1 Beam Mastery + T1 Death Echo",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2BgYJAEYgbvFBBpxIAF_EcCAA",
-            "mastery": "Energy"
+            "points": 225,
+            "description": "T1 Lord of Destruction + T1 Focus Spells + 2 Gem Slots",
+            "link": "/wheel-planner?code=S1Y2BABkYgwtvICEWQQf7_f3mG_5gAAA",
+            "notes": "2 Gems · T1 Lord of Destruction"
         },
         {
-            "points": 250,
-            "description": "T1 Energy Wave",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2DAAoy8QaRkCpT7HwkAAA",
-            "mastery": "Energy"
+            "points": 225,
+            "description": "T1 Lord of Destruction + T1 Focus Spells + T1 Death Echo",
+            "link": "/wheel-planner?code=S1Y2DAAN5GIDIFISD__788w39MAAA",
+            "notes": "0 Gems · T1 Lord of Destruction · T1 Death Echo"
         },
         {
-            "points": 250,
-            "description": "T1 LoD + T1 Death Echo",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2DAAJJGIDLFGy7wHwkAAA",
-            "mastery": "Fire/Death"
+            "points": 325,
+            "description": "T1 Lord of Destruction + T1 Focus Spells + T1 Death Echo + 2 Gem Slots",
+            "link": "/wheel-planner?code=S1Y2BABkYgwtsIRKUgROX__5dn-I8JAA",
+            "notes": "2 Gems · T1 Lord of Destruction · T1 Death Echo"
         },
         {
-            "points": 425,
-            "description": "T1 Beam Mastery + T1 E-Wave + T1 Death Echo",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2BgYJBkAIEUEGHkDWZ7I0SA4D8SAAA",
-            "mastery": "Energy/Death"
+            "points": 325,
+            "description": "T1 Beam Mastery + T1 Great Fire Wave + T1 Death Echo + 2 Gem Slots",
+            "link": "/wheel-planner?code=S1Y2CAgRQgNjLyBjGNGFCA_P__8gz_MQEA",
+            "notes": "2 Gems · T1 Beam Mastery · T1 Death Echo"
         },
         {
-            "points": 425,
-            "description": "T1 Beam Mastery + T1 E-Wave",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2CAA0kgNvJOATG9wQIpUIn_SAAA",
-            "mastery": "Fire (TH)"
+            "points": 400,
+            "description": "T2 Beam Mastery + T1 Great Fire Wave + T1 Death Echo + 3 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=S1Y2CAAu8UIGFk5A1iGzGgAPn__-UZgMjyPyoAAA",
+            "notes": "3 Gems (1 Greater) · T2 Beam Mastery · T1 Death Echo"
         },
         {
-            "points": 500,
-            "description": "T1 Beam Mastery + T1 E-Wave + T1 Death Echo + T1 Avatar",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2BgYJAEYgbvFBBpxAAmvUGkJFgECP4jAQA",
-            "mastery": "Energy/Death"
+            "points": 525,
+            "description": "T2 Beam Mastery + T1 Energy Wave + Magic Skill Boost + T1 Death Echo + 3 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=S1Y2CAAu8UIGHE4A1iG4E5cCD__788AxBZ_kcFAA",
+            "notes": "3 Gems (1 Greater) · T2 Beam Mastery · T1 Death Echo"
         },
         {
-            "points": 500,
-            "description": "T2 Death Echo + T1 LoD + T1 Beam Mastery",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2BgYJAEYgbvFBBpBOKCCIYUbwYY-I8EAA",
-            "mastery": "Fire (Solo)/Death"
-        },
-        {
-            "points": 650,
-            "description": "T2 E-Wave + T1 Beam Mastery",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2BgYJBkAIEUhhRvIyNvMNsbKgIB_5EAAA",
-            "mastery": "Energy/Death"
-        },
-        {
-            "points": 700,
-            "description": "T2 Beam Mastery + T1 E-Wave + 1x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2BgYJgmCSS8U4AEgxEDmIKQECYDw38kAAA",
-            "mastery": "Energy/Death/Fire (TH)"
-        },
-        {
-            "points": 750,
-            "description": "T2 LoD + T2 Death Echo + 1x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2BgYJAEYgbvFBBpxMCQAiKAlDdIZhqI-R8JAAA",
-            "mastery": "Fire (Solo)"
-        },
-        {
-            "points": 1000,
-            "description": "T2 Beam Mastery + T2 E-Wave + 1x Greater Gem + T1 Avatar + T1 GoL",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2BgYJgmySDJ4J3CkOJtZMSQAhQw8gYSDJIgJgj8RwIA",
-            "mastery": "Energy/Death"
-        },
-        {
-            "points": 1000,
-            "description": "T2 LoD + T2 Beam Mastery + T2 Death Echo + 2x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=S0Y2BgYJgmCSS8U4AEgxFDSgqQAIIUbyAhOQ3E_I8EAA",
-            "mastery": "Fire (Solo)"
+            "points": 950,
+            "description": "T2 Beam Mastery + Focus Mastery + T1 Energy Wave + Magic Skill Boost + T1 Death Echo + 4 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=S1Y2CAAu8UIGHE4A1iG4E53gzTwDIn5P__l2cAIksgAxkAAA",
+            "notes": "4 Gems (1 Greater) · T2 Beam Mastery · T1 Death Echo · Focus Mastery"
         }
     ]
 }

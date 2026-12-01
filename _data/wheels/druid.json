@@ -4,63 +4,51 @@
     "builds": [
         {
             "points": 50,
-            "description": "T1 Forks",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=D0Y2DABEZo_P9IAAA",
-            "notes": ""
+            "description": "T1 Forked Spells",
+            "link": "/wheel-planner?code=D1Y2DABEZo_P84AAA",
+            "notes": "0 Gems · T1 Forks"
         },
         {
             "points": 100,
-            "description": "T1 Forks + 1x Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=D0Y2DABEZGqPz_SAAA",
-            "notes": ""
+            "description": "T1 Forked Spells + 1 Lesser Gem Slot",
+            "link": "/wheel-planner?code=D1Y2DABEZGqHz5_9gBAA",
+            "notes": "1 Gem · T1 Forks"
         },
         {
             "points": 150,
-            "description": "T1 Forks + 2x Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=D0Y2BABkYQ0ghFkOE_EgAA",
-            "notes": ""
-        },
-        {
-            "points": 175,
-            "description": "T1 Forks + 2x Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=D0Y2DABEZGINIbzv-PBAA",
-            "notes": ""
+            "description": "T1 Forked Spells + 2 Gem Slots",
+            "link": "/wheel-planner?code=D1Y2BABkYQ0ghFkEH-_395hv-YAAA",
+            "notes": "2 Gems · T1 Forks"
         },
         {
             "points": 225,
-            "description": "T1 Forks + 3x Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=D0Y2BABkYQEkx5w0X_IwEA",
-            "notes": ""
+            "description": "T1 Twin Bursts + T1 Forked Spells + 2 Gem Slots",
+            "link": "/wheel-planner?code=D1Y2BABkYgwtvICEWQQf7_f3mG_5gAAA",
+            "notes": "2 Gems · T1 Twin Bursts · T1 Forks"
         },
         {
-            "points": 250,
-            "description": "T1 Forks + T1 Ulu's",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=D0Y2DAAJJGYMobTKYA8X8kAAA",
-            "notes": ""
+            "points": 300,
+            "description": "T2 Twin Bursts + T1 Forked Spells + 3 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=D1Y2BABkYgwtsIQsFF5f__l2cAIu__qAAA",
+            "notes": "3 Gems (1 Greater) · T2 Twin Bursts · T1 Forks"
         },
         {
-            "points": 350,
-            "description": "T1 Forks + T1 Ulu's + 2x Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=D0Y2BABkYgQtIITHmDRVKA-D8SAAA",
-            "notes": ""
+            "points": 375,
+            "description": "T2 Twin Bursts + T1 Forked Spells + 3 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=D1Y2CAAG8waQRmGhkhREBA_v9_eQYg8v6PCgA",
+            "notes": "3 Gems (1 Greater) · T2 Twin Bursts · T1 Forks"
         },
         {
-            "points": 500,
-            "description": "T1 Forks + T2 Ulu's + 1x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=D0Y2BABykMRmDKG0hITgMx_yMBAA",
-            "notes": ""
+            "points": 525,
+            "description": "T2 Blessing of the Grove + T1 Twin Bursts + T1 Forked Spells + 4 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=D1Y2CAAG9vEGnEAKS8jYzAIgwwIP__vzwDEHkBGcgAAA",
+            "notes": "4 Gems (1 Greater) · T2 Blessing of the Grove · T1 Twin Bursts · T1 Forks"
         },
         {
             "points": 725,
-            "description": "T1 Forks + T2 Ulu's + 1x Greater Gem + T2 Strong Ice Wave",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=D0Y2BAAUYMDCkgAkh5A4kT00DM_0gAAA",
-            "notes": ""
-        },
-        {
-            "points": 1075,
-            "description": "T2 Forks + T2 Ulu's + 1x Greater Gem + T2 Blessing of the Grove",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=D0Y2BgSJl2goGBwZsBBIyAXBABpEACktNAzP9IAAA",
-            "notes": ""
+            "description": "T2 Blessing of the Grove + T1 Twin Bursts + T2 Forked Spells + T1 Strong Ice Wave + Magic Skill Boost + 4 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=D1Y2BgSJl2goGBwRuIGYyMECQCyP__L88ARN5ghjeQDQEA",
+            "notes": "4 Gems (1 Greater) · T2 Blessing of the Grove · T1 Twin Bursts · T2 Forks"
         }
     ]
 }

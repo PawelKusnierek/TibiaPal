@@ -4,93 +4,69 @@
     "builds": [
         {
             "points": 50,
-            "description": "1x Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2DAAoxQuf-RAAA",
-            "notes": "N/A"
+            "description": "1 Lesser Gem Slot",
+            "link": "/wheel-planner?code=P1Y2DAAoxQufL_sQMA",
+            "notes": "1 Gem"
         },
         {
             "points": 100,
-            "description": "2x Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2BABkYoFAz8RwIA",
-            "notes": "N/A"
+            "description": "2 Gem Slots",
+            "link": "/wheel-planner?code=P1Y2BABkYoFAzI__8vz_AfEwAA",
+            "notes": "2 Gems"
         },
         {
             "points": 175,
-            "description": "2x Gem + T1 Ethereal Barrage",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2DABEZGINIbzv-PBAA",
-            "notes": "N/A"
+            "description": "2 Gem Slots",
+            "link": "/wheel-planner?code=P1Y2CAAG8wacSATMGA_P__8gz_MQEA",
+            "notes": "2 Gems + T1 Gift"
         },
         {
             "points": 250,
-            "description": "T1 Divine Barrage + T1 GoL",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2AAA0kQkeJtxIAN_EcCAA",
-            "notes": "Holy Build"
+            "description": "2 Gem Slots",
+            "link": "/wheel-planner?code=P1Y2CAAG8wacSARHlDpRjk__-XZwAizf-oAAA",
+            "notes": "2 Gems + T1 Gift/Avatar for +flat damage"
         },
         {
-            "points": 250,
-            "description": "T1 Ethereal Barrage + T1 Carpet",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2DAAJJGYMobTKYA8X8kAAA",
-            "notes": "Physical Build"
+            "points": 325,
+            "description": "T1 Divine Empowerment + 3 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=P1Y2CAAG8wacSAoLy9oVIM8v__yzMAkeZ_VAAA",
+            "notes": "3 Gems (1 Greater) · T1 Divine Empowerment"
+        },
+        {
+            "points": 375,
+            "description": "T2 Divine Empowerment + T1 Ethereal Barrage + 3 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=P1Y2CAAG8waQRmGhkhREBA_v9_eQYg0vyPCgA",
+            "notes": "3 Gems (1 Greater) · T2 Divine Empowerment"
         },
         {
             "points": 450,
-            "description": "T2 Gran Con",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2AAgxQw6W0E4Rl5Q_hQ8B8JAAA",
-            "notes": "Base Bossing Build"
-        },
-        {
-            "points":450,
-            "description": "T2 Amp Res",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2CAAu8UEGkEJ1K8YTIM_5EAAA",
-            "notes": "Base Ranged Spawn Build"
+            "description": "T2 Strong Ethereal Spear + 2 Gem Slots",
+            "link": "/wheel-planner?code=P1Y2AAgxRvMGXEgER5p0B4DPL__8szAJEmmKHxHwYA",
+            "notes": "Boss Wheel · 2 Gems"
         },
         {
             "points": 500,
-            "description": "T2 Divine Barrage + T1 GoL + T1 Avatar",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2AAA0kQkeJtBOEZeYPFUiA8hv9IAAA",
-            "notes": "Holy Build"
+            "description": "T1 Divine Grenade + T1 Divine Empowerment + T1 Divine Caldera + T2 Divine Dazzle + T1 Ethereal Barrage + 2 Gem Slots",
+            "link": "/wheel-planner?code=P1Y2CAAu8UEGkkycAgaQRipXjDZBjk__-XZwAiTTBD4z8MAAA",
+            "notes": "Ranged Exeta · 2 Gems · T1 Divine Grenade · T1 Divine Empowerment"
         },
         {
-            "points": 500,
-            "description": "T2 Carpet + T1 Ethereal Barrage + 1x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2BABykMRmDKG0hITgMx_yMBAA",
-            "notes": "Physical Build"
+            "points": 550,
+            "description": "T2 Divine Empowerment + T1 Divine Grenade + 4 Gem Slots (1 Greater)",
+            "link": "/wheel-planner?code=P1Y2CAAG9vEGnEAKS8gRRcBATk__-XZwAiTSADGQAA",
+            "notes": "4 Gems (1 Greater) · T2 Divine Empowerment · T1 Divine Grenade"
         },
         {
-            "points": 575,
-            "description": "Ballistic Mastery",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2DAAoy8U8D0NDB54j8SAAA",
-            "notes": "Physical Resistant Build, e.g. Rosh"
+            "points": 950,
+            "description": "T3 Divine Grenade + T2 Divine Empowerment + Distance Skill Boost + T1 Divine Caldera + T2 Ethereal Barrage + 5 Gem Slots (2 Greater)",
+            "link": "/wheel-planner?code=P1Y2BgSJl2goGBwRuIGYyMgJS3kREDTAAM5P__l2cAIk0wQ-M_DAAA",
+            "notes": "5 Gems (2 Greater) · T3 Divine Grenade · T2 Divine Empowerment"
         },
         {
-            "points": 575,
-            "description": "Positional Tactics",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0O8EAAtPAZIq3EQM28B8JAAA",
-            "notes": "Holy Build"
-        },
-        {
-            "points": 600,
-            "description": "T2 Divine Barrage + T1 Empowerment",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2BAgBQoaQSmvL1ToOL_kQAA",
-            "notes": "Holy Build"
-        },
-        {
-            "points": 725,
-            "description": "T2 Ethereal Barrage + 1x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2BgYJh2Akh4pwAJBiOGFBCBCv4jAQA",
-            "notes": "Physical Build"
-        },
-        {
-            "points": 775,
-            "description": "T2 Divine Barrage + T2 Empowerment + 1x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2BAgBQoaQSmvL1TGCSngZj_kQAA",
-            "notes": "Holy Build"
-        },
-        {
-            "points": 1000,
-            "description": "T2 Mas San + T2 Divine Barrage + T2 Empowerment + 1x Greater Gem",
-            "link": "/wheel-planner?subtopic=wheelofdestinyplanner&code=P0Y2BAgBQGBiMQaQTmeHunMJyYBmL-RwIA",
-            "notes": "Holy Build"
+            "points": 1100,
+            "description": "T3 Divine Grenade + T2 Divine Empowerment + Distance Skill Boost + T1 Divine Caldera + T2 Ethereal Barrage + 5 Gem Slots (2 Greater)",
+            "link": "/wheel-planner?code=P1Y2BgSJl2goHB25sBCIyMgJS3kRGIDREBAfn__-UZgEgTzND4DwMA",
+            "notes": "5 Gems (2 Greater) · T3 Divine Grenade · T2 Divine Empowerment"
         }
     ]
 }
