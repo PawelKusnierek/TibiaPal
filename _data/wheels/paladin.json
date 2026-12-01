@@ -4,67 +4,56 @@
     "builds": [
         {
             "points": 50,
-            "description": "1 Lesser Gem Slot",
             "link": "/wheel-planner?code=P1Y2DAAoxQufL_sQMA",
             "notes": "1 Gem"
         },
         {
             "points": 100,
-            "description": "2 Gem Slots",
             "link": "/wheel-planner?code=P1Y2BABkYoFAzI__8vz_AfEwAA",
             "notes": "2 Gems"
         },
         {
             "points": 175,
-            "description": "2 Gem Slots",
             "link": "/wheel-planner?code=P1Y2CAAG8wacSATMGA_P__8gz_MQEA",
             "notes": "2 Gems + T1 Gift"
         },
         {
             "points": 250,
-            "description": "2 Gem Slots",
             "link": "/wheel-planner?code=P1Y2CAAG8wacSARHlDpRjk__-XZwAizf-oAAA",
             "notes": "2 Gems + T1 Gift/Avatar for +flat damage"
         },
         {
             "points": 325,
-            "description": "T1 Divine Empowerment + 3 Gem Slots (1 Greater)",
             "link": "/wheel-planner?code=P1Y2CAAG8wacSAoLy9oVIM8v__yzMAkeZ_VAAA",
             "notes": "3 Gems (1 Greater) · T1 Divine Empowerment"
         },
         {
             "points": 375,
-            "description": "T2 Divine Empowerment + T1 Ethereal Barrage + 3 Gem Slots (1 Greater)",
             "link": "/wheel-planner?code=P1Y2CAAG8waQRmGhkhREBA_v9_eQYg0vyPCgA",
             "notes": "3 Gems (1 Greater) · T2 Divine Empowerment"
         },
         {
             "points": 450,
-            "description": "T2 Strong Ethereal Spear + 2 Gem Slots",
             "link": "/wheel-planner?code=P1Y2AAgxRvMGXEgER5p0B4DPL__8szAJEmmKHxHwYA",
             "notes": "Boss Wheel · 2 Gems"
         },
         {
             "points": 500,
-            "description": "T1 Divine Grenade + T1 Divine Empowerment + T1 Divine Caldera + T2 Divine Dazzle + T1 Ethereal Barrage + 2 Gem Slots",
             "link": "/wheel-planner?code=P1Y2CAAu8UEGkkycAgaQRipXjDZBjk__-XZwAiTTBD4z8MAAA",
             "notes": "Ranged Exeta · 2 Gems · T1 Divine Grenade · T1 Divine Empowerment"
         },
         {
             "points": 550,
-            "description": "T2 Divine Empowerment + T1 Divine Grenade + 4 Gem Slots (1 Greater)",
             "link": "/wheel-planner?code=P1Y2CAAG9vEGnEAKS8gRRcBATk__-XZwAiTSADGQAA",
             "notes": "4 Gems (1 Greater) · T2 Divine Empowerment · T1 Divine Grenade"
         },
         {
             "points": 950,
-            "description": "T3 Divine Grenade + T2 Divine Empowerment + Distance Skill Boost + T1 Divine Caldera + T2 Ethereal Barrage + 5 Gem Slots (2 Greater)",
             "link": "/wheel-planner?code=P1Y2BgSJl2goGBwRuIGYyMgJS3kREDTAAM5P__l2cAIk0wQ-M_DAAA",
             "notes": "5 Gems (2 Greater) · T3 Divine Grenade · T2 Divine Empowerment"
         },
         {
             "points": 1100,
-            "description": "T3 Divine Grenade + T2 Divine Empowerment + Distance Skill Boost + T1 Divine Caldera + T2 Ethereal Barrage + 5 Gem Slots (2 Greater)",
             "link": "/wheel-planner?code=P1Y2BgSJl2goHB25sBCIyMgJS3kRGIDREBAfn__-UZgEgTzND4DwMA",
             "notes": "5 Gems (2 Greater) · T3 Divine Grenade · T2 Divine Empowerment"
         }

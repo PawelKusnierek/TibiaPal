@@ -9,6 +9,10 @@
     let activeVocation = "";
     let builds = [];
 
+    function buildLabel(build) {
+      return [`${build.points} points`, build.notes].filter(Boolean).join(" — ");
+    }
+
     function showStatus(message = "") {
       status.textContent = message;
       status.hidden = !message;
@@ -20,7 +24,7 @@
       activeVocation = vocation;
       builds = data[vocation]?.builds ?? [];
       select.replaceChildren(new Option("Choose a wheel template…", ""));
-      builds.forEach((build, index) => select.add(new Option(`${build.points} points — ${build.description}`, String(index))));
+      builds.forEach((build, index) => select.add(new Option(buildLabel(build), String(index))));
       showStatus();
     }
 
@@ -48,7 +52,7 @@
       document.getElementById("wod-code-input-mobile").value = code;
       document.getElementById("wod-code-import").click();
       const invalid = !document.getElementById("wod-code-invalid").classList.contains("hide");
-      showStatus(invalid ? "This wheel could not be loaded. Please try another build." : `Loaded: ${build.points} points — ${build.description}. You can now adjust the wheel.`);
+      showStatus(invalid ? "This wheel could not be loaded. Please try another build." : `Loaded: ${buildLabel(build)}. You can now adjust the wheel.`);
     });
 
     syncVocation();

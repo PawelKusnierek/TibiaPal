@@ -4,61 +4,56 @@
     "builds": [
         {
             "points": 50,
-            "description": "T1 Front Sweep",
             "link": "/wheel-planner?code=K1Y2DABEZofPn__-UZ_mMCAA",
             "notes": "0 Gems · T1 Exori Min"
         },
         {
             "points": 100,
-            "description": "T1 Front Sweep + 1 Lesser Gem Slot",
             "link": "/wheel-planner?code=K1Y2DABEZGqHz5___lGf5jAgA",
             "notes": "1 Gem · T1 Exori Min"
         },
         {
             "points": 125,
-            "description": "T1 Combat Mastery + T1 Front Sweep",
             "link": "/wheel-planner?code=K1Y2DAAN5GaALy___LM_zHBAA",
             "notes": "0 Gems · T1 Combat Mastery · T1 Exori Min"
         },
         {
             "points": 175,
-            "description": "T1 Combat Mastery + T1 Front Sweep + 1 Lesser Gem Slot",
             "link": "/wheel-planner?code=K1Y2DAAN5GRqgC8v__yzP8xwQA",
             "notes": "1 Gem · T1 Combat Mastery · T1 Exori Min"
         },
         {
             "points": 225,
-            "description": "T1 Combat Mastery + T1 Front Sweep + 2 Gem Slots",
             "link": "/wheel-planner?code=K1Y2BABkYgwtvICEWQQf7_f3mG_5gAAA",
             "notes": "2 Gems · T1 Combat Mastery · T1 Exori Min"
         },
         {
             "points": 300,
-            "description": "T1 Combat Mastery + T1 Front Sweep + 3 Gem Slots (1 Greater)",
             "link": "/wheel-planner?code=K1Y2BABkYgwtsIQsFF5f__l2cAIq7_qAAA",
             "notes": "3 Gems (1 Greater) · T1 Combat Mastery · T1 Exori Min"
         },
         {
             "points": 500,
-            "description": "T2 Executioner's Throw + T1 Combat Mastery + T1 Fierce Berserk + T1 Front Sweep + 4 Gem Slots (1 Greater)",
             "link": "/wheel-planner?code=K1Y2CAAm8QYWQEpLyNjOACYCD__788AxCJARnIAAA",
             "notes": "4 Gems (1 Greater) · T2 Executioner's Throw · T1 Combat Mastery · T1 Exori Min"
         },
         {
+            "points": 750,
+            "link": "/wheel-planner?code=K1Y2BgSJl2goGBwZsBBIxALCMjBhQg__-_PAMQcf1HBQA",
+            "notes": "3 Gems (1 Greater) · T2 Executioner's Throw · T1 Combat Mastery · T2 Exori Min"
+        },
+        {
             "points": 875,
-            "description": "T3 Executioner's Throw + T1 Combat Mastery + Weapon Skill Boost + T1 Fierce Berserk + T2 Front Sweep + 4 Gem Slots (1 Greater)",
             "link": "/wheel-planner?code=K1Y2BgSJl2goGBwRuIGYyMgJS3kREDCpD__1-eAYjEgAxkAAA",
             "notes": "4 Gems (1 Greater) · T3 Executioner's Throw · T1 Combat Mastery · T2 Exori Min"
         },
         {
             "points": 950,
-            "description": "T3 Executioner's Throw + T1 Combat Mastery + Weapon Skill Boost + T1 Fierce Berserk + T2 Front Sweep + 5 Gem Slots (2 Greater)",
             "link": "/wheel-planner?code=K1Y2BgSJl2goGBwRuIGYyMgJS3kREDTAAM5P__l2cAIjEwg-s_DAAA",
             "notes": "5 Gems (2 Greater) · T3 Executioner's Throw · T1 Combat Mastery · T2 Exori Min"
         },
         {
             "points": 1100,
-            "description": "T3 Executioner's Throw + T1 Combat Mastery + Weapon Skill Boost + T1 Fierce Berserk + T2 Front Sweep + 5 Gem Slots (2 Greater)",
             "link": "/wheel-planner?code=K1Y2BgSJl2goHB25sBCIyMgJS3kRGIDREBAfn__-UZgEgMzOD6DwMA",
             "notes": "5 Gems (2 Greater) · T3 Executioner's Throw · T1 Combat Mastery · T2 Exori Min"
         }

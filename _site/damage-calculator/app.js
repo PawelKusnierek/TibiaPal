@@ -2815,7 +2815,11 @@ function refreshWheelTemplateOptions(build, reset = false) {
   if (!reset && select.dataset.vocation === vocation) return;
   select.dataset.vocation = vocation;
   const templates = WHEEL_TEMPLATES[vocation]?.builds ?? [];
-  select.replaceChildren(option("", "Choose a wheel template…"), ...templates.map((template) => option(template.link, `${template.points} points — ${template.description}`)));
+  const options = templates.map((template) => {
+    const label = [`${template.points} points`, template.notes].filter(Boolean).join(" — ");
+    return option(template.link, label);
+  });
+  select.replaceChildren(option("", "Choose a wheel template…"), ...options);
 }
 
 function loadSelectedWheelTemplate() {

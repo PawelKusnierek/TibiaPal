@@ -4,49 +4,41 @@
     "builds": [
         {
             "points": 50,
-            "description": "T1 Forked Spells",
             "link": "/wheel-planner?code=D1Y2DABEZo_P84AAA",
             "notes": "0 Gems · T1 Forks"
         },
         {
             "points": 100,
-            "description": "T1 Forked Spells + 1 Lesser Gem Slot",
             "link": "/wheel-planner?code=D1Y2DABEZGqHz5_9gBAA",
             "notes": "1 Gem · T1 Forks"
         },
         {
             "points": 150,
-            "description": "T1 Forked Spells + 2 Gem Slots",
             "link": "/wheel-planner?code=D1Y2BABkYQ0ghFkEH-_395hv-YAAA",
             "notes": "2 Gems · T1 Forks"
         },
         {
             "points": 225,
-            "description": "T1 Twin Bursts + T1 Forked Spells + 2 Gem Slots",
             "link": "/wheel-planner?code=D1Y2BABkYgwtvICEWQQf7_f3mG_5gAAA",
             "notes": "2 Gems · T1 Twin Bursts · T1 Forks"
         },
         {
             "points": 300,
-            "description": "T2 Twin Bursts + T1 Forked Spells + 3 Gem Slots (1 Greater)",
             "link": "/wheel-planner?code=D1Y2BABkYgwtsIQsFF5f__l2cAIu__qAAA",
             "notes": "3 Gems (1 Greater) · T2 Twin Bursts · T1 Forks"
         },
         {
             "points": 375,
-            "description": "T2 Twin Bursts + T1 Forked Spells + 3 Gem Slots (1 Greater)",
             "link": "/wheel-planner?code=D1Y2CAAG8waQRmGhkhREBA_v9_eQYg8v6PCgA",
             "notes": "3 Gems (1 Greater) · T2 Twin Bursts · T1 Forks"
         },
         {
             "points": 525,
-            "description": "T2 Blessing of the Grove + T1 Twin Bursts + T1 Forked Spells + 4 Gem Slots (1 Greater)",
             "link": "/wheel-planner?code=D1Y2CAAG9vEGnEAKS8jYzAIgwwIP__vzwDEHkBGcgAAA",
             "notes": "4 Gems (1 Greater) · T2 Blessing of the Grove · T1 Twin Bursts · T1 Forks"
         },
         {
             "points": 725,
-            "description": "T2 Blessing of the Grove + T1 Twin Bursts + T2 Forked Spells + T1 Strong Ice Wave + Magic Skill Boost + 4 Gem Slots (1 Greater)",
             "link": "/wheel-planner?code=D1Y2BgSJl2goGBwRuIGYyMECQCyP__L88ARN5ghjeQDQEA",
             "notes": "4 Gems (1 Greater) · T2 Blessing of the Grove · T1 Twin Bursts · T2 Forks"
         }
