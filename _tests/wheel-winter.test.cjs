@@ -287,6 +287,47 @@ test("damage calculator accepts longer winter codes and old preview links", () =
   assert.equal(parse(`https://tibiapal.com/wheel-planner-winter?winter=${code}`), code);
   assert.equal(parse("https://www.tibia.com/community/?subtopic=wheelofdestinyplanner&code=K1Y2AgDP7jAAA"), "K1Y2AgDP7jAAA");
 });
+test("damage requests include both Augmented Focus Spells bonuses", async t => {
+  const source = fs.readFileSync(path.join(root, "damage-calculator/app.js"), "utf8");
+  const spells = [
+    { id: 23, scope: "hells-core", name: "Hell's Core", spellType: "spell" },
+    { id: 24, scope: "rage-of-the-skies", name: "Rage of the Skies", spellType: "spell" },
+  ];
+  const perks = spells.map((spell, index) => ({
+    id: index === 0 ? 90 : 93, name: `${spell.name} base damage`, scopes: [spell.scope], bonusType: "base-damage", valueType: "percent",
+  }));
+  let request;
+  const build = vm.runInNewContext(source.slice(0, source.indexOf("const builds = ")) + `
+    Object.assign(metadata, testMetadata);
+    createBuild("a");
+  `, {
+    document: { querySelector: () => null }, AbortController, testMetadata: { spells, perks },
+    fetch: async (_url, options) => {
+      request = JSON.parse(options.body);
+      return { ok: true, json: async () => ({}) };
+    },
+  });
+  build.state.stats.vocation = "sorcerer";
+  build.state.rotation = [{ id: 23, targets: 13.7, ratio: 1 }];
+  const p = planner(t, await engineReady, "Sorcerer");
+  const augment = strings.MediumPerkInfos[27];
+  const name = augment.Name.split("|")[0];
+  const bonusPerks = [{ id: 90, value: 5 }, { id: 93, value: 5 }];
+  const codeWithAugment = "S1Y2BgYJh2AkgwpEgwMBgZeacAmUYMIBIOWP7_ZxH9ry5p-R8VAAA";
+  const codeWithoutAugment = "S1Y2BgYJjWDyQYUnwZGIyMvFOATCMGEAkHLP__s4j-V5e0_I8KAA";
+  for (const [code, expected] of [[codeWithAugment, bonusPerks], [codeWithoutAugment, []]]) {
+    assert.equal(p.updateByCode(code), 1);
+    const active = read(p.getMediumPerksSummary()).some(({ id }) => id === 27);
+    build.state.wheelPlanner.effects = active ? [{ name, value: "I", details: [augment.Aug1Info] }] : [];
+    build.state.wheelPerks = build.mappedPlannerPerks("wheel");
+    await build.calculate();
+    assert.deepEqual(request.perks, expected);
+  }
+  build.state.wheelPlanner.effects = [{ name, value: "II", details: [augment.Aug1Info, augment.Aug2Info] }];
+  build.state.wheelPerks = build.mappedPlannerPerks("wheel");
+  await build.calculate();
+  assert.deepEqual(request.perks, bonusPerks);
+});
 test("damage calculator lets preview migration restore its embedded grades", () => {
   const source = fs.readFileSync(path.join(root, "damage-calculator/app.js"), "utf8");
   const start = source.indexOf("function syncWheelGrades("), end = source.indexOf("function syncPlannerVocation(", start);

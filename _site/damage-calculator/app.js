@@ -1597,6 +1597,16 @@ function createBuild(key) {
   // `keepSkillBonuses` is only for the synced-effect chips, which need to know whether a row was
   // dropped as an already-on-the-character-sheet skill bonus or genuinely didn't map to anything.
   function mapPlannerEffectPerks(effect, { keepSkillBonuses = false } = {}) {
+    // Augmented Focus Spells grants the same base damage bonus to two spells. Its second-stage
+    // cooldown detail does not carry a damage bonus.
+    if (normalized(effect.name) === "augmented focus spells") {
+      const percent = normalized(effect.detail).match(/^\+(\d+(?:[.,]\d+)?)%\s+base damage\b/)?.[1];
+      if (percent == null) return [];
+      const value = Number(percent.replace(",", "."));
+      return ["hells-core", "rage-of-the-skies"]
+        .map((scope) => perkFromSpec({ scope, bonusType: "base-damage", value }))
+        .filter(Boolean);
+    }
     const situational = situationalPerks(effect);
     if (situational) return situational;
     const mapped = mapPlannerEffect(effect, { keepSkillBonuses });
