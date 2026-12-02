@@ -251,8 +251,9 @@ html:has(#wo-dialog[open]) { overflow: hidden; }
   background: #071326;
 }
 #wod-wrapper .WodOptimizer .wo-required { display: flex; align-items: center; gap: 8px; }
-#wod-wrapper .WodOptimizer .wo-required input { width: 18px; height: 18px; margin: 0; accent-color: #6f9ae4; }
-#wod-wrapper .WodOptimizer .wo-toggle { margin-top: 12px; color: #9bb4ce; }
+#wod-wrapper .WodOptimizer .wo-required input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #6f9ae4; }
+#wod-wrapper .WodOptimizer .wo-gem-controls { display: grid; grid-template-columns: clamp(8.5rem, 33%, 12rem) minmax(0, 1fr); align-items: end; gap: 12px; margin-bottom: 8px; }
+#wod-wrapper .WodOptimizer .wo-gem-controls .wo-required { min-height: 40px; color: #9bb4ce; }
 #wod-wrapper #wo-mastery-inventory { margin-top: 12px; }
 #wod-wrapper .WodOptimizer .wo-mastery-counts { grid-template-columns: minmax(0, 1fr); max-width: 18rem; }
 #wod-wrapper .WodOptimizer .wo-mastery-field { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
@@ -306,6 +307,7 @@ html.planner-embed #wod-wrapper #WheelOfDestiny { flex-direction: column; align-
   #wod-wrapper .WodOptimizer form { padding: 12px; }
   #wod-wrapper .WodOptimizer .wo-fields { grid-template-columns: minmax(0, 1fr); }
   #wod-wrapper .WodOptimizer select, #wod-wrapper .WodOptimizer input[type=number] { font-size: 16px; min-height: 44px; }
+  #wod-wrapper .WodOptimizer .wo-gem-controls .wo-required { min-height: 44px; }
   #wod-wrapper .WodOptimizer button { min-height: 44px; }
   #wod-wrapper .WodOptimizer .wo-goal { grid-template-columns: minmax(0, 1fr); }
   #wod-wrapper .WodOptimizer .wo-goal-actions { justify-content: flex-start; }

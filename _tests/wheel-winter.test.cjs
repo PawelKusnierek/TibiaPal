@@ -135,7 +135,7 @@ async function bridge(t, { ready = true } = {}) {
     },
   };
   vm.runInNewContext(fs.readFileSync(path.join(root, "scripts/wheel-damage-bridge.js"), "utf8"), {
-    window, document, URLSearchParams, URL, clearTimeout() {}, fetch: async () => ({ ok: true, json: async () => strings }),
+    window, document, Event, URLSearchParams, URL, clearTimeout() {}, fetch: async () => ({ ok: true, json: async () => strings }),
   });
   await window.createModule();
   p = planner(t, module);
@@ -172,12 +172,16 @@ test("the live planner prefills an unlocked greater vessel and leaves its specia
   assert.equal(vessels(p)[2].hasGem, true);
   assert.notEqual(p.getCode(), code);
 });
-test("embedded build replies wait for the native perk summary", async t => {
-  const { p, message, messages, signalReady } = await bridge(t, { ready: false });
+test("embedded build replies and the optimizer wait for native initialization", async t => {
+  const { p, message, messages, signalReady, window } = await bridge(t, { ready: false });
   assert.match(p.getCode(), /^K1/);
+  let initialized = false;
+  window.addEventListener("tibiapal:wheel-initialized", () => { initialized = window.tibiapalWheelSnapshot().initialized; });
+  assert.equal(window.tibiapalWheelSnapshot().initialized, false);
   await message("tibiapal:request-wheel-build");
   assert.equal(messages.length, 0);
   await signalReady();
+  assert.equal(initialized, true);
   assert.equal(messages.length, 1);
   assert.equal(messages[0].payload.code, p.getCode());
 });

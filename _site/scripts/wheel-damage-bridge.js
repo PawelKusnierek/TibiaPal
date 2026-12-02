@@ -17,6 +17,7 @@
   let refreshTimer = null;
   let wheelModule = null;
   let activePlanner = null;
+  let plannerInitialized = false;
   let parentRequestedBuild = false;
   const plannerReady = new Promise((resolve) => {
     window.addEventListener("tibiapal:wheel-ready", resolve, { once: true });
@@ -98,6 +99,7 @@
   // Read-only snapshot for standalone tools, including embedded planners whose
   // grade preferences deliberately do not travel through the address bar.
   window.tibiapalWheelSnapshot = () => ({
+    initialized: plannerInitialized,
     code: document.querySelector("#wod-code")?.textContent?.trim() ?? "",
     vocation: vocation(),
     grades: { ...gemGrades },
@@ -632,6 +634,8 @@
     });
     await plannerReady;
     if (!initialQuery.get("code") && !initialQuery.get("winter")) setVocation(initialQuery.get("vocation"));
+    plannerInitialized = true;
+    window.dispatchEvent(new Event("tibiapal:wheel-initialized"));
     scheduleRefresh();
   });
 })();

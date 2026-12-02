@@ -3,12 +3,12 @@
   <button type="button" class="wo-launch" id="wo-open" aria-haspopup="dialog" aria-controls="wo-dialog"><span class="wo-launch-icon" aria-hidden="true">✦</span><span id="wo-open-label">Optimize wheel</span></button>
   <dialog class="wo-dialog" id="wo-dialog" aria-labelledby="wo-title" aria-describedby="wo-subtitle">
   <header class="wo-header">
-    <div><h2 id="wo-title">Optimize a wheel</h2><p id="wo-subtitle">Your points. Your priorities. Your build.</p></div>
+    <div><h2 id="wo-title">Wheel Optimizer</h2><p id="wo-subtitle" hidden></p></div>
     <button type="button" id="wo-close" aria-label="Close optimizer" autofocus>×</button>
   </header>
   <div class="wo-body" id="wo-body">
   <form id="wod-optimizer-form">
-    <p class="wo-intro">After meeting your requirements, the optimizer prioritizes damage and healing, then skill boosts, then Hit Points.</p>
+    <p class="wo-intro">After meeting all of your requirements, the optimizer then prioritizes damage and healing, skill boosts and Hit Points.</p>
     <div class="wo-fields">
       <label>Vocation<select id="wo-vocation" disabled>
         <option value="knight">Knight</option><option value="druid">Druid</option><option value="sorcerer">Sorcerer</option><option value="paladin">Paladin</option><option value="monk">Monk</option>
@@ -16,29 +16,28 @@
       <label>Promotion points<input id="wo-budget" type="number" min="0" max="9999" step="1" value="1000" required></label>
     </div>
     <fieldset>
-      <legend>1. Gems</legend>
-      <p class="wo-help">Unlocked lesser vessels get Hit Points. Regular vessels also get Physical Resistance.</p>
-      <div class="wo-fields">
-        <label>Minimum gem vessels<select id="wo-vessels">
-          <option value="0">No minimum</option><option value="1">1 vessel</option><option value="2">2 vessels</option><option value="3">3 vessels</option><option value="4">4 vessels</option><option value="5">5 vessels</option><option value="6">6 vessels</option><option value="7">7 vessels</option><option value="8">8 vessels</option>
-        </select></label>
-      </div>
-      <label class="wo-required wo-toggle"><input type="checkbox" id="wo-allow-mastery" disabled>Allow use of Revelation Mastery gems</label>
-      <div id="wo-mastery-inventory" hidden>
-        <p class="wo-help">Enter the quantity and grade of the mastery gems you have for each perk. The optimizer fills in the basic modifiers when it sockets a gem.</p>
-        <div class="wo-fields wo-mastery-counts" id="wo-mastery-counts"></div>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>2. Required Perks</legend>
-      <p class="wo-help">Add each perk and tier the wheel must unlock.</p>
+      <legend>1. Required Perks</legend>
       <select id="wo-perk" aria-label="Perk to add" disabled><option>Loading perks…</option></select>
       <ul class="wo-goals" id="wo-goals"></ul>
     </fieldset>
     <fieldset>
-      <legend>3. Required Revelation Perks</legend>
-      <p class="wo-help">Choose the minimum stage the wheel must reach for each perk.</p>
+      <legend>2. Required Revelation Perks</legend>
+      <p class="wo-help">Select the minimum stage of each revelation perk.</p>
       <div class="wo-fields" id="wo-revelations"></div>
+    </fieldset>
+    <fieldset>
+      <legend>3. Gems</legend>
+      <div class="wo-gem-controls">
+        <label>Minimum gem vessels<select id="wo-vessels" aria-describedby="wo-vessels-help" disabled>
+          <option value="0">No minimum</option><option value="1">1 vessel</option><option value="2">2 vessels</option><option value="3">3 vessels</option><option value="4">4 vessels</option><option value="5">5 vessels</option><option value="6">6 vessels</option><option value="7">7 vessels</option><option value="8">8 vessels</option>
+        </select></label>
+        <label class="wo-required"><input type="checkbox" id="wo-allow-mastery" disabled>Allow use of Revelation Mastery gems</label>
+      </div>
+      <p class="wo-help" id="wo-vessels-help">(in most cases leave blank, the optimizer already values gems highly so will usually pick the best number of gems for your build. Only enter value here if you MUST have a number of gem vessels for some reason)</p>
+      <div id="wo-mastery-inventory" hidden>
+        <p class="wo-help">Enter the quantity and grade of the mastery gems you have for each perk.</p>
+        <div class="wo-fields wo-mastery-counts" id="wo-mastery-counts"></div>
+      </div>
     </fieldset>
   </form>
     <div class="wo-generating" id="wo-generating" hidden>
@@ -60,7 +59,7 @@
   </div>
   <footer class="wo-footer">
     <p id="wo-status" role="status" aria-live="polite"></p>
-    <div class="wo-actions" id="wo-config-actions"><button type="submit" form="wod-optimizer-form" id="wo-generate" disabled>Generate wheel</button><button type="button" id="wo-cancel" hidden>Cancel</button><button type="button" id="wo-review" hidden>View result</button></div>
+    <div class="wo-actions" id="wo-config-actions"><button type="submit" form="wod-optimizer-form" id="wo-generate" disabled>Optimize Wheel!</button><button type="button" id="wo-cancel" hidden>Cancel</button><button type="button" id="wo-review" hidden>View result</button></div>
     <div class="wo-actions wo-result-actions" id="wo-result-actions" hidden><button type="button" id="wo-edit">Edit requirements</button><button type="button" id="wo-apply">Apply to planner</button></div>
   </footer>
   </dialog>

@@ -19,7 +19,7 @@
     const roman = ["Not a target", "Stage I", "Stage II", "Stage III"];
     const revelationOrder = [1, 2, 0, 3]; // Native quarter IDs in display order: TR, BL, TL, BR.
     const snapshot = () => window.tibiapalWheelSnapshot?.();
-    const optimizerSnapshot = current => current.vocation === vocation.value ? current : { vocation: vocation.value };
+    const optimizerSnapshot = ({ vocation: activeVocation, code, grades }) => activeVocation === vocation.value ? { vocation: activeVocation, code, grades } : { vocation: vocation.value };
     const fingerprint = () => JSON.stringify([vocation.value, snapshot()]);
     const hasOptimizerHash = () => window.location.hash.toLowerCase() === "#optimizer";
     const option = (value, label) => { const node = document.createElement("option"); node.value = value; node.textContent = label; return node; };
@@ -63,14 +63,16 @@
       $("wo-config-actions").hidden = view === "result";
       $("wo-result-actions").hidden = view !== "result";
       $("wo-review").hidden = !result || view !== "requirements";
-      $("wo-subtitle").textContent = view === "result" ? "Review your generated build before applying it." : view === "generating" ? "Finding a build for your points and priorities…" : "Your points. Your priorities. Your build.";
+      const subtitle = $("wo-subtitle");
+      subtitle.textContent = view === "result" ? "Review your generated build before applying it." : view === "generating" ? "Finding a build for your points and priorities…" : "";
+      subtitle.hidden = !subtitle.textContent;
       if (changed) $("wo-body").scrollTop = 0;
       if (focus && panel.open) $(view === "result" ? "wo-result-title" : "wo-budget").focus({ preventScroll: true });
     }
     function busy(value) {
       running = value;
       $("wo-generate").disabled = value || !catalog;
-      $("wo-generate").textContent = value ? "Generating…" : "Generate wheel";
+      $("wo-generate").textContent = value ? "Generating…" : "Optimize Wheel!";
       $("wo-cancel").hidden = !value;
       form.setAttribute("aria-busy", String(value));
       if (value) showView("generating");
@@ -113,7 +115,7 @@
     function syncMasteryInventory() {
       const enabled = allowMastery.checked && !allowMastery.disabled;
       $("wo-mastery-inventory").hidden = !enabled;
-      masteryCounts.querySelectorAll("input, select").forEach(control => { control.disabled = !enabled; });
+      masteryCounts.querySelectorAll("select").forEach(control => { control.disabled = !enabled; });
     }
     function renderMasteryInventory(corners) {
       const fields = corners.flatMap(corner => {
@@ -125,19 +127,18 @@
         name.textContent = corner.name;
         const countLabel = document.createElement("label");
         countLabel.textContent = "Quantity";
-        const count = document.createElement("input");
-        count.type = "number";
-        count.min = "0";
-        count.step = "1";
-        count.value = "0";
+        const count = document.createElement("select");
+        count.replaceChildren(...[0, 1, 2, 3, 4].map(quantity => option(quantity, String(quantity))));
         count.setAttribute("aria-label", `Quantity for ${corner.name} mastery gem`);
         count.addEventListener("wheel", event => {
           if (count.disabled || !event.deltaY || event.ctrlKey) return;
           event.preventDefault();
-          const previous = count.value;
-          if (event.deltaY < 0) count.stepUp();
-          else count.stepDown();
-          if (count.value !== previous) count.dispatchEvent(new Event("input", { bubbles: true }));
+          const previous = Number(count.value);
+          const step = event.deltaY < 0 ? 1 : -1;
+          const next = Math.max(0, Math.min(count.options.length - 1, previous + step));
+          if (next === previous) return;
+          count.value = String(next);
+          count.dispatchEvent(new Event("input", { bubbles: true }));
         }, { passive: false });
         countLabel.append(count);
         const gradeLabel = document.createElement("label");
@@ -156,7 +157,7 @@
     }
     function loadCatalog() {
       const current = snapshot();
-      if (!current?.code) { status("Waiting for the wheel planner to load…"); return; }
+      if (!current?.initialized || !current.code) { status("Waiting for the wheel planner to load…"); return; }
       if (plannerVocation !== current.vocation) {
         plannerVocation = current.vocation;
         vocation.value = plannerVocation;
@@ -182,7 +183,7 @@
         select.replaceChildren(...roman.map((text, i) => option(i, text)));
         field.append(select); return field;
       }));
-      perkPicker.disabled = false; $("wo-generate").disabled = false;
+      perkPicker.disabled = false; $("wo-vessels").disabled = false; $("wo-generate").disabled = false;
       status("");
     }
     function cancelSearch() {
@@ -255,11 +256,10 @@
       const current = optimizerSnapshot(currentWheel), before = fingerprint();
       const revelation = [0, 0, 0, 0];
       $("wo-revelations").querySelectorAll("select").forEach(select => { revelation[Number(select.dataset.quarter)] = Number(select.value); });
-      const masteryGems = allowMastery.checked ? Array.from(masteryCounts.children, field => ({
-        id: Number(field.dataset.modId),
-        count: Number(field.querySelector("input").value),
-        grade: Number(field.querySelector("select").value),
-      })).filter(gem => gem.count !== 0) : [];
+      const masteryGems = allowMastery.checked ? Array.from(masteryCounts.children, field => {
+        const [count, grade] = field.querySelectorAll("select");
+        return { id: Number(field.dataset.modId), count: Number(count.value), grade: Number(grade.value) };
+      }).filter(gem => gem.count !== 0) : [];
       const input = {
         ...current,
         budget: Number($("wo-budget").value),
@@ -336,7 +336,7 @@
       if (running) { stopWorker(); busy(false); status("The planner changed. Generate a new wheel."); }
       if (panel.open && snapshot()?.vocation !== plannerVocation) loadCatalog();
     }).observe(code, { childList: true, characterData: true, subtree: true });
-    window.addEventListener("tibiapal:wheel-ready", () => { if (panel.open) loadCatalog(); });
+    window.addEventListener("tibiapal:wheel-initialized", () => { if (panel.open) loadCatalog(); });
     window.addEventListener("hashchange", openFromHash);
     window.addEventListener("pagehide", stopWorker);
     openFromHash();

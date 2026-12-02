@@ -10,7 +10,8 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 
 function setup({ hash = "", plannerReady = true } = {}) {
   const nodes = new Map(), ready = [], listeners = {}, workers = [], calls = [];
-  let current = { vocation: "knight", code: plannerReady ? "original-code" : "", grades: { "supreme:5": 0 } };
+  let current = { initialized: plannerReady, vocation: "knight", code: plannerReady ? "original-code" : "", grades: { "supreme:5": 0 } };
+  let onCodeChange;
   class Element {
     constructor(tag = "div") { this.tag = tag; this.children = []; this.text = ""; this._value = ""; this.dataset = {}; this.events = {}; this.attrs = {}; this.classes = new Set(); this.hidden = false; this.checked = false; }
     set value(value) { this._value = String(value); } get value() { return this._value; }
@@ -20,17 +21,11 @@ function setup({ hash = "", plannerReady = true } = {}) {
     addEventListener(type, callback) { (this.events[type] ??= []).push(callback); }
     append(...children) { this.children.push(...children); }
     replaceChildren(...children) { this.children = children; if (this.tag === "select") this.value = this.options[0]?.value ?? ""; }
-    querySelectorAll(selector) {
-      const tags = selector.split(",").map(tag => tag.trim());
-      return this.children.flatMap(child => [...(tags.includes(child.tag) ? [child] : []), ...child.querySelectorAll(selector)]);
-    }
-    querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
+    querySelectorAll(tag) { return this.children.flatMap(child => [...(child.tag === tag ? [child] : []), ...child.querySelectorAll(tag)]); }
     fire(type, values = {}) { return Promise.all((this.events[type] ?? []).map(callback => callback({ preventDefault() {}, target: this, ...values }))); }
     dispatchEvent(event) { calls.push(event.type); this.fire(event.type, event); }
     click() { return this.fire("click"); }
     focus() { this.focused = true; }
-    stepUp() { this.value = Number(this.value) + Number(this.step); }
-    stepDown() { this.value = Math.max(Number(this.min), Number(this.value) - Number(this.step)); }
     showModal() { this.open = true; }
     close() { this.open = false; this.fire("close"); }
     getBoundingClientRect() { return { left: 10, right: 900, top: 10, bottom: 600 }; }
@@ -49,7 +44,7 @@ function setup({ hash = "", plannerReady = true } = {}) {
   nodes.get("wod-code-import").addEventListener("click", () => {
     calls.push("native import");
     const code = nodes.get("wod-code-input").value;
-    current = { vocation: code === "druid-code" ? "druid" : current.vocation, code, grades: {} };
+    current = { ...current, vocation: code === "druid-code" ? "druid" : current.vocation, code, grades: {} };
   });
   class Worker {
     constructor() { this.jobs = []; this.terminated = false; workers.push(this); }
@@ -65,7 +60,11 @@ function setup({ hash = "", plannerReady = true } = {}) {
     dispatchEvent(event) { calls.push(event.type); if (event.type === "tibiapal:wheel-grades") current.grades = event.detail; listeners[event.type]?.(event); },
   };
   class Event { constructor(type, values = {}) { this.type = type; Object.assign(this, values); } }
-  vm.runInNewContext(script, { window, URL, Worker, Event, CustomEvent: Event, MutationObserver: class { observe() {} }, document: {
+  class MutationObserver {
+    constructor(callback) { onCodeChange = callback; }
+    observe() {}
+  }
+  vm.runInNewContext(script, { window, URL, Worker, Event, CustomEvent: Event, MutationObserver, document: {
     getElementById: id => nodes.get(id) ?? null,
     createElement: tag => new Element(tag), createTextNode: text => { const node = new Element("text"); node.textContent = text; return node; },
     addEventListener(type, callback) { ready.push(callback); },
@@ -78,7 +77,7 @@ function setup({ hash = "", plannerReady = true } = {}) {
     picker.value = id;
     return picker.fire("change");
   }
-  return { nodes, workers, calls, open, choosePerk, result, window, current: () => current, changeCurrent: values => { current = { ...current, ...values }; } };
+  return { nodes, workers, calls, open, choosePerk, result, window, onCodeChange, current: () => current, changeCurrent: values => { current = { ...current, ...values }; } };
 }
 
 test("the optimizer opens with usable selectors and starts the worker only on Generate", async () => {
@@ -218,14 +217,23 @@ test("switching vocations replaces the selectors immediately without starting a 
   assert.equal(page.nodes.get("wo-generate").disabled, false);
 });
 
-test("the Optimizer link opens before planner initialization and keeps the build query on close", async () => {
+test("the Optimizer link opens immediately but waits for the initial vocation before enabling selectors", async () => {
   const page = setup({ hash: "#Optimizer", plannerReady: false });
   assert.equal(page.nodes.get("wo-dialog").open, true);
   assert.equal(page.workers.length, 0);
-  page.changeCurrent({ vocation: "druid", code: "original-code" });
+  page.changeCurrent({ code: "initial-knight-code" });
+  page.onCodeChange();
   page.window.dispatchEvent({ type: "tibiapal:wheel-ready" });
+  assert.equal(page.nodes.get("wo-vocation").disabled, true);
+  assert.equal(page.nodes.get("wo-perk").disabled, true);
+  assert.equal(page.nodes.get("wo-vessels").disabled, true);
+  assert.equal(page.nodes.get("wo-revelations").querySelectorAll("select").length, 0);
+  page.changeCurrent({ initialized: true, vocation: "druid", code: "original-code" });
+  page.window.dispatchEvent({ type: "tibiapal:wheel-initialized" });
   await flush();
   assert.equal(page.nodes.get("wo-vocation").value, "druid");
+  assert.equal(page.nodes.get("wo-vessels").disabled, false);
+  assert.match(page.nodes.get("wo-revelations").textContent, /Blessing of the Grove/);
   assert.equal(page.nodes.get("wo-generate").disabled, false);
   await page.nodes.get("wo-close").click();
   assert.equal(page.window.location.search, "?code=original-code");
@@ -327,11 +335,13 @@ test("Revelation Mastery sends the chosen grade and quantity for each entered ge
   const page = setup(); await page.open();
   const { nodes, workers } = page;
   const checkbox = nodes.get("wo-allow-mastery");
-  const counts = nodes.get("wo-mastery-counts").querySelectorAll("input");
-  const grades = nodes.get("wo-mastery-counts").querySelectorAll("select");
+  const selections = nodes.get("wo-mastery-counts").children.map(field => field.querySelectorAll("select"));
+  const counts = selections.map(([count]) => count);
+  const grades = selections.map(([, grade]) => grade);
   assert.equal(checkbox.checked, false);
   assert.equal(nodes.get("wo-mastery-inventory").hidden, true);
   assert.ok(counts.every(count => count.value === "0" && count.disabled));
+  assert.deepEqual(counts[0].options.map(option => option.value), ["0", "1", "2", "3", "4"]);
   assert.ok(grades.every(grade => grade.value === "3" && grade.disabled));
   assert.deepEqual(grades[0].options.map(option => option.textContent), ["I", "II", "III", "IV"]);
   checkbox.checked = true; await checkbox.fire("change");
@@ -365,7 +375,7 @@ test("an empty or disabled mastery inventory sends no mastery gems", async () =>
   assert.equal(worker.jobs.findLast(job => job.type === "solve").input.masteryGems.length, 0);
   worker.reply(page.result()); await generated;
   await page.nodes.get("wo-edit").click();
-  const [count] = page.nodes.get("wo-mastery-counts").querySelectorAll("input");
+  const [count] = page.nodes.get("wo-mastery-counts").children[0].querySelectorAll("select");
   count.value = "2";
   checkbox.checked = false; await checkbox.fire("change");
   assert.equal(count.disabled, true);
@@ -374,9 +384,9 @@ test("an empty or disabled mastery inventory sends no mastery gems", async () =>
   worker.reply(page.result()); await generated;
 });
 
-test("the mouse wheel adjusts an enabled mastery quantity without scrolling the modal", async () => {
+test("the mouse wheel adjusts an enabled mastery quantity between zero and four", async () => {
   const page = setup(); await page.open();
-  const [count] = page.nodes.get("wo-mastery-counts").querySelectorAll("input");
+  const [count] = page.nodes.get("wo-mastery-counts").children[0].querySelectorAll("select");
   let prevented = 0;
   const scroll = (deltaY, ctrlKey = false) => count.fire("wheel", { deltaY, ctrlKey, preventDefault: () => { prevented++; } });
   await scroll(-100);
@@ -389,11 +399,12 @@ test("the mouse wheel adjusts an enabled mastery quantity without scrolling the 
   assert.equal(count.value, "1");
   await scroll(-100, true);
   assert.equal(count.value, "1");
-  await scroll(100);
-  await scroll(100);
+  for (let i = 0; i < 4; i++) await scroll(-100);
+  assert.equal(count.value, "4");
+  for (let i = 0; i < 5; i++) await scroll(100);
   assert.equal(count.value, "0");
-  assert.equal(prevented, 3);
-  assert.deepEqual(page.calls, ["input", "input"]);
+  assert.equal(prevented, 10);
+  assert.deepEqual(page.calls, Array(8).fill("input"));
 });
 
 test("each opening takes the planner's promotion-point limit, including after editing the budget", async () => {
@@ -432,8 +443,9 @@ test("Apply closes the modal and reopening preserves perks, targets, vessel mini
   page.nodes.get("wo-revelations").querySelectorAll("select")[1].value = "3";
   page.nodes.get("wo-allow-mastery").checked = true;
   await page.nodes.get("wo-allow-mastery").fire("change");
-  page.nodes.get("wo-mastery-counts").querySelectorAll("input")[0].value = "1";
-  page.nodes.get("wo-mastery-counts").querySelectorAll("select")[0].value = "2";
+  const [count, grade] = page.nodes.get("wo-mastery-counts").children[0].querySelectorAll("select");
+  count.value = "1";
+  grade.value = "2";
   const generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
   page.workers[0].reply(page.result()); await generated;
   await page.nodes.get("wo-apply").click();
@@ -443,8 +455,7 @@ test("Apply closes the modal and reopening preserves perks, targets, vessel mini
   assert.equal(page.nodes.get("wo-vessels").value, "2");
   assert.equal(page.nodes.get("wo-revelations").querySelectorAll("select")[1].value, "3");
   assert.equal(page.nodes.get("wo-goals").children.length, 1);
-  assert.equal(page.nodes.get("wo-mastery-counts").querySelectorAll("input")[0].value, "1");
-  assert.equal(page.nodes.get("wo-mastery-counts").querySelectorAll("select")[0].value, "2");
+  assert.deepEqual(page.nodes.get("wo-mastery-counts").children[0].querySelectorAll("select").map(select => select.value), ["1", "2"]);
   assert.equal(page.nodes.get("wo-mastery-inventory").hidden, false);
   assert.equal(page.workers[0].jobs.length, 1);
 });

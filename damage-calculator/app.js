@@ -2613,7 +2613,7 @@ function setPlannerFrameSrc(frame, url) {
 }
 
 function wheelPlannerUrl(build) {
-  return plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261202-24", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code });
+  return plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261202-31", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code });
 }
 
 function initializePlannerFrames(build) {
