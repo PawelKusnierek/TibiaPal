@@ -1,0 +1,90 @@
+---
+layout: default
+title: "Tibia Gem Opening Simulator | TibiaPal.com"
+description: "Open Lesser, Regular and Greater gems in a free Tibia gem simulator. Reveal random modifiers for every vocation, open batches and track your rolls."
+css: <link rel="stylesheet" href="/css/gem-simulator.css?v=20261202-2">
+scripts: <script src="/scripts/wod-assets/skillgrid.js?v=20261130-1" defer></script><script src="/scripts/wheel-optimizer-gems.js?v=20261202-4" defer></script><script src="/scripts/gem-simulator-core.js?v=20261202-2" defer></script><script src="/scripts/gem-simulator.js?v=20261202-2" defer></script>
+---
+<section class="gem-simulator" id="gem-simulator" aria-labelledby="gs-title">
+  <header class="gs-header">
+    <p class="gs-eyebrow">The Gem Atelier</p>
+    <h1 id="gs-title">Gem Opening Simulator</h1>
+    <p>Crack open a gem. See what fortune has in store.</p>
+    <span class="gs-simulated">Free simulated openings</span>
+    <span class="gs-cost-model">Cost model: 6kk gp per gem</span>
+  </header>
+
+  <dl class="gs-stats" aria-label="Session statistics"><div><dt>Total opened</dt><dd id="gs-total">0</dd></div><div class="gs-spending"><dt>Gold burnt</dt><dd id="gs-spent">0 gp</dd></div><div><dt>Unique gems</dt><dd id="gs-unique">0</dd></div><div><dt>Greater gems</dt><dd id="gs-greater">0</dd></div></dl>
+
+  <form id="gs-form">
+  <fieldset class="gs-controls" id="gs-controls" disabled>
+    <legend class="gs-sr-only">Gem opening settings</legend>
+    <div class="gs-toolbar">
+      <label for="gs-vocation">Your vocation<select id="gs-vocation"><option value="knight">Knight</option><option value="paladin">Paladin</option><option value="sorcerer">Sorcerer</option><option value="druid">Druid</option><option value="monk">Monk</option></select></label>
+      <p class="gs-pool-info" id="gs-pool-info">Loading gem modifiers…</p>
+    </div>
+    <fieldset class="gs-quality-picker">
+      <legend>Choose your gem</legend>
+      <div class="gs-quality-grid">
+        <label class="gs-quality gs-lesser"><input type="radio" name="gs-quality" value="0"><span class="gs-gem-frame"><span class="gs-gem-art" data-quality="0" aria-hidden="true"></span></span><strong>Lesser</strong><small>1 basic modifier</small><span class="gs-quality-count" id="gs-count-0">0 opened</span></label>
+        <label class="gs-quality gs-regular"><input type="radio" name="gs-quality" value="1"><span class="gs-gem-frame"><span class="gs-gem-art" data-quality="1" aria-hidden="true"></span></span><strong>Regular</strong><small>2 basic modifiers</small><span class="gs-quality-count" id="gs-count-1">0 opened</span></label>
+        <label class="gs-quality gs-greater"><input type="radio" name="gs-quality" value="2" checked><span class="gs-gem-frame"><span class="gs-gem-art" data-quality="2" aria-hidden="true"></span></span><strong>Greater</strong><small>2 basic + 1 supreme</small><span class="gs-quality-count" id="gs-count-2">0 opened</span></label>
+      </div>
+    </fieldset>
+
+    <div class="gs-stage" id="gs-stage" data-state="idle" aria-busy="false">
+      <p class="gs-eyebrow" id="gs-stage-label">Ready to reveal</p>
+      <div class="gs-crystal" aria-hidden="true"><div class="gs-orbit"></div><span class="gs-gem-art gs-gem-large" id="gs-stage-gem"></span><span class="gs-spark gs-spark-one">✦</span><span class="gs-spark gs-spark-two">✧</span></div>
+      <h2 id="gs-result-name">Greater gem</h2>
+      <p class="gs-result-caption" id="gs-result-caption">Three hidden modifiers. One new roll.</p>
+      <div class="gs-modifiers" id="gs-modifiers"></div>
+    </div>
+
+    <div class="gs-opening-controls">
+      <label for="gs-batch">Open at once<select id="gs-batch"><option value="1">1 gem</option><option value="10">10 gems</option><option value="100">100 gems</option></select></label>
+      <button class="gs-open" type="submit" id="gs-open" disabled><span aria-hidden="true">✦</span> <span id="gs-open-label">Loading…</span></button>
+      <label class="gs-fast"><input type="checkbox" id="gs-fast">Skip animation</label>
+    </div>
+  </fieldset>
+  </form>
+  <p class="gs-status" id="gs-status" role="status" aria-live="polite">Loading gem data…</p>
+  <p class="gs-odds-note">Equal-chance rolls within each slot · Grade I values · Virtual gems</p>
+  <button type="button" class="gs-retry" id="gs-retry" hidden>Retry loading</button>
+  <noscript><p>Enable JavaScript to open gems in the simulator.</p></noscript>
+
+  <section class="gs-target" id="gs-target" aria-labelledby="gs-target-title">
+    <header><p class="gs-eyebrow">Chase your perfect roll</p><h2 id="gs-target-title">Find a specific gem</h2><p>Choose the modifiers you want for your selected vocation and gem tier. Leave other slots as “Any”.</p></header>
+    <fieldset id="gs-target-controls" disabled>
+      <legend class="gs-sr-only">Target gem modifiers</legend>
+      <label for="gs-target-search">Search perks &amp; modifiers<input type="search" id="gs-target-search" placeholder="Try Gift of Life, HP, leech…" autocomplete="off" aria-controls="gs-target-suggestions"></label>
+      <ul class="gs-target-suggestions" id="gs-target-suggestions" aria-label="Matching modifiers" hidden></ul>
+      <div class="gs-target-fields">
+        <label>First basic modifier<select id="gs-target-basic1"><option value="">Any first modifier</option></select></label>
+        <label id="gs-target-basic2-field">Second basic modifier<select id="gs-target-basic2"><option value="">Any second modifier</option></select></label>
+        <label id="gs-target-supreme-field">Supreme modifier<select id="gs-target-supreme"><option value="">Any supreme modifier</option></select></label>
+      </div>
+      <label class="gs-hunt-limit">Maximum openings this run<input type="number" id="gs-auto-limit" min="1" max="1000000" step="1" value="100000"></label>
+    </fieldset>
+    <div class="gs-target-summary"><p id="gs-target-name">Choose at least one modifier to start tracking a target.</p><dl><div><dt>Found</dt><dd id="gs-target-count">0</dd></div><div><dt>First hit</dt><dd id="gs-target-first">—</dd></div><div><dt id="gs-target-cost-label">Spent so far</dt><dd id="gs-target-cost">0 gp</dd></div></dl><p class="gs-target-note">First-hit spending counts every opening in this session, including the winning gem.</p></div>
+    <div class="gs-hunt-actions"><button type="button" class="gs-open" id="gs-auto-open" disabled>Open until found</button><button type="button" id="gs-auto-stop" hidden>Stop opening</button><p id="gs-hunt-status" role="status" aria-live="polite"></p></div>
+  </section>
+
+  <section class="gs-history" aria-labelledby="gs-history-title">
+    <header><div><p class="gs-eyebrow">Every roll counts</p><h2 id="gs-history-title">Your gem collection</h2><p>Search your rolls and see how often each perk or gem appeared.</p></div><button type="button" id="gs-reset" disabled>Reset session</button></header>
+    <div class="gs-collection-views" role="group" aria-label="Collection view"><button type="button" id="gs-view-perks" aria-pressed="true">Perks &amp; modifiers</button><button type="button" id="gs-view-gems" aria-pressed="false">Gem combinations</button><button type="button" id="gs-view-recent" aria-pressed="false">Recent openings</button></div>
+    <div class="gs-collection-filters">
+      <label class="gs-collection-search">Search your collection<input type="search" id="gs-search" placeholder="Search a perk, gem, or effect…" autocomplete="off"></label>
+      <label>Vocation<select id="gs-filter-vocation"><option value="all">All vocations</option><option value="knight">Knight</option><option value="paladin">Paladin</option><option value="sorcerer">Sorcerer</option><option value="druid">Druid</option><option value="monk">Monk</option></select></label>
+      <label>Gem tier<select id="gs-filter-quality"><option value="all">All tiers</option><option value="0">Lesser</option><option value="1">Regular</option><option value="2">Greater</option></select></label>
+      <label>Modifier type<select id="gs-filter-kind"><option value="all">All modifiers</option><option value="basic">Basic</option><option value="supreme">Supreme</option><option value="mastery">Revelation Mastery</option></select></label>
+      <label>Sort by<select id="gs-sort"><option value="count">Most common</option><option value="recent">Most recent</option><option value="name">Name</option></select></label>
+    </div>
+    <div class="gs-collection-summary"><p id="gs-collection-summary" role="status" aria-live="polite">No gems opened yet.</p><button type="button" id="gs-clear-filters">Clear filters</button></div>
+    <p class="gs-empty" id="gs-empty">Your revealed gems will appear here. Start with one, or try a batch.</p>
+    <ol id="gs-history-list"></ol>
+    <div class="gs-pagination" id="gs-pagination" hidden><button type="button" id="gs-previous">← Previous</button><span id="gs-history-page"></span><button type="button" id="gs-next">Next →</button></div>
+    <p class="gs-history-note" id="gs-history-note" hidden>Recent openings show the latest 500 gems. Modifier and combination counts include the entire session.</p>
+  </section>
+
+  <details class="gs-about"><summary>How the simulator works</summary><p>Lesser gems reveal one basic modifier. Regular gems reveal two basic modifiers. Greater gems reveal two basic modifiers and one supreme modifier. The available modifiers and Grade I values come from the same vocation data as the <a href="/wheel-planner">Wheel of Destiny planner</a>.</p><p>Each eligible modifier has an equal chance in its slot in this simulator. These are simulation odds, not verified in-game reveal odds. Openings are independent, and the same modifier combination can appear again.</p><p>This page uses virtual gems only. Opening a gem here does not spend gold or change your planner build. See the <a href="https://www.tibia.com/gameguides/?section=characters&amp;subtopic=manual" target="_blank" rel="noopener noreferrer">Tibia manual</a> for the in-game Gem Atelier.</p></details>
+</section>

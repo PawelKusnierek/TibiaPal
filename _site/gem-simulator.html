@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tibia Gem Opening Simulator | TibiaPal.com</title>
+    <meta name="author" content="Pawel Kusnierek">
+    
+    <meta name="description" content="Open Lesser, Regular and Greater gems in a free Tibia gem simulator. Reveal random modifiers for every vocation, open batches and track your rolls.">
+    <meta name="keywords"
+        content="Tibia tools, Tibia calculators, Tibia fansite, TibiaPal,
+          TibiaLootSplit, Tibia loot split, Tibia loot analyser,
+          Tibia damage calculator, Tibia DPS calculator, Tibia build comparison, Tibia spell damage calculator, Tibia wheel of destiny damage, Tibia proficiency damage,
+          Tibia wheel of destiny planner, Tibia wheel of destiny builds, Tibia wheel builds, Tibia gems,
+          Tibia weapon proficiency planner, Tibia proficiency perks, Tibia perk refinement,
+          Tibia hunting places, Tibia hunting guide, Tibia spawn guide,
+          Tibia quest reference, Tibia quest guide, Tibia quest list, Tibia quest levels, Tibia boss access quests, Tibia hunting ground quests,
+          Tibia equipment reference, Tibia vocation equipment, Tibia best equipment,
+          Tibia bestiary reference, Tibia bestiary guide, Tibia bestiary tasks, Tibia bosstiary guide,
+          Tibia forge calculator, Tibia exaltation forge, Tibia fiend map, Tibia exiva map,
+          Tibia charm planner, Tibia charm guide, Tibia charm damage calculator,
+          Tibia weekly deliveries, Tibia NPC deliveries,
+          Tibia experience calculator, Tibia levelling calculator,
+          Tibia exp share calculator, Tibia party exp,
+          Tibia stamina calculator, Tibia bless calculator, Tibia bless cost,
+          Tibia imbue calculator, Tibia imbuement cost,
+          Tibia leech calculator, Tibia life leech, Tibia mana leech,
+          Tibia exercise weapons calculator, Tibia exercise training,
+          Tibia offline training calculator, Tibia training calculator,
+          Tibia weekly task calculator, Tibia weekly tasks">
+    <!-- canonical: the extensionless URL, without query strings (?build= share links etc.) -->
+    
+    
+    <link rel="canonical" href="https://tibiapal.com/gem-simulator">
+    
+
+    <!-- link previews (Discord, social media) -->
+    <meta property="og:site_name" content="TibiaPal">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tibia Gem Opening Simulator | TibiaPal.com">
+    <meta property="og:description" content="Open Lesser, Regular and Greater gems in a free Tibia gem simulator. Reveal random modifiers for every vocation, open batches and track your rolls.">
+    <meta property="og:url" content="https://tibiapal.com/gem-simulator">
+    <meta property="og:image" content="https://tibiapal.com/images/mainlogo.png">
+    <meta name="twitter:card" content="summary">
+    
+    <link rel="shortcut icon" href=/images/crystalcoin.ico type="image/x-icon">
+
+    <!-- css files -->
+    <link rel="stylesheet" href="/css/main.css?v=20261130-2">
+    <link rel="stylesheet" href="/css/gem-simulator.css?v=20261202-2">
+
+    <!-- javascript files -->
+    <script src="/scripts/wod-assets/skillgrid.js?v=20261130-1" defer></script><script src="/scripts/wheel-optimizer-gems.js?v=20261202-4" defer></script><script src="/scripts/gem-simulator-core.js?v=20261202-2" defer></script><script src="/scripts/gem-simulator.js?v=20261202-2" defer></script>
+    <script src=/scripts/onload.js></script>
+
+    <!-- extra googleapi fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans&display=swap" rel="stylesheet">
+
+    <!-- Analytics and ad related section-->
+    <!-- Global site tag (gtag.js) - Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVVNY9BHWM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-PVVNY9BHWM');
+    </script>
+    <script data-ad-client="ca-pub-2936542406889680" async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+</head>
+
+<body>
+    <div id="mobile-top-ad">
+        <!-- Mobile Top Banner (Responsive) -->
+        <ins class="adsbygoogle"
+            style="display:block"
+            data-ad-client="ca-pub-2936542406889680"
+            data-ad-slot="1926019821"
+            data-ad-format="auto"
+            data-full-width-responsive="true"></ins>
+        <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+    <main id="page-container">
+        <div id="tibiatrade_low_res">
+            <div class="tibiatrade_span">
+                Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a>
+            </div>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
+        </div>
+    
+        <div id="header">
+            <a href="/">
+                <img src=/images/mainlogo.png style="width:100px" alt="TibiaPal beaver logo">
+            </a>
+        </div>
+
+        <div id="banner">
+            
+            <span class="tibiatrade_span">Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a></span>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
+                <!--<a href="https://store.steampowered.com/app/2948410/Talus/" target="_blank">
+                    <img src=/images/talus/small_capsule.png style="width:300px"  alt="Logo of upcoming ARPG 'Talus'">
+                </a>-->
+            
+        </div>
+        <div id="right-header"></div>
+    <!--
+<span style="color:red">NEW!</span>
+!-->
+<nav id="left-sidebar">
+    <div class="nav-section">GENERAL</div>
+        <div class="nav-item"> <a href="/">
+                <div class="nav-image-container"><img class="nav-image" src=/images/icon-news.gif>Latest News</div>
+                </a>
+        </div>
+        <div class="nav-item"><a href="/about">
+                <div class="nav-image-container"><img class="nav-image" src=/images/icon-abouttibia.gif>About & Contact
+                </div>
+                </a>
+        </div>
+        <div class="nav-item"><a href="https://season.iglaots.net/?view=register&refcode=Kusnier" target="_blank">
+                <div class="nav-image-container"><img class="nav-image" src=/images/iglaots.png>IglaOTS.net - Partner OTS</div>
+                </a>
+        </div>
+        <div class="nav-item"><a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank">
+                <div class="nav-image-container"><img class="nav-image" src=/images/tibiatrade_favicon.png>TibiaTrade.gg - Partner Fansite</div>
+                </a>
+        </div>
+    </div>
+
+    <div class="nav-section">TOOLS</div>
+    <div class="nav-item"><a href="/tibialootsplit">
+            <div class="nav-image-container"><img class="nav-image" src=/images/crystalcoin.ico>TibiaLootSplit</div>
+        </a></div>
+    <div class="nav-item"><a href="/damage-calculator">
+            <div class="nav-image-container"><img class="nav-image" src=/images/equipment/Stellar_Moonsilver_Sceptre.gif>Damage Calculator</div>
+        </a></div>
+    <div class="nav-item"><a href="/charm_planner">
+            <div class="nav-image-container"><img class="nav-image" src=/images/charms/vampiric_embrace.png>Charm Planner</div>
+        </a></div>
+    <div class="nav-item"><a href="/weapon-proficiency">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Catalyst.gif>Weapon Proficiency Planner
+            </div>
+        </a></div>
+    <div class="nav-item"><a href="/wheel-planner">
+            <div class="nav-image-container"><img class="nav-image" src=/images/wheel_of_destiny.png>Wheel of Destiny Planner
+            </div>
+        </a></div>
+    <div class="nav-item"><a href="/wheel-planner#optimizer">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Greater_Marksman_Gem.png>Wheel Optimizer <span style="color:red">NEW!</span>
+            </div>
+        </a></div>
+    <div class="active nav-item"><a href="/gem-simulator">
+            <div class="nav-image-container"><img class="nav-image" alt="" src=/images/deliveries/small_treasure_chest.gif>Gem Opening Simulator
+            </div>
+        </a></div>
+    </div>
+
+    <div class="nav-section">GUIDES / REFERENCES</div>
+    <div class="nav-item"><a href="/hunting">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Sword.gif>Hunting
+                Places</div>
+        </a></div>
+<div class="nav-item"><a href="/wheels">
+        <div class="nav-image-container"><img class="nav-image" src=/images/Wheel.gif>Wheel of Destiny Builds
+        </div></a> </div>
+<div class="nav-item"><a href="/proficiency">
+        <div class="nav-image-container"><img class="nav-image" src=/images/Hammer.gif>Perk Refinement Guide
+        </div></a> </div>
+<div class="nav-item"><a href="/equipment">
+        <div class="nav-image-container"><img class="nav-image" src=/images/equipment.gif>Vocation Equipment Reference
+        </div></a> </div>
+<div class="nav-item"><a href="/quest-reference">
+        <div class="nav-image-container"><img class="nav-image" src=/images/old_map.gif>Quest Reference</div>
+        </a></div>
+<div class="nav-item"><a href="/deliveries">
+        <div class="nav-image-container"><img class="nav-image" src=/images/Weekly.png>Weekly Deliveries
+        </div></a> </div>
+    <div class="nav-item"><a href="/bestiary">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Bestiary_Betterment.gif>Bestiary
+                Reference</div>
+        </a> </div>
+    <div class="nav-item"><a href="/bosstiary">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Falcon_Greaves.gif>Bosstiary Reference
+            </div>
+        </a> </div>
+    <div class="nav-item"><a href="https://www.youtube.com/kusnierr" target="_blank">
+            <div class="nav-image-container"><img class="nav-image" src=/images/youtube-icon.png>YouTube Videos &
+                Guides</div>
+        </a></div>
+    </div>
+
+    <div class="nav-section">CALCULATORS</div>
+    <div class="nav-item"><a href="/exercise">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Exercise_Wand.gif>Exercise
+                Weapons Calculator</div>
+        </a></div>
+    <div class="nav-item"><a href="/offlinetraining">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Skill_Trainer.gif>Training
+                Calculator</div>
+        </a></div>
+    <div class="nav-item"><a href="/imbue">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Imbuing_Shrine.gif>Imbue
+                Calculator</div>
+        </a></div>
+    <div class="nav-item"><a href="/weekly_tasks">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Weekly.png>Weekly Task Calculator</div>
+        </a></div>
+    <div class="nav-item"><a href="/charm_calculator">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Overpower.png>Charms Damage
+                Calculator</div>
+        </a></div>
+    <div class="nav-item"><a href="/expshare">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Bricklayers.gif>Exp Share
+                Calculator</div>
+        </a></div>
+    <div class="nav-item"><a href="/stamina">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Staminafull.png>Stamina
+                Calculator</div>
+        </a></div>
+    <div class="nav-item"><a href="/bless">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Solitude_Charm.gif>Bless
+                Calculator</div>
+        </a></div>
+    <div class="nav-item"><a href="/expcalculator">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Demon.gif>Levelling
+                Calculator</div>
+        </a></div>
+    <div class="nav-item"><a href="/leech">
+            <div class="nav-image-container"><img class="nav-image" src=/images/Leech.gif>Leech Calculator
+            </div>
+        </a></div>
+</nav>
+
+    
+    <!-- Navigation toggle button for mobile -->
+    <button class="nav-toggle" onclick="toggleNavigation()" style="display: none;">☰ Menu</button>
+    
+    <section id="main-content">
+    <section class="gem-simulator" id="gem-simulator" aria-labelledby="gs-title">
+  <header class="gs-header">
+    <p class="gs-eyebrow">The Gem Atelier</p>
+    <h1 id="gs-title">Gem Opening Simulator</h1>
+    <p>Crack open a gem. See what fortune has in store.</p>
+    <span class="gs-simulated">Free simulated openings</span>
+    <span class="gs-cost-model">Cost model: 6kk gp per gem</span>
+  </header>
+
+  <dl class="gs-stats" aria-label="Session statistics"><div><dt>Total opened</dt><dd id="gs-total">0</dd></div><div class="gs-spending"><dt>Gold burnt</dt><dd id="gs-spent">0 gp</dd></div><div><dt>Unique gems</dt><dd id="gs-unique">0</dd></div><div><dt>Greater gems</dt><dd id="gs-greater">0</dd></div></dl>
+
+  <form id="gs-form">
+  <fieldset class="gs-controls" id="gs-controls" disabled>
+    <legend class="gs-sr-only">Gem opening settings</legend>
+    <div class="gs-toolbar">
+      <label for="gs-vocation">Your vocation<select id="gs-vocation"><option value="knight">Knight</option><option value="paladin">Paladin</option><option value="sorcerer">Sorcerer</option><option value="druid">Druid</option><option value="monk">Monk</option></select></label>
+      <p class="gs-pool-info" id="gs-pool-info">Loading gem modifiers…</p>
+    </div>
+    <fieldset class="gs-quality-picker">
+      <legend>Choose your gem</legend>
+      <div class="gs-quality-grid">
+        <label class="gs-quality gs-lesser"><input type="radio" name="gs-quality" value="0"><span class="gs-gem-frame"><span class="gs-gem-art" data-quality="0" aria-hidden="true"></span></span><strong>Lesser</strong><small>1 basic modifier</small><span class="gs-quality-count" id="gs-count-0">0 opened</span></label>
+        <label class="gs-quality gs-regular"><input type="radio" name="gs-quality" value="1"><span class="gs-gem-frame"><span class="gs-gem-art" data-quality="1" aria-hidden="true"></span></span><strong>Regular</strong><small>2 basic modifiers</small><span class="gs-quality-count" id="gs-count-1">0 opened</span></label>
+        <label class="gs-quality gs-greater"><input type="radio" name="gs-quality" value="2" checked><span class="gs-gem-frame"><span class="gs-gem-art" data-quality="2" aria-hidden="true"></span></span><strong>Greater</strong><small>2 basic + 1 supreme</small><span class="gs-quality-count" id="gs-count-2">0 opened</span></label>
+      </div>
+    </fieldset>
+
+    <div class="gs-stage" id="gs-stage" data-state="idle" aria-busy="false">
+      <p class="gs-eyebrow" id="gs-stage-label">Ready to reveal</p>
+      <div class="gs-crystal" aria-hidden="true"><div class="gs-orbit"></div><span class="gs-gem-art gs-gem-large" id="gs-stage-gem"></span><span class="gs-spark gs-spark-one">✦</span><span class="gs-spark gs-spark-two">✧</span></div>
+      <h2 id="gs-result-name">Greater gem</h2>
+      <p class="gs-result-caption" id="gs-result-caption">Three hidden modifiers. One new roll.</p>
+      <div class="gs-modifiers" id="gs-modifiers"></div>
+    </div>
+
+    <div class="gs-opening-controls">
+      <label for="gs-batch">Open at once<select id="gs-batch"><option value="1">1 gem</option><option value="10">10 gems</option><option value="100">100 gems</option></select></label>
+      <button class="gs-open" type="submit" id="gs-open" disabled><span aria-hidden="true">✦</span> <span id="gs-open-label">Loading…</span></button>
+      <label class="gs-fast"><input type="checkbox" id="gs-fast">Skip animation</label>
+    </div>
+  </fieldset>
+  </form>
+  <p class="gs-status" id="gs-status" role="status" aria-live="polite">Loading gem data…</p>
+  <p class="gs-odds-note">Equal-chance rolls within each slot · Grade I values · Virtual gems</p>
+  <button type="button" class="gs-retry" id="gs-retry" hidden>Retry loading</button>
+  <noscript><p>Enable JavaScript to open gems in the simulator.</p></noscript>
+
+  <section class="gs-target" id="gs-target" aria-labelledby="gs-target-title">
+    <header><p class="gs-eyebrow">Chase your perfect roll</p><h2 id="gs-target-title">Find a specific gem</h2><p>Choose the modifiers you want for your selected vocation and gem tier. Leave other slots as “Any”.</p></header>
+    <fieldset id="gs-target-controls" disabled>
+      <legend class="gs-sr-only">Target gem modifiers</legend>
+      <label for="gs-target-search">Search perks &amp; modifiers<input type="search" id="gs-target-search" placeholder="Try Gift of Life, HP, leech…" autocomplete="off" aria-controls="gs-target-suggestions"></label>
+      <ul class="gs-target-suggestions" id="gs-target-suggestions" aria-label="Matching modifiers" hidden></ul>
+      <div class="gs-target-fields">
+        <label>First basic modifier<select id="gs-target-basic1"><option value="">Any first modifier</option></select></label>
+        <label id="gs-target-basic2-field">Second basic modifier<select id="gs-target-basic2"><option value="">Any second modifier</option></select></label>
+        <label id="gs-target-supreme-field">Supreme modifier<select id="gs-target-supreme"><option value="">Any supreme modifier</option></select></label>
+      </div>
+      <label class="gs-hunt-limit">Maximum openings this run<input type="number" id="gs-auto-limit" min="1" max="1000000" step="1" value="100000"></label>
+    </fieldset>
+    <div class="gs-target-summary"><p id="gs-target-name">Choose at least one modifier to start tracking a target.</p><dl><div><dt>Found</dt><dd id="gs-target-count">0</dd></div><div><dt>First hit</dt><dd id="gs-target-first">—</dd></div><div><dt id="gs-target-cost-label">Spent so far</dt><dd id="gs-target-cost">0 gp</dd></div></dl><p class="gs-target-note">First-hit spending counts every opening in this session, including the winning gem.</p></div>
+    <div class="gs-hunt-actions"><button type="button" class="gs-open" id="gs-auto-open" disabled>Open until found</button><button type="button" id="gs-auto-stop" hidden>Stop opening</button><p id="gs-hunt-status" role="status" aria-live="polite"></p></div>
+  </section>
+
+  <section class="gs-history" aria-labelledby="gs-history-title">
+    <header><div><p class="gs-eyebrow">Every roll counts</p><h2 id="gs-history-title">Your gem collection</h2><p>Search your rolls and see how often each perk or gem appeared.</p></div><button type="button" id="gs-reset" disabled>Reset session</button></header>
+    <div class="gs-collection-views" role="group" aria-label="Collection view"><button type="button" id="gs-view-perks" aria-pressed="true">Perks &amp; modifiers</button><button type="button" id="gs-view-gems" aria-pressed="false">Gem combinations</button><button type="button" id="gs-view-recent" aria-pressed="false">Recent openings</button></div>
+    <div class="gs-collection-filters">
+      <label class="gs-collection-search">Search your collection<input type="search" id="gs-search" placeholder="Search a perk, gem, or effect…" autocomplete="off"></label>
+      <label>Vocation<select id="gs-filter-vocation"><option value="all">All vocations</option><option value="knight">Knight</option><option value="paladin">Paladin</option><option value="sorcerer">Sorcerer</option><option value="druid">Druid</option><option value="monk">Monk</option></select></label>
+      <label>Gem tier<select id="gs-filter-quality"><option value="all">All tiers</option><option value="0">Lesser</option><option value="1">Regular</option><option value="2">Greater</option></select></label>
+      <label>Modifier type<select id="gs-filter-kind"><option value="all">All modifiers</option><option value="basic">Basic</option><option value="supreme">Supreme</option><option value="mastery">Revelation Mastery</option></select></label>
+      <label>Sort by<select id="gs-sort"><option value="count">Most common</option><option value="recent">Most recent</option><option value="name">Name</option></select></label>
+    </div>
+    <div class="gs-collection-summary"><p id="gs-collection-summary" role="status" aria-live="polite">No gems opened yet.</p><button type="button" id="gs-clear-filters">Clear filters</button></div>
+    <p class="gs-empty" id="gs-empty">Your revealed gems will appear here. Start with one, or try a batch.</p>
+    <ol id="gs-history-list"></ol>
+    <div class="gs-pagination" id="gs-pagination" hidden><button type="button" id="gs-previous">← Previous</button><span id="gs-history-page"></span><button type="button" id="gs-next">Next →</button></div>
+    <p class="gs-history-note" id="gs-history-note" hidden>Recent openings show the latest 500 gems. Modifier and combination counts include the entire session.</p>
+  </section>
+
+  <details class="gs-about"><summary>How the simulator works</summary><p>Lesser gems reveal one basic modifier. Regular gems reveal two basic modifiers. Greater gems reveal two basic modifiers and one supreme modifier. The available modifiers and Grade I values come from the same vocation data as the <a href="/wheel-planner">Wheel of Destiny planner</a>.</p><p>Each eligible modifier has an equal chance in its slot in this simulator. These are simulation odds, not verified in-game reveal odds. Openings are independent, and the same modifier combination can appear again.</p><p>This page uses virtual gems only. Opening a gem here does not spend gold or change your planner build. See the <a href="https://www.tibia.com/gameguides/?section=characters&amp;subtopic=manual" target="_blank" rel="noopener noreferrer">Tibia manual</a> for the in-game Gem Atelier.</p></details>
+</section>
+
+    </section>
+    
+    <aside id="right-sidebar" class="right-sidebar">
+            <section id="banner-paragraph" class="right-sidebar__inner">
+
+                <article class="feature-item feature-item--discord">
+                    <header class="content-top">
+                        <span class="feature-item__eyebrow">Community</span>
+                        <h4 class="feature-item__title">Join the TibiaPal & Kusnier Discord</h4>
+                    </header>
+                    <a class="feature-item__cta" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
+                        discord.gg/Kusnier
+                    </a><br>
+                </article>
+                
+                <!-- IglaOTS -->
+                 <article id="iglaots-display" class="feature-item feature-item--igla">
+                    <header class="content-top">
+                        <span class="feature-item__eyebrow">Partner</span>
+                        <h4 class="feature-item__title">
+                            Join <a href="https://season.iglaots.net/?view=register&refcode=Kusnier" target="_blank" rel="noopener">IgłaOTS</a>, new season starting on <b>30th October</b>!
+                        </h4>
+                    </header>
+                    <p class="feature-item__body">
+                        Register to receive a custom TibiaPal Beaver backpack!
+                    </p><br>
+                    <div class="feature-item__frame feature-item__frame--16x9">
+                        <a href="https://season.iglaots.net/?view=register&refcode=Kusnier" target="_blank" rel="noopener">
+                            <video src=/images/iglaots2.webm autoplay muted loop playsinline>
+                                Your browser does not support the video tag.
+                            </video>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Stream online (Embed) -->
+                <article id="stream-status" class="feature-item feature-item--stream-status" style="display: none">
+                    <header class="content-top">
+                        <span class="feature-item__eyebrow">Live now</span>
+                        <h4 class="feature-item__title">
+                            Live on <a href="https://www.kick.com/Kusnier" target="_blank" rel="noopener">Kick</a>
+                        </h4>
+                    </header>
+                    <div class="feature-item__frame feature-item__frame--16x9">
+                        <iframe src="" title="Kusnier Kick livestream" loading="lazy" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+                    </div>
+                </article>
+
+                <!-- Tibia Kantor 
+                <article class="feature-item feature-item--tibia-kantor">
+                    <header class="content-top">
+                        <span class="feature-item__eyebrow">Partner</span>
+                        <h4 class="feature-item__title">
+                            Visit our partnered TC reseller <a href="https://tibiakantor.pl/en/tibia-coins-en/" target="_blank" rel="noopener">TibiaKantor</a> for best TC rates!
+                        </h4>
+                    </header>
+                    <a href="https://tibiakantor.pl/en/tibia-coins-en/" target="_blank" rel="noopener">
+                        <img src=/images/tibia_kantor.png alt="Tibia Kantor" style="max-width:100%; max-height:220px; display:block; margin:0 auto;">
+                    </a>
+                </article>-->
+
+                <!-- Bestiary Arena -->
+                <article class="feature-item feature-item--bestiary">
+                    <header class="content-top">
+                        <span class="feature-item__eyebrow">Partner</span>
+                        <h4 class="feature-item__title">
+                            Browser-based idle Tibia:
+                            <a href="https://bestiaryarena.com/?t=tibiapal" target="_blank" rel="noopener">Bestiary Arena</a>
+                        </h4>
+                    </header>
+                    <div class="feature-item__frame">
+                        <iframe src="https://bestiaryarena.com/iframe-obs-4?tag=tibiapal" width="277" height="313" scrolling="no" loading="lazy" frameborder="0" title="Bestiary Arena"></iframe>
+                    </div>
+                </article>
+
+                <!-- Stream offline (YouTube video) -->
+                <article id="kick-offline" class="feature-item feature-item--youtube">
+                    <header class="content-top">
+                        <span class="feature-item__eyebrow">Content</span>
+                        <h4 class="feature-item__title">
+                            Watch our latest <a href="https://www.youtube.com/kusnierr" target="_blank" rel="noopener">YouTube</a> video!
+                        </h4>
+                    </header>
+                    <div class="feature-item__frame feature-item__frame--16x9">
+                        <iframe src="https://www.youtube.com/embed?listType=playlist&list=PLC0KAO2SnwlREgB3ScVsAK9OeAqwLXq8-" title="Latest Kusnierr YouTube video" loading="lazy" allowfullscreen></iframe> 
+                    </div>
+                </article>
+            </section>
+            <br>
+        </aside>
+        <aside id="left-footer-space"></aside>
+        <footer id="footer"><!--
+            <p id="footerParagraph">
+                Tibia and all products related to Tibia are copyrighted by <a href="https://www.cipsoft.com"
+                    target="_blank">CipSoft GmbH</a>. The official
+                website of Tibia is <a href="https://www.tibia.com" target="_blank">tibia.com</a>.<br><br>
+                Created by Kusnier.
+            </p><br><br>!-->
+        </footer>
+        <aside id="right-footer-space"></aside>
+        </main>
+            <script>
+                //showAdblockPopup(); bump
+            </script>
+</body>
+</html>
