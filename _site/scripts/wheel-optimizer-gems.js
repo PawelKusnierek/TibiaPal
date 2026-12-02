@@ -7,6 +7,7 @@
   "use strict";
   const HIT_POINTS_MOD = 31;
   const PHYSICAL_RESISTANCE_MOD = 0;
+  const validGrade = grade => Number.isInteger(grade) && grade >= 0 && grade <= 3;
   const clean = text => String(text ?? "").split("|")[0].trim();
   const number = text => Number(String(text).replace(",", ".").match(/[-+]?\d+(?:\.\d+)?/)?.[0]);
   const read = vector => { try { return Array.from({ length: vector.size() }, (_, i) => vector.get(i)); } finally { vector.delete(); } };
@@ -42,7 +43,7 @@
       const option = options[kind].find(option => option.id === id);
       if (!option) throw new Error("A gem contains an incompatible basic modifier.");
       const selected = Number(grades?.[`basic:${id}`]);
-      const grade = Number.isInteger(selected) && selected >= 0 && selected <= 3 ? selected : 3;
+      const grade = validGrade(selected) ? selected : 3;
       for (const effect of option.effects) {
         const key = { 10: "health", 11: "mana", 12: "capacity", 9: "mitigation" }[effect.id];
         if (key) result[key] += effect.values[grade] * (key === "mitigation" ? 100 : 1);
@@ -56,7 +57,7 @@
     if (!info) throw new Error("A gem contains an incompatible special modifier.");
     if (!info.mastery) return null;
     const selected = Number(grades?.[`supreme:${gem.supreme}`]);
-    const grade = Number.isInteger(selected) && selected >= 0 && selected <= 3 ? selected : 3;
+    const grade = validGrade(selected) ? selected : 3;
     return { quarter: info.mastery.quarter, points: info.mastery.points[grade] };
   }
   function gradeMap(gems, grade) {
@@ -64,7 +65,7 @@
     gems.forEach(gem => {
       if (!gem.hasGem) return;
       for (const id of [gem.basic1, gem.quality >= 1 ? gem.basic2 : -1]) if (id >= 0) result[`basic:${id}`] = grade;
-      if (gem.quality === 2 && gem.supreme >= 0) result[`supreme:${gem.supreme}`] = grade;
+      if (gem.quality === 2 && gem.supreme >= 0) result[`supreme:${gem.supreme}`] = gem.supremeGrade ?? grade;
     });
     return result;
   }
@@ -92,7 +93,7 @@
     const empty = gem => ({ ...gem, basic1: -1, basic2: -1, supreme: -1, hasGem: false });
     if (mode === "current" || mode === "none") return { mode, fixed: catalog.gems.map(gem => mode === "none" ? empty(gem) : { ...gem }), candidates: [], grades: mode === "current" ? { ...(input.grades ?? {}) } : {} };
     const grade = mode === "mastery" ? 3 : Number(input.gemGrade ?? 3);
-    if (!Number.isInteger(grade) || grade < 0 || grade > 3) throw new Error("Choose a gem mod grade from I to IV.");
+    if (!validGrade(grade)) throw new Error("Choose a gem mod grade from I to IV.");
     const options = catalog.gemOptions;
     const allowed = (kind, id) => Number.isInteger(id) && options[kind].some(option => option.id === id);
     let candidates;
@@ -106,6 +107,7 @@
           || new Set(inventory.map(gem => gem.id)).size !== inventory.length) {
           throw new Error("Enter a whole quantity for each available Revelation Mastery gem.");
         }
+        if (inventory.some(({ grade = 3 }) => !validGrade(grade))) throw new Error("Choose a Revelation Mastery grade from I to IV.");
       }
       const goal = input.objective === "damage" || !input.objective ? "health" : input.objective;
       function best(kind) {
@@ -127,7 +129,9 @@
       ];
       if (mode === "mastery") {
         const greaterVessels = catalog.gems.filter(gem => gem.quality === 2).length;
-        candidates = [...basicGems, ...inventory.map(({ id, count }) => ({ quality: 2, basic1, basic2, supreme: id, count: Math.min(count, greaterVessels) }))];
+        candidates = [...basicGems, ...inventory.map(({ id, count, grade: supremeGrade }) => ({
+          quality: 2, basic1, basic2, supreme: id, supremeGrade, count: Math.min(count, greaterVessels),
+        }))];
       } else {
         const nonMastery = options.supreme.filter(option => !option.mastery).sort((a, b) => utility(options, { supreme: b.id }, input, catalog) - utility(options, { supreme: a.id }, input, catalog) || a.id - b.id)[0];
         const specials = [...masteryOptions, ...(nonMastery ? [nonMastery] : [])];
@@ -161,7 +165,8 @@
       const candidate = assignment.candidate;
       usage.set(candidate.index, (usage.get(candidate.index) ?? 0) + 1);
       if (usage.get(candidate.index) > candidate.count) throw new Error("The allocation uses more gems than are available.");
-      gems[assignment.slot] = { ...gems[assignment.slot], basic1: candidate.basic1, basic2: candidate.basic2, supreme: candidate.supreme, hasGem: true };
+      const { basic1, basic2, supreme, supremeGrade } = candidate;
+      gems[assignment.slot] = { ...gems[assignment.slot], basic1, basic2, supreme, supremeGrade, hasGem: true };
     }
     if (choice.mode === "mastery") gems.slice(0, vesselCount).forEach(gem => {
       if (gem.quality === 2 && !gem.hasGem) {
@@ -177,7 +182,7 @@
       mods: [["basic1", gem.basic1], ["basic2", gem.quality >= 1 ? gem.basic2 : -1], ["supreme", gem.quality === 2 ? gem.supreme : -1]].filter(([, id]) => id >= 0).map(([kind, id]) => {
         const option = options[kind].find(option => option.id === id);
         const requested = Number(grades?.[`${kind === "supreme" ? "supreme" : "basic"}:${id}`]);
-        const grade = Number.isInteger(requested) && requested >= 0 && requested <= 3 ? requested : 3;
+        const grade = validGrade(requested) ? requested : 3;
         return { kind, id, name: option.name, grade, effect: kind === "supreme" ? option.effects[grade] : option.effects.map(effect => `${effect.values[grade] > 0 ? "+" : ""}${effect.values[grade]}${effect.format.includes("Percent") ? "%" : ""} ${effect.name}`).join(", ") };
       }),
     }));

@@ -103,14 +103,28 @@ test("an empty mastery inventory exports active basics and prefill instructions 
   } finally { planner.delete(); }
 });
 
-test("mastery inventory accepts only compatible modifiers and whole owned quantities at Grade IV", async () => {
+test("mastery inventory accepts only compatible modifiers, whole quantities, and grades I to IV", async () => {
   const [engine] = await ready;
   const catalog = core.inspect(engine, strings, "druid");
   const input = { ...druid, gemMode: "mastery", gemGrade: 0 };
-  const pool = gems.prepare(catalog, { ...input, masteryGems: [{ id: 75, count: 2 }, { id: 5, count: 1 }] });
-  assert.deepEqual(pool.candidates.filter(gem => gem.quality === 2).map(gem => [gem.supreme, gem.count, gem.mastery.points]), [[75, 2, 225], [5, 1, 225]]);
+  const pool = gems.prepare(catalog, { ...input, masteryGems: [
+    { id: 75, count: 2, grade: 0 }, { id: 5, count: 1, grade: 1 }, { id: 74, count: 1, grade: 2 }, { id: 73, count: 1 },
+  ] });
+  assert.deepEqual(pool.candidates.filter(gem => gem.quality === 2).map(gem => [gem.supreme, gem.count, gem.mastery.points]), [[75, 2, 150], [5, 1, 165], [74, 1, 180], [73, 1, 225]]);
   for (const masteryGems of [[{ id: 1, count: 1 }], [{ id: 21, count: 1 }], [{ id: 75, count: 1.5 }], [{ id: 75, count: 1 }, { id: 75, count: 2 }]]) {
     assert.throws(() => gems.prepare(catalog, { ...input, masteryGems }), /whole quantity/);
+  }
+  assert.throws(() => gems.prepare(catalog, { ...input, masteryGems: [{ id: 75, count: 1, grade: 4 }] }), /grade from I to IV/);
+});
+
+test("mastery grade changes the minimum budget and preserves the Grade IV basic modifiers", async () => {
+  const [engine, highs] = await ready;
+  for (const [grade, budget] of [[0, 1175], [1, 1160], [2, 1145], [3, 1100]]) {
+    const result = core.solve(engine, highs, strings, { ...druid, budget: 0, minVessels: 3, gemMode: "mastery", masteryGems: [{ id: 75, count: 1, grade }] });
+    assert.equal(result.feasible, true);
+    assert.equal(result.spent, budget);
+    assert.equal(result.domains.find(domain => domain.name === "Twin Bursts").stage, 3);
+    assert.deepEqual(result.grades, { "basic:31": 3, "basic:0": 3, "supreme:75": grade });
   }
 });
 

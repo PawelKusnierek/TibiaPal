@@ -35,7 +35,7 @@
     }
     function requestSolve(input) {
       if (!worker) {
-        worker = new Worker("/scripts/wheel-optimizer-worker.js?v=20261202-9");
+        worker = new Worker("/scripts/wheel-optimizer-worker.js?v=20261202-10");
         worker.onmessage = event => {
           const message = event.data, pending = requests.get(message.id);
           if (!pending) return;
@@ -113,19 +113,24 @@
     function syncMasteryInventory() {
       const enabled = allowMastery.checked && !allowMastery.disabled;
       $("wo-mastery-inventory").hidden = !enabled;
-      masteryCounts.querySelectorAll("input").forEach(input => { input.disabled = !enabled; });
+      masteryCounts.querySelectorAll("input, select").forEach(control => { control.disabled = !enabled; });
     }
     function renderMasteryInventory(corners) {
       const fields = corners.flatMap(corner => {
         if (corner.masteryGem == null) return [];
-        const label = document.createElement("label");
-        label.textContent = corner.name;
+        const field = document.createElement("div");
+        field.className = "wo-mastery-field";
+        field.dataset.modId = corner.masteryGem;
+        const name = document.createElement("strong");
+        name.textContent = corner.name;
+        const countLabel = document.createElement("label");
+        countLabel.textContent = "Quantity";
         const count = document.createElement("input");
         count.type = "number";
         count.min = "0";
         count.step = "1";
         count.value = "0";
-        count.dataset.modId = corner.masteryGem;
+        count.setAttribute("aria-label", `Quantity for ${corner.name} mastery gem`);
         count.addEventListener("wheel", event => {
           if (count.disabled || !event.deltaY || event.ctrlKey) return;
           event.preventDefault();
@@ -134,8 +139,16 @@
           else count.stepDown();
           if (count.value !== previous) count.dispatchEvent(new Event("input", { bubbles: true }));
         }, { passive: false });
-        label.append(count);
-        return [label];
+        countLabel.append(count);
+        const gradeLabel = document.createElement("label");
+        gradeLabel.textContent = "Grade";
+        const grade = document.createElement("select");
+        grade.setAttribute("aria-label", `Grade for ${corner.name} mastery gem`);
+        grade.replaceChildren(...grades.map((text, index) => option(index, text)));
+        grade.value = "3";
+        gradeLabel.append(grade);
+        field.append(name, countLabel, gradeLabel);
+        return [field];
       });
       masteryCounts.replaceChildren(...fields);
       allowMastery.disabled = !fields.length;
@@ -242,7 +255,11 @@
       const current = optimizerSnapshot(currentWheel), before = fingerprint();
       const revelation = [0, 0, 0, 0];
       $("wo-revelations").querySelectorAll("select").forEach(select => { revelation[Number(select.dataset.quarter)] = Number(select.value); });
-      const masteryGems = allowMastery.checked ? Array.from(masteryCounts.querySelectorAll("input"), count => ({ id: Number(count.dataset.modId), count: Number(count.value) })).filter(gem => gem.count !== 0) : [];
+      const masteryGems = allowMastery.checked ? Array.from(masteryCounts.children, field => ({
+        id: Number(field.dataset.modId),
+        count: Number(field.querySelector("input").value),
+        grade: Number(field.querySelector("select").value),
+      })).filter(gem => gem.count !== 0) : [];
       const input = {
         ...current,
         budget: Number($("wo-budget").value),

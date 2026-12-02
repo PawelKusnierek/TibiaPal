@@ -39,7 +39,7 @@ test("the browser worker loads local assets lazily and runs the real native engi
   assert.ok(messages.some(message => message.id === 2 && message.progress === "Optimizing damage…"));
   await context.onmessage({ data: { id: 3, type: "solve", input: {
     vocation: "druid", budget: 1300, minVessels: 3, revelation: [0, 0, 3, 0], goals: [{ id: 28, target: 1, required: true }],
-    gemMode: "mastery", masteryGems: [{ id: 75, count: 1 }],
+    gemMode: "mastery", masteryGems: [{ id: 75, count: 1, grade: 1 }],
   } } });
   const withGems = messages.find(message => message.id === 3 && !message.progress);
   assert.equal(withGems.error, undefined);
@@ -55,5 +55,6 @@ test("the browser worker loads local assets lazily and runs the real native engi
     .map(id => ({ id, basic1: 31, basic2: 0 })));
   assert.ok(withGems.result.gems.some(gem => gem.quality === 0));
   assert.ok(withGems.result.gems.some(gem => gem.quality === 1));
-  assert.ok(withGems.result.gems.every(gem => gem.mods.every(mod => mod.grade === 3)));
+  assert.ok(withGems.result.gems.every(gem => gem.mods.every(mod => mod.grade === (mod.kind === "supreme" ? 1 : 3))));
+  assert.match(greater[0].mods.find(mod => mod.kind === "supreme").effect, /165 Twin Bursts/);
 });

@@ -20,7 +20,11 @@ function setup({ hash = "", plannerReady = true } = {}) {
     addEventListener(type, callback) { (this.events[type] ??= []).push(callback); }
     append(...children) { this.children.push(...children); }
     replaceChildren(...children) { this.children = children; if (this.tag === "select") this.value = this.options[0]?.value ?? ""; }
-    querySelectorAll(tag) { return this.children.flatMap(child => [...(child.tag === tag ? [child] : []), ...child.querySelectorAll(tag)]); }
+    querySelectorAll(selector) {
+      const tags = selector.split(",").map(tag => tag.trim());
+      return this.children.flatMap(child => [...(tags.includes(child.tag) ? [child] : []), ...child.querySelectorAll(selector)]);
+    }
+    querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
     fire(type, values = {}) { return Promise.all((this.events[type] ?? []).map(callback => callback({ preventDefault() {}, target: this, ...values }))); }
     dispatchEvent(event) { calls.push(event.type); this.fire(event.type, event); }
     click() { return this.fire("click"); }
@@ -319,31 +323,36 @@ test("an insufficient budget highlights the required minimum and raises the plan
   assert.equal(page.nodes.get("wod-limitpoints").value, "1325");
 });
 
-test("enabling Revelation Mastery sends only the entered quantities alongside the vessel minimum", async () => {
+test("Revelation Mastery sends the chosen grade and quantity for each entered gem", async () => {
   const page = setup(); await page.open();
   const { nodes, workers } = page;
   const checkbox = nodes.get("wo-allow-mastery");
   const counts = nodes.get("wo-mastery-counts").querySelectorAll("input");
+  const grades = nodes.get("wo-mastery-counts").querySelectorAll("select");
   assert.equal(checkbox.checked, false);
   assert.equal(nodes.get("wo-mastery-inventory").hidden, true);
   assert.ok(counts.every(count => count.value === "0" && count.disabled));
+  assert.ok(grades.every(grade => grade.value === "3" && grade.disabled));
+  assert.deepEqual(grades[0].options.map(option => option.textContent), ["I", "II", "III", "IV"]);
   checkbox.checked = true; await checkbox.fire("change");
   assert.equal(nodes.get("wo-mastery-inventory").hidden, false);
   assert.ok(counts.every(count => !count.disabled));
+  assert.ok(grades.every(grade => !grade.disabled));
   counts[0].value = "2";
+  grades[0].value = "0";
   counts[2].value = "1";
   nodes.get("wo-vessels").value = "3";
   const generated = nodes.get("wod-optimizer-form").fire("submit"); await flush();
   const input = workers[0].jobs.findLast(job => job.type === "solve").input;
   assert.equal(input.gemMode, "mastery");
   assert.equal(input.minVessels, 3);
-  assert.deepEqual(Array.from(input.masteryGems, gem => [gem.id, gem.count]), [[22, 2], [5, 1]]);
+  assert.deepEqual(Array.from(input.masteryGems, gem => [gem.id, gem.count, gem.grade]), [[22, 2, 0], [5, 1, 3]]);
   assert.equal(input.gemGrade, undefined);
-  workers[0].reply({ ...page.result(), gems: [{ vessel: 3, quality: 2, mods: [{ kind: "supreme", id: 5, grade: 3, name: "Revelation Mastery Gift of Life", effect: "+225 Gift of Life" }] }], grades: { "supreme:5": 3 } });
+  workers[0].reply({ ...page.result(), gems: [{ vessel: 3, quality: 2, mods: [{ kind: "supreme", id: 22, grade: 0, name: "Revelation Mastery Executioner's Throw", effect: "+150 Executioner's Throw" }] }], grades: { "supreme:22": 0 } });
   await generated;
-  assert.match(nodes.get("wo-result-gems").textContent, /Revelation Mastery Gift of Life \[IV\]/);
+  assert.match(nodes.get("wo-result-gems").textContent, /Revelation Mastery Executioner's Throw \[I\]/);
   await nodes.get("wo-apply").click();
-  assert.equal(page.current().grades["supreme:5"], 3);
+  assert.equal(page.current().grades["supreme:22"], 0);
 });
 
 test("an empty or disabled mastery inventory sends no mastery gems", async () => {
@@ -424,6 +433,7 @@ test("Apply closes the modal and reopening preserves perks, targets, vessel mini
   page.nodes.get("wo-allow-mastery").checked = true;
   await page.nodes.get("wo-allow-mastery").fire("change");
   page.nodes.get("wo-mastery-counts").querySelectorAll("input")[0].value = "1";
+  page.nodes.get("wo-mastery-counts").querySelectorAll("select")[0].value = "2";
   const generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
   page.workers[0].reply(page.result()); await generated;
   await page.nodes.get("wo-apply").click();
@@ -434,6 +444,7 @@ test("Apply closes the modal and reopening preserves perks, targets, vessel mini
   assert.equal(page.nodes.get("wo-revelations").querySelectorAll("select")[1].value, "3");
   assert.equal(page.nodes.get("wo-goals").children.length, 1);
   assert.equal(page.nodes.get("wo-mastery-counts").querySelectorAll("input")[0].value, "1");
+  assert.equal(page.nodes.get("wo-mastery-counts").querySelectorAll("select")[0].value, "2");
   assert.equal(page.nodes.get("wo-mastery-inventory").hidden, false);
   assert.equal(page.workers[0].jobs.length, 1);
 });

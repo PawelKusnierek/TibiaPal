@@ -254,7 +254,9 @@ html:has(#wo-dialog[open]) { overflow: hidden; }
 #wod-wrapper .WodOptimizer .wo-required input { width: 18px; height: 18px; margin: 0; accent-color: #6f9ae4; }
 #wod-wrapper .WodOptimizer .wo-toggle { margin-top: 12px; color: #9bb4ce; }
 #wod-wrapper #wo-mastery-inventory { margin-top: 12px; }
-#wod-wrapper .WodOptimizer .wo-mastery-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#wod-wrapper .WodOptimizer .wo-mastery-counts { grid-template-columns: minmax(0, 1fr); max-width: 18rem; }
+#wod-wrapper .WodOptimizer .wo-mastery-field { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+#wod-wrapper .WodOptimizer .wo-mastery-field > strong { grid-column: 1 / -1; color: #cbd4ff; }
 #wod-wrapper #wo-result-gems { overflow-wrap: anywhere; }
 #wod-wrapper .WodOptimizer .wo-goal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 #wod-wrapper .WodOptimizer .wo-goal-actions .wo-perk-field { display: flex; align-items: center; }
