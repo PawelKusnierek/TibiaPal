@@ -1,5 +1,5 @@
 /* Run native wheel validation and the integer solver away from the UI thread. */
-importScripts("wod-assets/skillgrid.js?v=20261130-1", "wheel-optimizer-gems.js?v=20261202-3", "wheel-optimizer-core.js?v=20261202-6");
+importScripts("wod-assets/skillgrid.js?v=20261130-1", "wheel-optimizer-gems.js?v=20261202-3", "wheel-optimizer-core.js?v=20261202-7");
 const engineReady = createModule();
 const stringsReady = fetch(new URL("../data/wheel-planner/SkillwheelStringsJsonLibrary.json?v=20261130-1", self.location.href)).then(response => {
   if (!response.ok) throw new Error("Wheel data could not be loaded. Please try again.");

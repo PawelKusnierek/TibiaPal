@@ -220,16 +220,26 @@
       ...gemChoice.assignments.flatMap(assignment => assignment.candidate.mastery?.quarter === quarter ? [[assignment.candidate.mastery.points, assignment.variable]] : []),
     ];
     const damage = catalog.gems.map((_, slot) => [1, `g${slot}`]);
+    const revelationCap = STAGES[STAGES.length - 1];
+    const overflowTerms = [];
+    let maxOverflow = 0;
     catalog.corners.forEach(corner => {
       const q = corner.quarter;
+      const progressTerms = domainTerms(q);
       const maximum = catalog.tiles.filter(tile => tile.quarter === q).reduce((sum, tile) => sum + tile.cost + tile.mastery, 0)
         + bonuses.reduce((sum, bonus) => sum + (bonus?.quarter === q ? bonus.points : 0), 0)
         + catalog.gems.reduce((sum, _, slot) => sum + Math.max(0, ...gemChoice.assignments.filter(assignment => assignment.slot === slot && assignment.candidate.mastery?.quarter === q).map(assignment => assignment.candidate.mastery.points)), 0);
+      const overflow = `excess${q}`;
+      const overflowLimit = Math.max(0, maximum - revelationCap);
+      bounds.push(`0 <= ${overflow} <= ${overflowLimit}`);
+      add([...progressTerms, [-1, overflow]], "<=", revelationCap);
+      overflowTerms.push([-1, overflow]);
+      maxOverflow += overflowLimit;
       for (let stage = 0; stage < 3; stage++) {
         binaries.push(`r${q}_${stage}`);
-        add([...domainTerms(q), [-STAGES[stage], `r${q}_${stage}`]], ">=", 0);
+        add([...progressTerms, [-STAGES[stage], `r${q}_${stage}`]], ">=", 0);
         // A stage is active exactly when the allocation reaches its threshold.
-        add([...domainTerms(q), [-maximum, `r${q}_${stage}`]], "<=", STAGES[stage] - 1);
+        add([...progressTerms, [-maximum, `r${q}_${stage}`]], "<=", STAGES[stage] - 1);
         if (stage) add([[1, `r${q}_${stage}`], [-1, `r${q}_${stage - 1}`]], "<=", 0);
         if (revelation[q] === stage + 1) add([[1, `r${q}_${stage}`]], "=", 1);
         damage.push([DAMAGE[stage + 1] - DAMAGE[stage], `r${q}_${stage}`]);
@@ -253,17 +263,19 @@
       phases.push({ name: "remaining health", terms: smallTerms("health") });
     }
     if (gemChoice.assignments.length) phases.push({ name: "gem placement", terms: gemChoice.assignments.map(assignment => [assignment.candidate.utility, assignment.variable]) });
-    // Full and empty slices contribute zero; partial slices contribute -1.
-    // One promotion point outweighs every possible partial slice combined.
+    // Break spending ties by minimizing partial slices, then progress past Stage III.
+    const consolidationWeight = maxOverflow + 1;
+    const spendingWeight = (catalog.tiles.length + 1) * consolidationWeight;
     const partialSlices = catalog.tiles.flatMap(({ id }) => [[1, `f${id}`], [-1, `a${id}`]]);
-    const spendingWithConsolidation = direction => [
-      ...spending.map(([, variable]) => [direction * (catalog.tiles.length + 1), variable]),
-      ...partialSlices,
+    const spendingWithTieBreaks = direction => [
+      ...spending.map(([, variable]) => [direction * spendingWeight, variable]),
+      ...partialSlices.map(([weight, variable]) => [weight * consolidationWeight, variable]),
+      ...overflowTerms,
     ];
-    phases.push({ name: "points used", terms: spendingWithConsolidation(1) });
+    phases.push({ name: "points used", terms: spendingWithTieBreaks(1) });
     const pointTotal = expression(spending);
     const lp = (terms, pins = [], limit = budget) => `Maximize\n obj: ${expression(terms)}\nSubject To\n${[`${pointTotal} <= ${limit}`, ...rows, ...pins].map((row, i) => ` c${i}: ${row}`).join("\n")}\nBounds\n ${bounds.join("\n ")}\nGenerals\n ${generals.join(" ")}\nBinaries\n ${binaries.join(" ")}\nEnd`;
-    return { catalog, lp, phases, expression, spendingWithConsolidation, budget, byId, bonuses, revelation, goals, gemChoice };
+    return { catalog, lp, phases, expression, spendingWithTieBreaks, budget, byId, bonuses, revelation, goals, gemChoice };
   }
   function validateAllocation(engine, strings, input, model, columns) {
     const allocation = model.catalog.tiles.map(tile => ({ ...tile, points: Math.round(columns[`p${tile.id}`]?.Primal ?? 0) }));
@@ -333,7 +345,7 @@
   function minimumWheel(engine, highs, strings, input, model, progress) {
     const fullWheelPoints = model.catalog.tiles.reduce((sum, tile) => sum + tile.cost, 0);
     progress("minimum points");
-    const solution = highs.solve(model.lp(model.spendingWithConsolidation(-1), [], fullWheelPoints), { ...solverOptions, time_limit: 20 });
+    const solution = highs.solve(model.lp(model.spendingWithTieBreaks(-1), [], fullWheelPoints), { ...solverOptions, time_limit: 20 });
     if (solution.Status === "Infeasible") return { feasible: false, reason: "No wheel can meet all your requirements with the available gems. Edit your requirements and try again." };
     if (solution.Status !== "Optimal" || !hasAllocation(solution)) return { feasible: false, reason: "Your point budget is too low. The search reached its limit before confirming the minimum required points." };
     const wheel = validateAllocation(engine, strings, input, { ...model, budget: fullWheelPoints }, solution.Columns);

@@ -233,6 +233,26 @@ test("the final tie-break consolidates leftover points while preserving earlier 
   } finally { planner.delete(); }
 });
 
+test("the final tie-break moves equivalent points toward an uncapped Revelation perk", async () => {
+  const [engine, highs] = await ready;
+  const input = {
+    vocation: "knight", code: "K1Y2BgSJl2goGBwZvBiIHByMgbyDICskACMCD__788AxCJgxli_2EAAA",
+    budget: 1000, minVessels: 5, revelation: [0, 3, 2, 0], goals: [{ id: 10, target: 1 }, { id: 12, target: 2 }],
+    gemMode: "mastery", masteryGems: [{ id: 22, count: 1 }, { id: 23, count: 1 }],
+  };
+  const { phases } = core.buildModel(engine, strings, input);
+  const score = columns => phases.at(-1).terms.reduce((total, [weight, variable]) => total + weight * (columns[variable] ?? 0), 0);
+  assert.ok(score({ p2: 50, a2: 1 }) > score({ p11: 50, a11: 1, excess1: 50 }));
+
+  const result = core.solve(engine, highs, strings, input);
+  assert.equal(result.optimal, true);
+  assert.equal(result.spent, 1000);
+  assert.equal(result.damageHealing, 34);
+  assert.equal(result.dedication.find(perk => perk.name === "Hit Points").value, 4050);
+  assert.equal(result.domains.find(domain => domain.name === "Gift of Life").progress, 100);
+  assert.equal(result.domains.find(domain => domain.name === "Executioner's Throw").progress, 1000);
+});
+
 test("spare points unlock skill boosts after maximizing total damage and healing", async () => {
   const [engine, highs] = await ready;
   const code = "K1Y2BISZl2gkGSwZsBCIyMgIQ3mIQIgIH8___yDEAkBmaI_YcBAA";
@@ -246,7 +266,7 @@ test("spare points unlock skill boosts after maximizing total damage and healing
   assert.equal(result.damageHealing, 33);
   assert.equal(result.domains.find(domain => domain.name === "Executioner's Throw").stage, 3);
   assert.equal(result.domains.find(domain => domain.name === "Combat Mastery").stage, 1);
-  assert.equal(result.domains.find(domain => domain.name === "Avatar of Steel").stage, 1);
+  assert.deepEqual(result.domains.filter(domain => domain.target === 0).map(domain => domain.stage).sort((a, b) => a - b), [0, 1]);
   const planner = new engine.SkillwheelPlanner(engine.EActiveVocation.Knight);
   try {
     planner.updateByCode(code);

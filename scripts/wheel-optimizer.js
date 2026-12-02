@@ -35,7 +35,7 @@
     }
     function requestSolve(input) {
       if (!worker) {
-        worker = new Worker("/scripts/wheel-optimizer-worker.js?v=20261202-8");
+        worker = new Worker("/scripts/wheel-optimizer-worker.js?v=20261202-9");
         worker.onmessage = event => {
           const message = event.data, pending = requests.get(message.id);
           if (!pending) return;
