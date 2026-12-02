@@ -354,33 +354,36 @@
     const solution = highs.solve(model.lp(model.spendingWithTieBreaks(-1), [], fullWheelPoints), { ...solverOptions, time_limit: 20 });
     if (solution.Status === "Infeasible") return { feasible: false, reason: "No wheel can meet all your requirements with the available gems. Edit your requirements and try again." };
     if (solution.Status !== "Optimal" || !hasAllocation(solution)) return { feasible: false, reason: "Your point budget is too low. The search reached its limit before confirming the minimum required points." };
-    const wheel = validateAllocation(engine, strings, input, { ...model, budget: fullWheelPoints }, solution.Columns);
-    return { ...wheel, feasible: true, optimal: true, budget: wheel.spent, requestedBudget: model.budget };
+    const budget = model.catalog.tiles.reduce((sum, { id }) => sum + Math.round(solution.Columns[`p${id}`].Primal), 0);
+    const minimumModel = { ...model, budget };
+    const { columns, optimal } = optimize(highs, minimumModel, progress, solution.Columns);
+    return { feasible: true, optimal, ...validateAllocation(engine, strings, input, minimumModel, columns), requestedBudget: model.budget };
   }
-  function solve(engine, highs, strings, input, progress = () => {}) {
-    const model = buildModel(engine, strings, input);
+  function optimize(highs, model, progress, columns = null) {
     const pins = [];
-    let columns = null, optimal = true;
     const deadline = Date.now() + 20000;
     for (const phase of model.phases) {
       const remaining = (deadline - Date.now()) / 1000;
-      if (remaining <= 0) { optimal = false; break; }
+      if (remaining <= 0) return { columns, optimal: false };
       progress(phase.name);
-      const solution = highs.solve(model.lp(phase.terms, pins), { ...solverOptions, time_limit: remaining });
-      if (solution.Status === "Infeasible") {
-        if (columns) { optimal = false; break; }
-        return minimumWheel(engine, highs, strings, input, model, progress);
-      }
-      if (!hasAllocation(solution)) {
-        if (columns) { optimal = false; break; }
-        return { feasible: false, reason: "No valid build was found before the search limit. Try fewer requirements or a higher point budget." };
+      const solution = highs.solve(model.lp(phase.terms, pins, model.budget), { ...solverOptions, time_limit: remaining });
+      if (solution.Status === "Infeasible" || !hasAllocation(solution)) {
+        return { columns, optimal: false, infeasible: solution.Status === "Infeasible" };
       }
       columns = solution.Columns;
-      if (solution.Status !== "Optimal") { optimal = false; break; }
+      if (solution.Status !== "Optimal") return { columns, optimal: false };
       const achieved = phase.terms.reduce((sum, [coefficient, name]) => sum + coefficient * (columns[name]?.Primal ?? 0), 0);
       pins.push(`${expression(phase.terms)} >= ${achieved - 0.000001}`);
     }
-    if (!columns) throw new Error("No allocation was returned by the solver.");
+    return { columns, optimal: true };
+  }
+  function solve(engine, highs, strings, input, progress = () => {}) {
+    const model = buildModel(engine, strings, input);
+    const { columns, optimal, infeasible } = optimize(highs, model, progress);
+    if (!columns) {
+      if (infeasible) return minimumWheel(engine, highs, strings, input, model, progress);
+      return { feasible: false, reason: "No valid build was found before the search limit. Try fewer requirements or a higher point budget." };
+    }
     return { feasible: true, optimal, ...validateAllocation(engine, strings, input, model, columns) };
   }
   return { inspect, buildModel, solve, validateAllocation, masteryBonuses };

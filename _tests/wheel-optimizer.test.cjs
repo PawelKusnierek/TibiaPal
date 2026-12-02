@@ -114,6 +114,24 @@ test("an unaffordable required perk returns a minimum-point wheel without modify
   } finally { planner.delete(); }
 });
 
+test("the minimum-point sorcerer wheel prefers two Magic Levels over a full Life Leech slice", async () => {
+  const [engine, highs] = await ready;
+  const result = core.solve(engine, highs, strings, {
+    vocation: "sorcerer", code: "S1JYlBDQAwDALPST30Vw3YqKZpmquObUCOEACWLTWtxCWSO_4BO2aCsWIecSqoAw",
+    budget: 1849, minVessels: 8, revelation: [2, 3, 2, 2],
+    goals: [{ id: 23, target: 1 }, { id: 25, target: 2 }, { id: 36, target: 2 }],
+    grades: { "basic:31": 3, "basic:0": 3, "supreme:57": 3 },
+    gemMode: "mastery", masteryGems: [{ id: 57, count: 2, grade: 3 }],
+  });
+  assert.equal(result.optimal, true);
+  assert.equal(result.requestedBudget, 1849);
+  assert.equal(result.budget, 1850);
+  assert.equal(result.spent, 1850);
+  assert.equal(result.damageHealing, 55);
+  assert.equal(result.perks.find(perk => perk.name === "Magic Skill Boost")?.count, 2);
+  assert.equal(result.code, "S1HYlBDQAwCAPPxl544IeG2pgmNM0Va2gvlzQF6NNIl6tEmNzhw4UXM8E4MWtMBfUB");
+});
+
 test("mastery bonuses use the configured grade and preserve gems in generated codes", async () => {
   const [engine, highs] = await ready;
   const planner = new engine.SkillwheelPlanner(engine.EActiveVocation.Knight);
@@ -307,6 +325,22 @@ test("an unproven minimum is reported as a search limit", async () => {
   assert.equal(call, 2);
   assert.equal(result.feasible, false);
   assert.match(result.reason, /before confirming the minimum/);
+});
+
+test("a proven minimum wheel remains usable when further optimization times out without an allocation", async () => {
+  const [engine, highs] = await ready;
+  const input = { vocation: "knight", budget: 1, goals: [{ id: 10, target: 1 }] };
+  let call = 0;
+  const result = core.solve(engine, { solve(lp, options) {
+    return ++call === 3 ? { Status: "Time limit reached" } : highs.solve(lp, options);
+  } }, strings, input);
+  assert.equal(call, 3);
+  assert.equal(result.feasible, true);
+  assert.equal(result.optimal, false);
+  assert.equal(result.requestedBudget, 1);
+  assert.equal(result.budget, 50);
+  assert.equal(result.spent, 50);
+  assert.equal(result.perks.find(perk => perk.id === 10)?.count, 1);
 });
 
 test("zero and excess promotion-point budgets remain valid", async () => {
