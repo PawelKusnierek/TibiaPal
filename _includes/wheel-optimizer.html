@@ -1,0 +1,81 @@
+<div class="WodOptimizer" id="wod-optimizer">
+  <button type="button" class="wo-launch" id="wo-open" aria-haspopup="dialog" aria-controls="wo-dialog"><span class="wo-launch-icon" aria-hidden="true">✦</span><span id="wo-open-label">Optimize wheel</span></button>
+  <dialog class="wo-dialog" id="wo-dialog" aria-labelledby="wo-title" aria-describedby="wo-subtitle">
+  <header class="wo-header">
+    <div><h2 id="wo-title">Optimize a wheel</h2><p id="wo-subtitle">Your points. Your priorities. Your build.</p></div>
+    <button type="button" id="wo-close" aria-label="Close optimizer" autofocus>×</button>
+  </header>
+  <div class="wo-body" id="wo-body">
+  <form id="wod-optimizer-form">
+    <p class="wo-intro">Your selected perks come first. The main goal uses the remaining points. Enable gems to let the optimizer choose and socket them for your targets.</p>
+    <div class="wo-fields">
+      <label>Promotion points<input id="wo-budget" type="number" min="0" max="9999" step="1" value="1000" required></label>
+      <label>Main goal<select id="wo-objective">
+        <option value="damage">Damage &amp; healing bonus</option>
+        <option value="health">Hit points</option>
+        <option value="mana">Mana</option>
+        <option value="capacity">Capacity</option>
+        <option value="mitigation">Mitigation</option>
+      </select></label>
+      <label>Minimum gem vessels<select id="wo-vessels">
+        <option value="0">No minimum</option><option value="1">1 vessel</option><option value="2">2 vessels</option><option value="3">3 vessels</option><option value="4">4 vessels</option><option value="5">5 vessels</option><option value="6">6 vessels</option><option value="7">7 vessels</option><option value="8">8 vessels</option>
+      </select></label>
+    </div>
+    <fieldset>
+      <legend>Gems</legend>
+      <label class="wo-required"><input type="checkbox" id="wo-use-gems">Use gems</label>
+      <div id="wo-gem-controls" hidden>
+        <div class="wo-fields wo-gem-settings">
+          <label>Available gems<select id="wo-gem-mode"><option value="all">Use all gems</option><option value="selected">Only my selected gems</option><option value="current">Keep gems currently in planner</option></select></label>
+          <label>Generated mod grade<select id="wo-gem-grade"><option value="3">Grade IV</option><option value="2">Grade III</option><option value="1">Grade II</option><option value="0">Grade I</option></select></label>
+        </div>
+        <p class="wo-help" id="wo-gem-help"></p>
+        <div id="wo-gem-editor" hidden>
+          <div class="wo-fields">
+            <label>Gem quality<select id="wo-gem-quality"><option value="2">Greater</option><option value="1">Regular</option><option value="0">Lesser</option></select></label>
+            <label>First modifier<select id="wo-gem-basic1"></select></label>
+            <label id="wo-gem-basic2-field">Second modifier<select id="wo-gem-basic2"></select></label>
+            <label id="wo-gem-supreme-field">Special modifier<select id="wo-gem-supreme"></select></label>
+            <label>Quantity<input type="number" id="wo-gem-count" min="1" max="8" step="1" value="1"></label>
+          </div>
+          <button type="button" id="wo-gem-add">Add available gem</button>
+          <ol class="wo-goals" id="wo-gem-pool"></ol>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Revelation targets</legend>
+      <p class="wo-help">Higher requested stages are prioritized first. If a target does not fit alongside your required perks, the closest build is shown with its missing progress. Paths to required perks can still unlock other Revelation perks.</p>
+      <div class="wo-fields" id="wo-revelations"></div>
+      <label class="wo-required wo-allow-other"><input type="checkbox" id="wo-allow-other">Pursue other Revelation perks after my selected targets</label>
+    </fieldset>
+    <fieldset>
+      <legend>Perks &amp; priorities</legend>
+      <p class="wo-help">Required perks must fit. Revelation targets come next, then other selected perks from top to bottom, followed by your main goal.</p>
+      <div class="wo-add"><label class="wo-sr-only" for="wo-perk">Perk to add</label><select id="wo-perk" disabled><option>Loading perks…</option></select><button type="button" id="wo-add" disabled>Add perk</button></div>
+      <ol class="wo-goals" id="wo-goals"></ol>
+    </fieldset>
+  </form>
+    <div class="wo-generating" id="wo-generating" hidden>
+      <div class="wo-energy-wheel" aria-hidden="true"><span>✦</span></div>
+      <div class="wo-generating-copy"><strong>Forging your wheel</strong><p id="wo-phase">Exploring paths to your priorities…</p><div class="wo-search-track" aria-hidden="true"></div><small>Comparing allocations, perk paths, and gem combinations.</small></div>
+    </div>
+  <section class="wo-result" id="wo-result" aria-labelledby="wo-result-title" hidden>
+    <h3 id="wo-result-title" tabindex="-1">Generated wheel</h3>
+    <p class="wo-help">Review your build, then apply it to the planner.</p>
+    <dl class="wo-result-metrics" id="wo-result-summary"></dl>
+    <div class="wo-result-grid">
+      <section class="wo-result-card" aria-labelledby="wo-bonuses-title"><h4 id="wo-bonuses-title">Wheel &amp; gem bonuses</h4><dl class="wo-stats" id="wo-result-stats"></dl></section>
+      <section class="wo-result-card" aria-labelledby="wo-domains-title"><h4 id="wo-domains-title">Revelation perks</h4><ul id="wo-result-domains"></ul></section>
+    </div>
+    <details><summary>Unlocked perks</summary><ul id="wo-result-perks"></ul></details>
+    <details><summary>Socketed gems</summary><ul id="wo-result-gems"></ul></details>
+  </section>
+  </div>
+  <footer class="wo-footer">
+    <p id="wo-status" role="status" aria-live="polite"></p>
+    <div class="wo-actions" id="wo-config-actions"><button type="submit" form="wod-optimizer-form" id="wo-generate" disabled>Generate wheel</button><button type="button" id="wo-cancel" hidden>Cancel</button><button type="button" id="wo-review" hidden>View result</button></div>
+    <div class="wo-actions wo-result-actions" id="wo-result-actions" hidden><button type="button" id="wo-edit">Edit requirements</button><button type="button" id="wo-apply">Apply to planner</button></div>
+  </footer>
+  </dialog>
+</div>

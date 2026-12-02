@@ -93,6 +93,14 @@
 
   wrapWheelEngine();
 
+  // Read-only snapshot for standalone tools, including embedded planners whose
+  // grade preferences deliberately do not travel through the address bar.
+  window.tibiapalWheelSnapshot = () => ({
+    code: document.querySelector("#wod-code")?.textContent?.trim() ?? "",
+    vocation: vocation(),
+    grades: { ...gemGrades },
+  });
+
   function cleanName(value) {
     return String(value ?? "").split("|")[0].replace(/^Aug\.\s*/i, "Augmented ").trim();
   }
