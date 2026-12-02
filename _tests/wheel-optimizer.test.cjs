@@ -216,8 +216,8 @@ test("the final tie-break consolidates leftover points while preserving earlier 
     budget: 1000, minVessels: 5, revelation: [0, 3, 0, 0], goals: [{ id: 10, target: 1 }, { id: 12, target: 2 }],
     gemMode: "mastery", masteryGems: [{ id: 22, count: 1 }],
   };
-  const { phases } = core.buildModel(engine, strings, input);
-  const score = columns => phases.at(-1).terms.reduce((total, [weight, variable]) => total + weight * (columns[variable] ?? 0), 0);
+  const { spendingWithTieBreaks } = core.buildModel(engine, strings, input);
+  const score = columns => spendingWithTieBreaks(1).reduce((total, [weight, variable]) => total + weight * (columns[variable] ?? 0), 0);
   assert.ok(score({ p2: 50, a2: 1 }) > score({ p2: 49, a2: 1, p11: 1, a11: 1 }));
   const result = core.solve(engine, highs, strings, input);
   assert.equal(result.optimal, true);
@@ -240,8 +240,8 @@ test("the final tie-break moves equivalent points toward an uncapped Revelation 
     budget: 1000, minVessels: 5, revelation: [0, 3, 2, 0], goals: [{ id: 10, target: 1 }, { id: 12, target: 2 }],
     gemMode: "mastery", masteryGems: [{ id: 22, count: 1 }, { id: 23, count: 1 }],
   };
-  const { phases } = core.buildModel(engine, strings, input);
-  const score = columns => phases.at(-1).terms.reduce((total, [weight, variable]) => total + weight * (columns[variable] ?? 0), 0);
+  const { spendingWithTieBreaks } = core.buildModel(engine, strings, input);
+  const score = columns => spendingWithTieBreaks(1).reduce((total, [weight, variable]) => total + weight * (columns[variable] ?? 0), 0);
   assert.ok(score({ p2: 50, a2: 1 }) > score({ p11: 50, a11: 1, excess1: 50 }));
 
   const result = core.solve(engine, highs, strings, input);
@@ -251,6 +251,26 @@ test("the final tie-break moves equivalent points toward an uncapped Revelation 
   assert.equal(result.dedication.find(perk => perk.name === "Hit Points").value, 4050);
   assert.equal(result.domains.find(domain => domain.name === "Gift of Life").progress, 100);
   assert.equal(result.domains.find(domain => domain.name === "Executioner's Throw").progress, 1000);
+});
+
+test("the 730-point paladin wheel puts the spare Avatar points into mitigation", async () => {
+  const [engine, highs] = await ready;
+  const result = core.solve(engine, highs, strings, {
+    vocation: "paladin", code: "P1O8EAAtPAZIq3EZhmAFOs3mC2JAOD_P__8gxApP4fFQAA",
+    budget: 730, minVessels: 3, revelation: [2, 0, 0, 1],
+    goals: [{ id: 17, target: 1 }, { id: 19, target: 1 }],
+    gemMode: "mastery", masteryGems: [{ id: 39, count: 1, grade: 3 }],
+  });
+  assert.equal(result.optimal, true);
+  assert.equal(result.spent, 730);
+  assert.equal(result.domains.find(domain => domain.name === "Avatar of Light").progress, 500);
+  const planner = new engine.SkillwheelPlanner(engine.EActiveVocation.Paladin);
+  try {
+    planner.updateByCode(result.code);
+    const tiles = read(planner.getSkillParameters());
+    assert.equal(tiles.find(tile => tile.id.value === 22).currentSkillPoints, 25);
+    assert.equal(tiles.find(tile => tile.id.value === 33).currentSkillPoints, 0);
+  } finally { planner.delete(); }
 });
 
 test("spare points unlock skill boosts after maximizing total damage and healing", async () => {

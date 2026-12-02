@@ -249,13 +249,14 @@
       const terms = catalog.tiles.filter(tile => tile.perk === goal.id).map(tile => [1, `f${tile.id}`]);
       add(terms, ">=", goal.target);
     });
-    const smallTerms = goal => [...catalog.tiles.map(tile => {
+    const sliceTerms = goal => catalog.tiles.map(tile => {
       const rate = goal === "health" ? ([0, 2].includes(tile.small) ? tile.primary : 0)
         : goal === "mana" ? (tile.small === 1 ? tile.primary : tile.small === 2 ? tile.secondary : 0)
         : goal === "capacity" ? (tile.small === 3 ? tile.primary : 0)
         : (tile.small === 4 ? tile.primary : 0);
       return [rate, `p${tile.id}`];
-    }), ...gemStatsTerms(goal)];
+    });
+    const smallTerms = goal => [...sliceTerms(goal), ...gemStatsTerms(goal)];
     const phases = [{ name: objective, terms: objective === "damage" ? damage : smallTerms(objective) }];
     if (objective === "damage") {
       const skillBoosts = catalog.tiles.filter(tile => tile.category === engine.EMediumPerkCategory.SkillBonus.value);
@@ -273,6 +274,11 @@
       ...overflowTerms,
     ];
     phases.push({ name: "points used", terms: spendingWithTieBreaks(1) });
+    if (objective === "damage") {
+      for (const goal of ["mitigation", "mana", "capacity"]) {
+        phases.push({ name: goal, terms: sliceTerms(goal) });
+      }
+    }
     const pointTotal = expression(spending);
     const lp = (terms, pins = [], limit = budget) => `Maximize\n obj: ${expression(terms)}\nSubject To\n${[`${pointTotal} <= ${limit}`, ...rows, ...pins].map((row, i) => ` c${i}: ${row}`).join("\n")}\nBounds\n ${bounds.join("\n ")}\nGenerals\n ${generals.join(" ")}\nBinaries\n ${binaries.join(" ")}\nEnd`;
     return { catalog, lp, phases, expression, spendingWithTieBreaks, budget, byId, bonuses, revelation, goals, gemChoice };
