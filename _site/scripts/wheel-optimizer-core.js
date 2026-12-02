@@ -156,7 +156,6 @@
     });
     const objective = input.objective ?? "damage";
     if (!["damage", "health", "mana", "capacity", "mitigation"].includes(objective)) throw new Error("Choose a supported optimization goal.");
-    const focused = input.allowOtherRevelations !== true && (revelation.some(stage => stage > 0) || goals.length > 0);
     const rows = [], bounds = [], binaries = [], generals = [];
     const add = (terms, sign, rhs) => rows.push(`${expression(terms)} ${sign} ${rhs}`);
     const byId = new Map(catalog.tiles.map(tile => [tile.id, tile]));
@@ -189,7 +188,6 @@
       add(flow, "=", 0);
     });
     const spending = catalog.tiles.map(tile => [1, `p${tile.id}`]);
-    add(spending, "<=", budget);
     const vesselTerms = catalog.tiles.filter(tile => tile.category === catalog.vesselCategory).map(tile => [1, `f${tile.id}`]);
     add(vesselTerms, ">=", minVessels);
     for (let slot = 0; slot < 8; slot++) {
@@ -206,7 +204,8 @@
         binaries.push(variable);
         gemChoice.assignments.push({ variable, slot, candidate });
       });
-      if (compatible.length) add([...compatible.map(gem => [1, `j${slot}_${gem.index}`]), [-1, `g${slot}`]], gemChoice.mode === "all" ? "=" : "<=", 0);
+      const fillUnlocked = gemChoice.mode === "all" || (gemChoice.mode === "mastery" && vessel.quality < 2);
+      if (compatible.length) add([...compatible.map(gem => [1, `j${slot}_${gem.index}`]), [-1, `g${slot}`]], fillUnlocked ? "=" : "<=", 0);
     });
     gemChoice.candidates.forEach(candidate => add(gemChoice.assignments.filter(assignment => assignment.candidate.index === candidate.index).map(assignment => [1, assignment.variable]), "<=", candidate.count));
     const bonuses = gemChoice.fixed.map(gem => gemTools.mastery(catalog.gemOptions, gem, gemChoice.grades));
@@ -221,7 +220,6 @@
       ...gemChoice.assignments.flatMap(assignment => assignment.candidate.mastery?.quarter === quarter ? [[assignment.candidate.mastery.points, assignment.variable]] : []),
     ];
     const damage = catalog.gems.map((_, slot) => [1, `g${slot}`]);
-    const revelationPhases = [], unselected = [];
     catalog.corners.forEach(corner => {
       const q = corner.quarter;
       const maximum = catalog.tiles.filter(tile => tile.quarter === q).reduce((sum, tile) => sum + tile.cost + tile.mastery, 0)
@@ -230,31 +228,16 @@
       for (let stage = 0; stage < 3; stage++) {
         binaries.push(`r${q}_${stage}`);
         add([...domainTerms(q), [-STAGES[stage], `r${q}_${stage}`]], ">=", 0);
-        // Stages must reflect the actual allocation, including when minimizing
-        // unselected perks rather than rewarding every possible Revelation.
+        // A stage is active exactly when the allocation reaches its threshold.
         add([...domainTerms(q), [-maximum, `r${q}_${stage}`]], "<=", STAGES[stage] - 1);
         if (stage) add([[1, `r${q}_${stage}`], [-1, `r${q}_${stage - 1}`]], "<=", 0);
-        if (!focused || revelation[q]) damage.push([DAMAGE[stage + 1] - DAMAGE[stage], `r${q}_${stage}`]);
-        if (!revelation[q]) unselected.push([-1, `r${q}_${stage}`]);
-      }
-      if (revelation[q]) {
-        const target = STAGES[revelation[q] - 1];
-        bounds.push(`0 <= t${q} <= ${target}`);
-        add([[1, `t${q}`], ...domainTerms(q).map(([coefficient, variable]) => [-coefficient, variable])], "<=", 0);
-        revelationPhases.push({ name: `Revelation: ${corner.name}`, stage: revelation[q], quarter: q, terms: [[1, `t${q}`]] });
+        if (revelation[q] === stage + 1) add([[1, `r${q}_${stage}`]], "=", 1);
+        damage.push([DAMAGE[stage + 1] - DAMAGE[stage], `r${q}_${stage}`]);
       }
     });
-    // Required conviction perks stay hard constraints. Selected Revelation
-    // targets come first; unaffordable targets get the closest valid progress.
-    const phases = revelationPhases.sort((a, b) => b.stage - a.stage || a.quarter - b.quarter);
-    goals.forEach((goal, index) => {
-      const terms = catalog.tiles.filter(tile => tile.perk === goal.id && catalog.perks.some(perk => perk.id === tile.perk)).map(tile => [1, `f${tile.id}`]);
-      if (goal.required !== false) add(terms, ">=", goal.target);
-      else {
-        bounds.push(`0 <= o${index} <= ${goal.target}`);
-        add([[1, `o${index}`], ...terms.map(([n, name]) => [-n, name])], "<=", 0);
-        phases.push({ name: `perk ${goal.id}`, terms: [[1, `o${index}`]] });
-      }
+    goals.forEach(goal => {
+      const terms = catalog.tiles.filter(tile => tile.perk === goal.id).map(tile => [1, `f${tile.id}`]);
+      add(terms, ">=", goal.target);
     });
     const smallTerms = goal => [...catalog.tiles.map(tile => {
       const rate = goal === "health" ? ([0, 2].includes(tile.small) ? tile.primary : 0)
@@ -263,20 +246,33 @@
         : (tile.small === 4 ? tile.primary : 0);
       return [rate, `p${tile.id}`];
     }), ...gemStatsTerms(goal)];
-    if (focused && unselected.length) phases.push({ name: "unselected Revelation perks", terms: unselected });
-    phases.push({ name: objective, terms: objective === "damage" ? damage : smallTerms(objective) });
-    if (objective === "damage") phases.push({ name: "remaining health", terms: smallTerms("health") });
+    const phases = [{ name: objective, terms: objective === "damage" ? damage : smallTerms(objective) }];
+    if (objective === "damage") {
+      const skillBoosts = catalog.tiles.filter(tile => tile.category === engine.EMediumPerkCategory.SkillBonus.value);
+      phases.push({ name: "skill boosts", terms: skillBoosts.map(tile => [1, `f${tile.id}`]) });
+      phases.push({ name: "remaining health", terms: smallTerms("health") });
+    }
     if (gemChoice.assignments.length) phases.push({ name: "gem placement", terms: gemChoice.assignments.map(assignment => [assignment.candidate.utility, assignment.variable]) });
-    phases.push({ name: "points used", terms: spending });
-    const lp = (terms, pins = []) => `Maximize\n obj: ${expression(terms)}\nSubject To\n${[...rows, ...pins].map((row, i) => ` c${i}: ${row}`).join("\n")}\nBounds\n ${bounds.join("\n ")}\nGenerals\n ${generals.join(" ")}\nBinaries\n ${binaries.join(" ")}\nEnd`;
-    return { catalog, lp, phases, expression, budget, byId, bonuses, revelation, goals, focused, gemChoice };
+    // Full and empty slices contribute zero; partial slices contribute -1.
+    // One promotion point outweighs every possible partial slice combined.
+    const partialSlices = catalog.tiles.flatMap(({ id }) => [[1, `f${id}`], [-1, `a${id}`]]);
+    const spendingWithConsolidation = direction => [
+      ...spending.map(([, variable]) => [direction * (catalog.tiles.length + 1), variable]),
+      ...partialSlices,
+    ];
+    phases.push({ name: "points used", terms: spendingWithConsolidation(1) });
+    const pointTotal = expression(spending);
+    const lp = (terms, pins = [], limit = budget) => `Maximize\n obj: ${expression(terms)}\nSubject To\n${[`${pointTotal} <= ${limit}`, ...rows, ...pins].map((row, i) => ` c${i}: ${row}`).join("\n")}\nBounds\n ${bounds.join("\n ")}\nGenerals\n ${generals.join(" ")}\nBinaries\n ${binaries.join(" ")}\nEnd`;
+    return { catalog, lp, phases, expression, spendingWithConsolidation, budget, byId, bonuses, revelation, goals, gemChoice };
   }
   function validateAllocation(engine, strings, input, model, columns) {
     const allocation = model.catalog.tiles.map(tile => ({ ...tile, points: Math.round(columns[`p${tile.id}`]?.Primal ?? 0) }));
     if (allocation.some(tile => tile.points < 0 || tile.points > tile.cost) || allocation.reduce((sum, tile) => sum + tile.points, 0) > model.budget) throw new Error("The solver returned an invalid point allocation.");
+    const filled = allocation.filter(tile => tile.points === tile.cost);
+    const vesselCount = filled.filter(tile => tile.category === model.catalog.vesselCategory).length;
     const planner = createPlanner(engine, input.vocation);
     try {
-      const chosen = gemTools.assigned(model.gemChoice, columns);
+      const chosen = gemTools.assigned(model.gemChoice, columns, vesselCount);
       chosen.gems.forEach(gem => {
         if (gem.basic1 >= 0) planner.onModChange(1, gem.basic1, gem.id);
         if (gem.quality >= 1 && gem.basic2 >= 0) planner.onModChange(2, gem.basic2, gem.id);
@@ -290,8 +286,6 @@
       }
       const actual = read(planner.getSkillParameters());
       if (actual.some(tile => tile.currentSkillPoints !== allocation.find(wanted => wanted.id === tile.id.value).points)) throw new Error("The native planner rejected part of the generated wheel.");
-      const filled = allocation.filter(tile => tile.points === tile.cost);
-      const vesselCount = filled.filter(tile => tile.category === model.catalog.vesselCategory).length;
       const nativeGems = vessels(planner);
       chosen.gems.forEach(gem => {
         const native = nativeGems[gem.id];
@@ -307,11 +301,13 @@
         const progress = allocation.filter(tile => tile.quarter === corner.quarter).reduce((total, tile) => total + tile.points + (tile.points === tile.cost ? tile.mastery : 0), 0)
           + gemBonuses.reduce((total, bonus, slot) => total + (slot < vesselCount && bonus?.quarter === corner.quarter ? bonus.points : 0), 0);
         const stage = STAGES.filter(threshold => progress >= threshold).length;
-        return { name: corner.name, stage, progress, target: model.revelation[corner.quarter], targetProgress: STAGES[model.revelation[corner.quarter] - 1] ?? 0 };
+        const target = model.revelation[corner.quarter];
+        if (stage < target) throw new Error(`The required Revelation stage for ${corner.name} was not reached.`);
+        return { name: corner.name, stage, progress, target };
       });
       const perks = model.catalog.perks.map(perk => ({ ...perk, count: filled.filter(tile => tile.perk === perk.id).length })).filter(perk => perk.count);
       model.goals.forEach(goal => {
-        if (goal.required !== false && (perks.find(perk => perk.id === goal.id)?.count ?? 0) < goal.target) throw new Error("A required perk was not reached.");
+        if ((perks.find(perk => perk.id === goal.id)?.count ?? 0) < goal.target) throw new Error("A required perk was not reached.");
       });
       if (vesselCount < Number(input.minVessels ?? 0)) throw new Error("The required gem vessels were not unlocked.");
       const dedication = read(planner.getSmallPerksSummary());
@@ -319,15 +315,29 @@
         const predicted = allocation.reduce((sum, tile) => sum + tile.points * (tile.small === perk.id || (tile.small === 2 && perk.id === 0) ? tile.primary : tile.small === 2 && perk.id === 1 ? tile.secondary : 0), 0);
         if (Math.floor(predicted + 0.000001) !== perk.value) throw new Error("The native dedication bonuses did not match the generated allocation.");
       });
+      // Native wheel codes omit unfinished gems. Apply their basic modifiers separately.
+      const pendingGems = chosen.gems.slice(0, vesselCount)
+        .filter(gem => gem.quality === 2 && !gem.hasGem && gem.basic1 >= 0 && gem.basic2 >= 0)
+        .map(({ id, basic1, basic2 }) => ({ id, basic1, basic2 }));
       return {
         code: planner.getCode(), vocation: input.vocation, grades: chosen.grades, budget: model.budget,
         spent: planner.getSpentSkillPoints(), vesselCount, domains, perks,
-        gemMode: model.gemChoice.mode, gems: gemTools.describe(model.catalog.gemOptions, chosen.gems, chosen.grades, vesselCount),
-        targetsMet: domains.every(domain => domain.stage >= domain.target), focused: model.focused,
+        gemMode: model.gemChoice.mode, gems: gemTools.describe(model.catalog.gemOptions, chosen.gems, chosen.grades, vesselCount), pendingGems,
         damageHealing: domains.reduce((sum, domain) => sum + DAMAGE[domain.stage], vesselCount),
         dedication: dedication.map(perk => ({ name: clean(strings.SmallPerkInfos[perk.id]?.Name), value: perk.value + gemStats[{ 0: "health", 1: "mana", 3: "capacity", 4: "mitigation" }[perk.id]], baseValue: perk.value, format: strings.SmallPerkInfos[perk.id]?.FormatType })),
       };
     } finally { planner.delete(); }
+  }
+  const solverOptions = { output_flag: false, mip_rel_gap: 0, random_seed: 0 };
+  const hasAllocation = solution => solution.Columns && Object.values(solution.Columns).every(column => Number.isFinite(column.Primal));
+  function minimumWheel(engine, highs, strings, input, model, progress) {
+    const fullWheelPoints = model.catalog.tiles.reduce((sum, tile) => sum + tile.cost, 0);
+    progress("minimum points");
+    const solution = highs.solve(model.lp(model.spendingWithConsolidation(-1), [], fullWheelPoints), { ...solverOptions, time_limit: 20 });
+    if (solution.Status === "Infeasible") return { feasible: false, reason: "No wheel can meet all your requirements with the available gems. Edit your requirements and try again." };
+    if (solution.Status !== "Optimal" || !hasAllocation(solution)) return { feasible: false, reason: "Your point budget is too low. The search reached its limit before confirming the minimum required points." };
+    const wheel = validateAllocation(engine, strings, input, { ...model, budget: fullWheelPoints }, solution.Columns);
+    return { ...wheel, feasible: true, optimal: true, budget: wheel.spent, requestedBudget: model.budget };
   }
   function solve(engine, highs, strings, input, progress = () => {}) {
     const model = buildModel(engine, strings, input);
@@ -338,12 +348,12 @@
       const remaining = (deadline - Date.now()) / 1000;
       if (remaining <= 0) { optimal = false; break; }
       progress(phase.name);
-      const solution = highs.solve(model.lp(phase.terms, pins), { output_flag: false, time_limit: remaining, mip_rel_gap: 0, random_seed: 0 });
+      const solution = highs.solve(model.lp(phase.terms, pins), { ...solverOptions, time_limit: remaining });
       if (solution.Status === "Infeasible") {
         if (columns) { optimal = false; break; }
-        return { feasible: false, reason: "The required perks and gem vessels do not fit within this point budget. Increase the budget or relax a requirement." };
+        return minimumWheel(engine, highs, strings, input, model, progress);
       }
-      if (!solution.Columns || !Object.values(solution.Columns).every(column => Number.isFinite(column.Primal))) {
+      if (!hasAllocation(solution)) {
         if (columns) { optimal = false; break; }
         return { feasible: false, reason: "No valid build was found before the search limit. Try fewer requirements or a higher point budget." };
       }

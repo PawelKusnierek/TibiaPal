@@ -16,6 +16,7 @@
   let publishTimer = null;
   let refreshTimer = null;
   let wheelModule = null;
+  let activePlanner = null;
   let parentRequestedBuild = false;
   const plannerReady = new Promise((resolve) => {
     window.addEventListener("tibiapal:wheel-ready", resolve, { once: true });
@@ -55,6 +56,7 @@
       const prototype = module.SkillwheelPlanner?.prototype;
       wrapEngineMethod(prototype, "getVesselParameters", function (original, args) {
         const result = original.apply(this, args);
+        activePlanner = this;
         window.__tibiapalWheelVessels = listOf(result).map((vessel) => ({
           isUnlocked: vessel.isUnlocked, hasGem: vessel.hasGem, vesselLevel: vessel.vesselLevel,
           keyBasicMod1: vessel.keyBasicMod1, keyBasicMod2: vessel.keyBasicMod2, keySupremeMod: vessel.keySupremeMod,
@@ -558,6 +560,21 @@
   window.addEventListener("tibiapal:wheel-grades", (event) => {
     gemGrades = sanitizedGrades(event.detail);
     gradesHydrated = true;
+    scheduleRefresh();
+  });
+
+  window.addEventListener("tibiapal:wheel-prefill-gems", (event) => {
+    const planner = activePlanner;
+    if (!planner || planner.isDeleted?.() || !Array.isArray(event.detail)) return;
+    const vessels = window.__tibiapalWheelVessels;
+    for (const { id, basic1, basic2 } of event.detail) {
+      const vessel = vessels[id];
+      if (!vessel?.isUnlocked || vessel.vesselLevel !== 2 || vessel.hasGem) continue;
+      if (vessel.keySupremeMod >= 0) planner.onModChange(3, -1, id);
+      planner.onModChange(1, basic1, id);
+      planner.onModChange(2, basic2, id);
+    }
+    refreshPlanner();
     scheduleRefresh();
   });
 

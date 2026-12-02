@@ -6,9 +6,21 @@ const vm = require("node:vm");
 const core = require("../scripts/wheel-optimizer-core.js");
 const loadHighs = require("../scripts/optimizer-assets/highs.js");
 const strings = require("../data/wheel-planner/SkillwheelStringsJsonLibrary.json");
+const catalogs = require("../_data/wheel_optimizer.json");
 vm.runInThisContext(fs.readFileSync(path.join(__dirname, "../scripts/wod-assets/skillgrid.js"), "utf8"));
 const ready = Promise.all([createModule(), loadHighs()]);
 const read = vector => { try { return Array.from({ length: vector.size() }, (_, i) => vector.get(i)); } finally { vector.delete(); } };
+
+test("the preloaded selectors match the native wheel catalog for all vocations", async () => {
+  const [engine] = await ready;
+  for (const vocation of ["knight", "paladin", "sorcerer", "druid", "monk"]) {
+    const { perks, corners, gemOptions } = core.inspect(engine, strings, vocation);
+    assert.deepEqual(catalogs[vocation].perks, perks.filter(perk => !/\bSkill Boost$|^(?:Mana|Life) Leech$/i.test(perk.name)), vocation);
+    assert.deepEqual(catalogs[vocation].corners, corners.map(({ quarter, name }) => ({
+      quarter, name, masteryGem: gemOptions.supreme.find(mod => mod.mastery?.quarter === quarter).id,
+    })), vocation);
+  }
+});
 
 for (const vocation of ["knight", "paladin", "sorcerer", "druid", "monk"]) {
   test(`${vocation}: exact partial-point optimization produces an official native code`, async () => {
@@ -74,7 +86,7 @@ test("the connectivity model matches native adjacent-slice unlocks, including qu
 
 test("required augmentation unlocks and minimum vessels survive native decoding", async () => {
   const [engine, highs] = await ready;
-  const result = core.solve(engine, highs, strings, { vocation: "knight", budget: 700, objective: "health", minVessels: 2, goals: [{ id: 10, target: 2, required: true }] });
+  const result = core.solve(engine, highs, strings, { vocation: "knight", budget: 700, objective: "health", minVessels: 2, goals: [{ id: 10, target: 2 }] });
   assert.equal(result.feasible, true);
   assert.ok(result.spent <= 700);
   assert.ok(result.vesselCount >= 2);
@@ -86,15 +98,18 @@ test("required augmentation unlocks and minimum vessels survive native decoding"
   } finally { planner.delete(); }
 });
 
-test("impossible required perks return an explanation without modifying the source wheel", async () => {
+test("an unaffordable required perk returns a minimum-point wheel without modifying the source wheel", async () => {
   const [engine, highs] = await ready;
   const planner = new engine.SkillwheelPlanner(engine.EActiveVocation.Knight);
   try {
     planner.fillSkill(engine.EGridTile.QTL0);
     const code = planner.getCode();
-    const result = core.solve(engine, highs, strings, { vocation: "knight", code, budget: 1, goals: [{ id: 10, target: 1, required: true }] });
-    assert.equal(result.feasible, false);
-    assert.match(result.reason, /do not fit/);
+    const result = core.solve(engine, highs, strings, { vocation: "knight", code, budget: 1, goals: [{ id: 10, target: 1 }] });
+    assert.equal(result.feasible, true);
+    assert.equal(result.requestedBudget, 1);
+    assert.equal(result.budget, 50);
+    assert.equal(result.spent, 50);
+    assert.equal(result.perks.find(perk => perk.id === 10)?.count, 1);
     assert.equal(planner.getCode(), code);
   } finally { planner.delete(); }
 });
@@ -137,7 +152,7 @@ test("Revelation requirements are enforced in the returned wheel", async () => {
   } finally { planner.delete(); }
 });
 
-test("Druid 1,300 points prioritizes Twin Bursts and Healing Link without taking Avatar", async () => {
+test("Druid 1,300 points returns the 1,325-point minimum for Twin Bursts III and Healing Link", async () => {
   const [engine, highs] = await ready;
   const result = core.solve(engine, highs, strings, {
     vocation: "druid", budget: 1300, objective: "damage", revelation: [0, 0, 3, 0],
@@ -145,48 +160,113 @@ test("Druid 1,300 points prioritizes Twin Bursts and Healing Link without taking
   });
   assert.equal(result.feasible, true);
   assert.equal(result.optimal, true);
-  assert.equal(result.targetsMet, false);
+  assert.equal(result.requestedBudget, 1300);
+  assert.equal(result.budget, 1325);
+  assert.equal(result.spent, 1325);
   assert.equal(result.perks.find(perk => perk.name === "Healing Link")?.count, 1);
   const twin = result.domains.find(domain => domain.name === "Twin Bursts");
-  assert.equal(twin.target, 3); assert.equal(twin.stage, 2);
-  assert.equal(twin.progress, 975); assert.equal(twin.targetProgress, 1000);
-  assert.equal(result.domains.find(domain => domain.name === "Avatar of Nature").stage, 0);
+  assert.equal(twin.target, 3); assert.equal(twin.stage, 3);
+  const planner = new engine.SkillwheelPlanner(engine.EActiveVocation.Druid);
+  try {
+    planner.updateByCode(result.code);
+    assert.equal(planner.getSpentSkillPoints(), 1325);
+    assert.equal(read(planner.getCornerParameters()).find(corner => corner.id.value === 2).level, 3);
+  } finally { planner.delete(); }
 });
 
-test("Druid 1,325 points reaches Twin Bursts III with Healing Link and no Avatar", async () => {
+test("Druid 1,325 points reaches Twin Bursts III with Healing Link within budget", async () => {
   const [engine, highs] = await ready;
   const result = core.solve(engine, highs, strings, {
     vocation: "druid", budget: 1325, objective: "damage", revelation: [0, 0, 3, 0],
     goals: [{ id: 28, target: 1, required: true }],
   });
   assert.equal(result.feasible, true);
-  assert.equal(result.targetsMet, true);
+  assert.equal(result.requestedBudget, undefined);
   assert.equal(result.perks.find(perk => perk.name === "Healing Link")?.count, 1);
   assert.equal(result.domains.find(domain => domain.name === "Twin Bursts").stage, 3);
-  assert.equal(result.domains.find(domain => domain.name === "Avatar of Nature").stage, 0);
 });
 
-test("selected Revelation targets are optimized before the main damage goal", async () => {
+test("all Revelation stages contribute to damage even when only some stages are required", async () => {
   const [engine] = await ready;
-  const focused = core.buildModel(engine, strings, { vocation: "druid", budget: 1300, objective: "damage", revelation: [0, 0, 3, 0] });
-  assert.equal(focused.phases[0].name, "Revelation: Twin Bursts");
-  assert.ok(focused.phases.some(phase => phase.name === "unselected Revelation perks"));
-  const objective = focused.phases.find(phase => phase.name === "damage");
-  assert.ok(objective.terms.some(([, name]) => name === "r2_2"));
-  assert.ok(!objective.terms.some(([, name]) => name.startsWith("r3_")));
-  const broader = core.buildModel(engine, strings, { vocation: "druid", budget: 1300, objective: "damage", revelation: [0, 0, 3, 0], allowOtherRevelations: true });
-  assert.ok(broader.phases.find(phase => phase.name === "damage").terms.some(([, name]) => name.startsWith("r3_")));
+  const model = core.buildModel(engine, strings, { vocation: "druid", budget: 1300, revelation: [0, 0, 3, 0] });
+  const [objective] = model.phases;
+  assert.equal(objective.name, "damage");
+  assert.match(model.lp(objective.terms), /r2_2 = 1/);
+  for (const quarter of [0, 1, 2, 3]) {
+    assert.deepEqual(objective.terms.filter(([, name]) => name.startsWith(`r${quarter}_`)).map(([weight]) => weight), [4, 5, 11]);
+  }
 });
 
-test("optional perks are optimized in their specified priority order", async () => {
+test("the minimum wheel fits every selected perk regardless of selection order", async () => {
   const [engine, highs] = await ready;
   for (const order of [[10, 12], [12, 10]]) {
-    const result = core.solve(engine, highs, strings, { vocation: "knight", budget: 50, objective: "health", goals: order.map(id => ({ id, target: 1, required: false })) });
+    const result = core.solve(engine, highs, strings, { vocation: "knight", budget: 50, objective: "health", goals: order.map(id => ({ id, target: 1 })) });
     assert.equal(result.feasible, true);
     assert.equal(result.perks.find(perk => perk.id === order[0])?.count, 1);
-    assert.equal(result.perks.find(perk => perk.id === order[1]), undefined);
-    assert.equal(result.spent, 50);
+    assert.equal(result.perks.find(perk => perk.id === order[1])?.count, 1);
+    assert.equal(result.requestedBudget, 50);
+    assert.equal(result.spent, 100);
   }
+});
+
+test("the final tie-break consolidates leftover points while preserving earlier priorities", async () => {
+  const [engine, highs] = await ready;
+  const input = {
+    vocation: "knight", code: "K1Y2AwTJl2goGBwZuBkYHByMgbyDIyYgALwID8___yDEAkBmQgAwA",
+    budget: 1000, minVessels: 5, revelation: [0, 3, 0, 0], goals: [{ id: 10, target: 1 }, { id: 12, target: 2 }],
+    gemMode: "mastery", masteryGems: [{ id: 22, count: 1 }],
+  };
+  const { phases } = core.buildModel(engine, strings, input);
+  const score = columns => phases.at(-1).terms.reduce((total, [weight, variable]) => total + weight * (columns[variable] ?? 0), 0);
+  assert.ok(score({ p2: 50, a2: 1 }) > score({ p2: 49, a2: 1, p11: 1, a11: 1 }));
+  const result = core.solve(engine, highs, strings, input);
+  assert.equal(result.optimal, true);
+  assert.equal(result.spent, 1000);
+  assert.equal(result.vesselCount, 5);
+  assert.equal(result.damageHealing, 29);
+  assert.equal(result.dedication.find(perk => perk.name === "Hit Points").value, 3300);
+  const planner = new engine.SkillwheelPlanner(engine.EActiveVocation.Knight);
+  try {
+    planner.updateByCode(result.code);
+    const partials = read(planner.getSkillParameters()).filter(tile => tile.currentSkillPoints > 0 && tile.currentSkillPoints < tile.maxSkillPoints);
+    assert.deepEqual(partials.map(tile => tile.currentSkillPoints), [25]);
+  } finally { planner.delete(); }
+});
+
+test("spare points unlock skill boosts after maximizing total damage and healing", async () => {
+  const [engine, highs] = await ready;
+  const code = "K1Y2BISZl2gkGSwZsBCIyMgIQ3mIQIgIH8___yDEAkBmaI_YcBAA";
+  const result = core.solve(engine, highs, strings, {
+    vocation: "knight", code, budget: 1000, minVessels: 5, revelation: [0, 3, 1, 0],
+    goals: [{ id: 10, target: 1 }, { id: 12, target: 2 }], gemMode: "mastery", masteryGems: [{ id: 22, count: 2 }],
+  });
+  assert.equal(result.optimal, true);
+  assert.equal(result.spent, 1000);
+  assert.equal(result.vesselCount, 5);
+  assert.equal(result.damageHealing, 33);
+  assert.equal(result.domains.find(domain => domain.name === "Executioner's Throw").stage, 3);
+  assert.equal(result.domains.find(domain => domain.name === "Combat Mastery").stage, 1);
+  assert.equal(result.domains.find(domain => domain.name === "Avatar of Steel").stage, 1);
+  const planner = new engine.SkillwheelPlanner(engine.EActiveVocation.Knight);
+  try {
+    planner.updateByCode(code);
+    assert.equal(read(planner.getMediumPerksSummary()).find(perk => perk.id === 7).value, 1);
+    planner.updateByCode(result.code);
+    assert.equal(read(planner.getMediumPerksSummary()).find(perk => perk.id === 7).value, 2);
+  } finally { planner.delete(); }
+});
+
+test("an unproven minimum is reported as a search limit", async () => {
+  const [engine, highs] = await ready;
+  const input = { vocation: "knight", budget: 1, goals: [{ id: 10, target: 1 }] };
+  let call = 0;
+  const result = core.solve(engine, { solve(lp, options) {
+    const solution = highs.solve(lp, options);
+    return ++call === 1 ? solution : { ...solution, Status: "Time limit reached" };
+  } }, strings, input);
+  assert.equal(call, 2);
+  assert.equal(result.feasible, false);
+  assert.match(result.reason, /before confirming the minimum/);
 });
 
 test("zero and excess promotion-point budgets remain valid", async () => {

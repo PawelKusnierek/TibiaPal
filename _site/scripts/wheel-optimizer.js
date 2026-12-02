@@ -5,15 +5,23 @@
     if (!panel) return;
     const $ = id => document.getElementById(id);
     const form = $("wod-optimizer-form");
+    const vocation = $("wo-vocation");
+    const perkPicker = $("wo-perk");
+    const catalogs = JSON.parse($("wo-catalog").textContent);
     let worker = null, sequence = 0, search = 0, catalog = null, catalogVocation = "", running = false, result = null, resultSnapshot = "";
+    let plannerVocation = "";
     const requests = new Map();
     const goals = [];
-    const gemPool = [];
+    const allowMastery = $("wo-allow-mastery");
+    const masteryCounts = $("wo-mastery-counts");
     const qualities = ["Lesser", "Regular", "Greater"];
     const grades = ["I", "II", "III", "IV"];
     const roman = ["Not a target", "Stage I", "Stage II", "Stage III"];
+    const revelationOrder = [1, 2, 0, 3]; // Native quarter IDs in display order: TR, BL, TL, BR.
     const snapshot = () => window.tibiapalWheelSnapshot?.();
-    const fingerprint = () => JSON.stringify(snapshot());
+    const optimizerSnapshot = current => current.vocation === vocation.value ? current : { vocation: vocation.value };
+    const fingerprint = () => JSON.stringify([vocation.value, snapshot()]);
+    const hasOptimizerHash = () => window.location.hash.toLowerCase() === "#optimizer";
     const option = (value, label) => { const node = document.createElement("option"); node.value = value; node.textContent = label; return node; };
     function status(message) {
       $("wo-status").textContent = message;
@@ -25,9 +33,9 @@
       for (const request of requests.values()) request.reject(new Error("Search cancelled."));
       requests.clear();
     }
-    function request(type, input) {
+    function requestSolve(input) {
       if (!worker) {
-        worker = new Worker("/scripts/wheel-optimizer-worker.js?v=20261201-3");
+        worker = new Worker("/scripts/wheel-optimizer-worker.js?v=20261202-8");
         worker.onmessage = event => {
           const message = event.data, pending = requests.get(message.id);
           if (!pending) return;
@@ -43,7 +51,7 @@
       return new Promise((resolve, reject) => {
         const id = ++sequence;
         requests.set(id, { resolve, reject });
-        worker.postMessage({ id, type, input });
+        worker.postMessage({ id, type: "solve", input });
       });
     }
     function showView(view, focus = false) {
@@ -76,107 +84,93 @@
       if (running) { stopWorker(); busy(false); status("Settings changed. Generate a new wheel."); }
       else if (hadResult) status("Generate a new wheel to reflect your changes.");
     }
-    function button(text, label, action) {
-      const node = document.createElement("button");
-      node.type = "button"; node.textContent = text; node.setAttribute("aria-label", label);
-      node.addEventListener("click", action);
-      return node;
-    }
     function renderGoals() {
       $("wo-goals").replaceChildren(...goals.map((goal, index) => {
         const perk = catalog.perks.find(perk => perk.id === goal.id);
         const row = document.createElement("li"); row.className = "wo-goal";
         const name = document.createElement("strong"); name.textContent = perk.name;
-        const countLabel = document.createElement("label"); countLabel.textContent = "Unlocks ";
-        const count = document.createElement("select"); count.setAttribute("aria-label", `Unlock count for ${perk.name}`);
-        count.replaceChildren(...Array.from({ length: perk.max }, (_, i) => option(i + 1, String(i + 1)))); count.value = goal.target;
-        count.addEventListener("change", () => { goal.target = Number(count.value); invalidate(); });
-        countLabel.append(count);
-        const required = document.createElement("label"); required.className = "wo-required";
-        const check = document.createElement("input"); check.type = "checkbox"; check.checked = goal.required;
-        check.addEventListener("change", () => { goal.required = check.checked; invalidate(); });
-        required.append(check, document.createTextNode("Required"));
-        const up = button("↑", `Move ${perk.name} up`, () => { [goals[index - 1], goals[index]] = [goals[index], goals[index - 1]]; invalidate(); renderGoals(); }); up.disabled = index === 0;
-        const down = button("↓", `Move ${perk.name} down`, () => { [goals[index], goals[index + 1]] = [goals[index + 1], goals[index]]; invalidate(); renderGoals(); }); down.disabled = index === goals.length - 1;
-        const remove = button("Remove", `Remove ${perk.name}`, () => { goals.splice(index, 1); invalidate(); renderGoals(); });
-        const actions = document.createElement("div"); actions.className = "wo-goal-actions"; actions.append(up, down, remove);
-        row.append(name, countLabel, required, actions);
+        const actions = document.createElement("div"); actions.className = "wo-goal-actions";
+        if (perk.max > 1) {
+          const field = document.createElement("div"); field.className = "wo-perk-field"; field.textContent = "Tier";
+          const tier = document.createElement("select"); tier.setAttribute("aria-label", `Tier for ${perk.name}`);
+          tier.replaceChildren(...Array.from({ length: perk.max }, (_, i) => option(i + 1, String(i + 1))));
+          tier.value = goal.target;
+          tier.addEventListener("change", () => { goal.target = Number(tier.value); invalidate(); });
+          field.append(tier);
+          actions.append(field);
+        }
+        const remove = document.createElement("button");
+        remove.type = "button"; remove.textContent = "Remove"; remove.setAttribute("aria-label", `Remove ${perk.name}`);
+        remove.addEventListener("click", () => { goals.splice(index, 1); invalidate(); renderGoals(); });
+        actions.append(remove);
+        row.append(name, actions);
         return row;
       }));
-    }
-    function gemLabel(kind, mod) {
-      const grade = Number($("wo-gem-grade").value || 3);
-      if (kind === "supreme") return `${mod.name} — ${mod.effects[grade]}`;
-      return `${mod.name} — ${mod.effects.map(effect => `${effect.values[grade] > 0 ? "+" : ""}${effect.values[grade]}${effect.format.includes("Percent") ? "%" : ""}`).join(" / ")}`;
-    }
-    function syncGemControls() {
-      const enabled = $("wo-use-gems").checked;
-      const mode = $("wo-gem-mode").value;
-      const selected = enabled && mode === "selected";
-      const quality = Number($("wo-gem-quality").value);
-      $("wo-gem-controls").hidden = !enabled;
-      $("wo-gem-editor").hidden = !selected;
-      $("wo-gem-mode").disabled = !enabled;
-      $("wo-gem-grade").disabled = !enabled || mode === "current";
-      for (const id of ["wo-gem-quality", "wo-gem-basic1", "wo-gem-count", "wo-gem-add"]) $(id).disabled = !selected;
-      $("wo-gem-basic2").disabled = !selected || quality < 1;
-      $("wo-gem-supreme").disabled = !selected || quality < 2;
-      $("wo-gem-basic2-field").hidden = quality < 1;
-      $("wo-gem-supreme-field").hidden = quality < 2;
-      $("wo-gem-pool").querySelectorAll("input").forEach(input => { input.disabled = !selected; });
-      $("wo-gem-help").textContent = mode === "current" ? "Keeps the planner's configured gems and their modifier grades." : mode === "selected" ? "Only the gems and quantities listed below are available. The selected grade applies to all of their modifiers." : "Assumes every compatible gem is available at the selected grade. The optimizer chooses modifiers and vessels to suit your targets.";
-    }
-    function renderGemEditor(reset = false) {
-      for (const kind of ["basic1", "basic2", "supreme"]) {
-        const select = $("wo-gem-" + kind);
-        const options = catalog?.gemOptions?.[kind] ?? [];
-        const previous = select.value;
-        const preferred = kind === "basic1" ? options.find(mod => mod.effects.length === 1 && mod.effects[0].id === 10) : kind === "basic2" ? options.find(mod => mod.id === 0) : options.find(mod => mod.mastery);
-        select.replaceChildren(...options.map(mod => option(mod.id, gemLabel(kind, mod))));
-        select.value = !reset && options.some(mod => String(mod.id) === previous) ? previous : String((preferred ?? options[0])?.id ?? "");
+      for (const item of perkPicker.options) {
+        if (item.value) item.disabled = goals.some(goal => goal.id === Number(item.value));
       }
-      syncGemControls();
     }
-    function renderGemPool() {
-      $("wo-gem-pool").replaceChildren(...gemPool.map((gem, index) => {
-        const row = document.createElement("li"); row.className = "wo-goal wo-gem-row";
-        const name = document.createElement("span");
-        const parts = [["basic1", gem.basic1], ["basic2", gem.basic2], ["supreme", gem.supreme]].filter(([, id]) => id >= 0);
-        name.textContent = `${qualities[gem.quality]} · Grade ${grades[Number($("wo-gem-grade").value || 3)]} — ${parts.map(([kind, id]) => catalog.gemOptions[kind].find(mod => mod.id === id)?.name).join("; ")}`;
-        const label = document.createElement("label"); label.textContent = "Quantity";
-        const count = document.createElement("input"); count.type = "number"; count.min = "1"; count.max = "8"; count.step = "1"; count.value = gem.count;
-        count.addEventListener("input", () => { gem.count = Number(count.value); invalidate(); });
+    function syncMasteryInventory() {
+      const enabled = allowMastery.checked && !allowMastery.disabled;
+      $("wo-mastery-inventory").hidden = !enabled;
+      masteryCounts.querySelectorAll("input").forEach(input => { input.disabled = !enabled; });
+    }
+    function renderMasteryInventory(corners) {
+      const fields = corners.flatMap(corner => {
+        if (corner.masteryGem == null) return [];
+        const label = document.createElement("label");
+        label.textContent = corner.name;
+        const count = document.createElement("input");
+        count.type = "number";
+        count.min = "0";
+        count.step = "1";
+        count.value = "0";
+        count.dataset.modId = corner.masteryGem;
+        count.addEventListener("wheel", event => {
+          if (count.disabled || !event.deltaY || event.ctrlKey) return;
+          event.preventDefault();
+          const previous = count.value;
+          if (event.deltaY < 0) count.stepUp();
+          else count.stepDown();
+          if (count.value !== previous) count.dispatchEvent(new Event("input", { bubbles: true }));
+        }, { passive: false });
         label.append(count);
-        const remove = button("Remove", `Remove ${qualities[gem.quality].toLowerCase()} gem`, () => { gemPool.splice(index, 1); invalidate(); renderGemPool(); });
-        row.append(name, label, remove); return row;
-      }));
-      syncGemControls();
+        return [label];
+      });
+      masteryCounts.replaceChildren(...fields);
+      allowMastery.disabled = !fields.length;
+      syncMasteryInventory();
     }
-    async function loadCatalog() {
+    function loadCatalog() {
       const current = snapshot();
-      if (!current?.code || !window.wodPlannerRefresh?.()) { status("The wheel planner is loading. Try opening the optimizer again in a moment."); return; }
-      if (catalog && catalogVocation === current.vocation) return;
-      invalidate(); catalog = null; catalogVocation = current.vocation;
-      $("wo-generate").disabled = true; $("wo-add").disabled = true; $("wo-perk").disabled = true;
-      status("Loading vocation perks…");
-      try {
-        const next = await request("catalog", current);
-        if (snapshot()?.vocation !== current.vocation) return;
-        catalog = next; goals.length = 0; renderGoals();
-        gemPool.length = 0;
-        $("wo-use-gems").checked = Boolean(catalog.hasConfiguredGems);
-        $("wo-gem-mode").value = catalog.hasConfiguredGems ? "current" : "all";
-        renderGemEditor(true); renderGemPool();
-        $("wo-perk").replaceChildren(...catalog.perks.map(perk => option(perk.id, perk.name)));
-        $("wo-perk").disabled = false; $("wo-add").disabled = false; $("wo-generate").disabled = false;
-        $("wo-revelations").replaceChildren(...catalog.corners.map(corner => {
-          const label = document.createElement("label"); label.textContent = corner.name;
-          const select = document.createElement("select"); select.dataset.quarter = corner.quarter;
-          select.replaceChildren(...roman.map((text, i) => option(i, text)));
-          label.append(select); return label;
-        }));
-        status("");
-      } catch (error) { catalogVocation = ""; status(error.message); }
+      if (!current?.code) { status("Waiting for the wheel planner to load…"); return; }
+      if (plannerVocation !== current.vocation) {
+        plannerVocation = current.vocation;
+        vocation.value = plannerVocation;
+      }
+      vocation.disabled = false;
+      const selectedVocation = vocation.value;
+      if (catalog && catalogVocation === selectedVocation) return;
+      invalidate();
+      catalog = catalogs[selectedVocation];
+      catalogVocation = selectedVocation;
+      goals.length = 0;
+      $("wo-goals").replaceChildren();
+      const prompt = option("", "Choose a perk to add");
+      prompt.disabled = true;
+      perkPicker.replaceChildren(prompt, ...catalog.perks.map(perk => option(perk.id, perk.name)));
+      perkPicker.value = "";
+      const orderedCorners = [...catalog.corners].sort((a, b) => revelationOrder.indexOf(a.quarter) - revelationOrder.indexOf(b.quarter));
+      renderMasteryInventory(orderedCorners);
+      $("wo-revelations").replaceChildren(...orderedCorners.map(corner => {
+        const field = document.createElement("div"); field.className = "wo-perk-field"; field.textContent = corner.name;
+        const select = document.createElement("select"); select.dataset.quarter = corner.quarter;
+        select.setAttribute("aria-label", corner.name);
+        select.replaceChildren(...roman.map((text, i) => option(i, text)));
+        field.append(select); return field;
+      }));
+      perkPicker.disabled = false; $("wo-generate").disabled = false;
+      status("");
     }
     function cancelSearch() {
       if (!running) return;
@@ -187,15 +181,20 @@
       panel.close();
       $("wo-open").focus();
     }
-    $("wo-open").addEventListener("click", () => {
+    function openOptimizer() {
+      if (panel.open) return;
       const limit = $("wod-limitpoints")?.value.trim();
       if (limit && /^\d+$/.test(limit) && Number(limit) <= 9999 && $("wo-budget").value !== String(Number(limit))) {
         $("wo-budget").value = Number(limit);
         invalidate();
       }
-      if (!panel.open) panel.showModal();
+      panel.showModal();
       loadCatalog();
-    });
+    }
+    function openFromHash() {
+      if (hasOptimizerHash()) openOptimizer();
+    }
+    $("wo-open").addEventListener("click", openOptimizer);
     $("wo-close").addEventListener("click", closeOptimizer);
     $("wo-edit").addEventListener("click", () => { showView("requirements", true); });
     $("wo-review").addEventListener("click", () => {
@@ -203,7 +202,13 @@
       showView("result", true);
     });
     panel.addEventListener("cancel", event => { event.preventDefault(); closeOptimizer(); });
-    panel.addEventListener("close", cancelSearch);
+    panel.addEventListener("close", () => {
+      cancelSearch();
+      if (!hasOptimizerHash()) return;
+      const url = new URL(window.location.href);
+      url.hash = "";
+      window.history.replaceState(window.history.state, "", url);
+    });
     panel.addEventListener("click", event => {
       if (event.target !== panel) return;
       const bounds = panel.getBoundingClientRect();
@@ -211,23 +216,18 @@
     });
     form.addEventListener("change", invalidate);
     form.addEventListener("input", invalidate);
-    for (const id of ["wo-use-gems", "wo-gem-mode", "wo-gem-quality"]) $(id).addEventListener("change", () => { syncGemControls(); invalidate(); });
-    $("wo-gem-grade").addEventListener("change", () => { renderGemEditor(); renderGemPool(); invalidate(); });
-    $("wo-gem-add").addEventListener("click", () => {
-      if (!catalog?.gemOptions) return;
-      const quality = Number($("wo-gem-quality").value);
-      const gem = { quality, basic1: Number($("wo-gem-basic1").value), basic2: quality >= 1 ? Number($("wo-gem-basic2").value) : -1, supreme: quality === 2 ? Number($("wo-gem-supreme").value) : -1, count: Number($("wo-gem-count").value) };
-      if (!Number.isInteger(gem.count) || gem.count < 1 || gem.count > 8) { status("Enter a gem quantity between 1 and 8."); return; }
-      const existing = gemPool.find(item => item.quality === gem.quality && item.basic1 === gem.basic1 && item.basic2 === gem.basic2 && item.supreme === gem.supreme);
-      if (existing) existing.count = Math.min(8, existing.count + gem.count); else gemPool.push(gem);
-      invalidate(); renderGemPool(); status("");
-    });
-    syncGemControls();
+    vocation.addEventListener("change", loadCatalog);
+    allowMastery.addEventListener("change", syncMasteryInventory);
+    syncMasteryInventory();
     showView("requirements");
-    $("wo-add").addEventListener("click", () => {
-      if (!catalog) return;
-      const id = Number($("wo-perk").value);
-      if (!goals.some(goal => goal.id === id)) { goals.push({ id, target: 1, required: true }); invalidate(); renderGoals(); }
+    perkPicker.addEventListener("change", () => {
+      if (!catalog || !perkPicker.value) return;
+      const id = Number(perkPicker.value);
+      perkPicker.value = "";
+      if (goals.some(goal => goal.id === id)) return;
+      goals.push({ id, target: 1 });
+      invalidate();
+      renderGoals();
     });
     $("wo-cancel").addEventListener("click", cancelSearch);
     function list(target, items) {
@@ -235,25 +235,39 @@
     }
     form.addEventListener("submit", async event => {
       event.preventDefault();
-      if (running) return;
-      await loadCatalog();
-      if (!catalog) return;
-      const current = snapshot(), before = fingerprint();
+      if (!panel.open || running) return;
+      loadCatalog();
+      const currentWheel = snapshot();
+      if (!catalog || !currentWheel?.code) return;
+      const current = optimizerSnapshot(currentWheel), before = fingerprint();
       const revelation = [0, 0, 0, 0];
       $("wo-revelations").querySelectorAll("select").forEach(select => { revelation[Number(select.dataset.quarter)] = Number(select.value); });
-      const input = { ...current, budget: Number($("wo-budget").value), objective: $("wo-objective").value, minVessels: Number($("wo-vessels").value), allowOtherRevelations: $("wo-allow-other").checked, revelation, goals: goals.map(goal => ({ ...goal })), gemMode: $("wo-use-gems").checked ? $("wo-gem-mode").value : "none", gemGrade: Number($("wo-gem-grade").value), gemPool: gemPool.map(gem => ({ ...gem })) };
+      const masteryGems = allowMastery.checked ? Array.from(masteryCounts.querySelectorAll("input"), count => ({ id: Number(count.dataset.modId), count: Number(count.value) })).filter(gem => gem.count !== 0) : [];
+      const input = {
+        ...current,
+        budget: Number($("wo-budget").value),
+        minVessels: Number($("wo-vessels").value),
+        revelation,
+        goals: goals.map(goal => ({ ...goal })),
+        gemMode: "mastery",
+        masteryGems,
+      };
       invalidate();
       const activeSearch = ++search;
       busy(true); status("Generating a wheel…");
       try {
-        const next = await request("solve", input);
+        const next = await requestSolve(input);
         if (fingerprint() !== before) { status("The planner changed. Generate a new wheel for the current build."); return; }
         if (!next.feasible) { status(next.reason); return; }
         result = next; resultSnapshot = before;
-        $("wo-result-title").textContent = !next.optimal ? "Best wheel found" : next.targetsMet === false ? "Closest wheel to your targets" : "Optimized wheel";
+        const needsMorePoints = next.requestedBudget !== undefined;
+        const warning = $("wo-budget-warning");
+        warning.textContent = needsMorePoints ? `Insufficient promotion points. You entered ${next.requestedBudget.toLocaleString()}. This wheel meets all requirements and needs at least ${next.budget.toLocaleString()} points (${(next.budget - next.requestedBudget).toLocaleString()} more). Applying it raises the planner’s point limit to that minimum.` : "";
+        warning.hidden = !needsMorePoints;
+        $("wo-result-title").textContent = needsMorePoints ? "Minimum-point wheel" : next.optimal ? "Optimized wheel" : "Best wheel found";
         $("wo-result-summary").replaceChildren(...[
-          ["Promotion points", `${next.spent.toLocaleString()} / ${next.budget.toLocaleString()}`],
-          ["Damage & healing", `+${next.damageHealing}%`],
+          needsMorePoints ? ["Minimum promotion points", next.budget.toLocaleString()] : ["Promotion points", `${next.spent.toLocaleString()} / ${next.budget.toLocaleString()}`],
+          ["Damage & healing", `+${next.damageHealing}`],
           ["Gem vessels", String(next.vesselCount)],
           ["Socketed gems", String((next.gems ?? []).length)],
         ].map(([label, value]) => {
@@ -267,13 +281,19 @@
           const value = document.createElement("dd"); value.textContent = perk.format === "PercentWithTwoFloatingpoints" ? `${(perk.value / 100).toFixed(2)}%` : `+${perk.value.toLocaleString()}`;
           return [label, value];
         }));
-        list($("wo-result-domains"), next.domains.map(domain => `${domain.name}: ${domain.stage ? roman[domain.stage] : "not unlocked"}${domain.target && domain.stage < domain.target ? ` — target ${roman[domain.target]}, ${domain.progress.toLocaleString()} / ${domain.targetProgress.toLocaleString()} progress` : ""}`));
+        list($("wo-result-domains"), next.domains.map(domain => `${domain.name}: ${domain.stage ? roman[domain.stage] : "not unlocked"}`));
         list($("wo-result-perks"), next.perks.map(perk => `${perk.name}${perk.count > 1 ? ` ×${perk.count}` : ""}`));
-        list($("wo-result-gems"), next.gems?.length ? next.gems.map(gem => `Vessel ${gem.vessel} (${qualities[gem.quality]}) — ${gem.mods.map(mod => `${mod.name} [${grades[mod.grade]}]: ${mod.effect}`).join("; ")}`) : ["No gems socketed."]);
+        const gemDetails = (next.gems ?? []).map(gem => ({
+          vessel: gem.vessel,
+          text: `Vessel ${gem.vessel} (${qualities[gem.quality]}) — ${gem.mods.map(mod => `${mod.name} [${grades[mod.grade]}]: ${mod.effect}`).join("; ")}`,
+        }));
+        for (const gem of next.pendingGems ?? []) gemDetails.push({
+          vessel: gem.id + 1,
+          text: `Vessel ${gem.id + 1} (Greater) — Hit Points and Physical Resistance prefilled. Choose a special modifier to activate them.`,
+        });
+        list($("wo-result-gems"), gemDetails.length ? gemDetails.sort((a, b) => a.vessel - b.vessel).map(gem => gem.text) : ["No gems socketed."]);
         showView("result", true);
-        const missing = next.domains.filter(domain => domain.target && domain.stage < domain.target);
-        const targetStatus = missing.length ? `Targets still short: ${missing.map(domain => `${domain.name} (${domain.progress.toLocaleString()} / ${domain.targetProgress.toLocaleString()} progress)`).join(", ")}. Your required perks are included.` : "Ready to apply. Your current wheel is unchanged.";
-        status(next.optimal ? targetStatus : `Search reached its time limit; a better allocation may exist. ${targetStatus}`);
+        status(next.optimal ? "Ready to apply. Your current wheel is unchanged." : "Search reached its time limit. A better allocation may exist. Your current wheel is unchanged.");
       } catch (error) { if (activeSearch === search && error.message !== "Search cancelled.") status(error.message); }
       finally { if (activeSearch === search) busy(false); }
     });
@@ -287,6 +307,7 @@
       $("wod-code-import").click();
       if (!$("wod-code-invalid").classList.contains("hide")) { status("The planner could not import this wheel. Please try again."); return; }
       window.dispatchEvent(new CustomEvent("tibiapal:wheel-grades", { detail: chosen.grades }));
+      if (chosen.pendingGems?.length) window.dispatchEvent(new CustomEvent("tibiapal:wheel-prefill-gems", { detail: chosen.pendingGems }));
       invalidate();
       status("Optimized wheel applied. You can edit it or copy its link using the planner controls.");
       $("wo-open-label").textContent = "Edit optimization";
@@ -296,9 +317,11 @@
     if (code) new MutationObserver(() => {
       if (result && fingerprint() !== resultSnapshot) invalidate();
       if (running) { stopWorker(); busy(false); status("The planner changed. Generate a new wheel."); }
-      if (panel.open && snapshot()?.vocation !== catalogVocation) loadCatalog();
+      if (panel.open && snapshot()?.vocation !== plannerVocation) loadCatalog();
     }).observe(code, { childList: true, characterData: true, subtree: true });
     window.addEventListener("tibiapal:wheel-ready", () => { if (panel.open) loadCatalog(); });
+    window.addEventListener("hashchange", openFromHash);
     window.addEventListener("pagehide", stopWorker);
+    openFromHash();
   });
 })();

@@ -5,6 +5,8 @@
   else root.TibiaPalWheelOptimizerGems = api;
 })(typeof self === "undefined" ? globalThis : self, function () {
   "use strict";
+  const HIT_POINTS_MOD = 31;
+  const PHYSICAL_RESISTANCE_MOD = 0;
   const clean = text => String(text ?? "").split("|")[0].trim();
   const number = text => Number(String(text).replace(",", ".").match(/[-+]?\d+(?:\.\d+)?/)?.[0]);
   const read = vector => { try { return Array.from({ length: vector.size() }, (_, i) => vector.get(i)); } finally { vector.delete(); } };
@@ -86,15 +88,25 @@
   }
   function prepare(catalog, input) {
     const mode = input.gemMode ?? "current";
-    if (!["current", "none", "all", "selected"].includes(mode)) throw new Error("Choose a supported gem mode.");
+    if (!["current", "none", "all", "selected", "mastery"].includes(mode)) throw new Error("Choose a supported gem mode.");
     const empty = gem => ({ ...gem, basic1: -1, basic2: -1, supreme: -1, hasGem: false });
     if (mode === "current" || mode === "none") return { mode, fixed: catalog.gems.map(gem => mode === "none" ? empty(gem) : { ...gem }), candidates: [], grades: mode === "current" ? { ...(input.grades ?? {}) } : {} };
-    const grade = Number(input.gemGrade ?? 3);
+    const grade = mode === "mastery" ? 3 : Number(input.gemGrade ?? 3);
     if (!Number.isInteger(grade) || grade < 0 || grade > 3) throw new Error("Choose a gem mod grade from I to IV.");
     const options = catalog.gemOptions;
     const allowed = (kind, id) => Number.isInteger(id) && options[kind].some(option => option.id === id);
     let candidates;
-    if (mode === "all") {
+    if (mode === "all" || mode === "mastery") {
+      const masteryOptions = options.supreme.filter(option => option.mastery);
+      const inventory = input.masteryGems ?? [];
+      if (mode === "mastery") {
+        const allowedMastery = new Set(masteryOptions.map(option => option.id));
+        if (!Array.isArray(inventory)
+          || inventory.some(gem => !allowedMastery.has(gem?.id) || !Number.isSafeInteger(gem.count) || gem.count < 1)
+          || new Set(inventory.map(gem => gem.id)).size !== inventory.length) {
+          throw new Error("Enter a whole quantity for each available Revelation Mastery gem.");
+        }
+      }
       const goal = input.objective === "damage" || !input.objective ? "health" : input.objective;
       function best(kind) {
         return [...options[kind]].sort((a, b) => {
@@ -107,14 +119,23 @@
           return value(b) - value(a) || a.id - b.id;
         })[0].id;
       }
-      const basic1 = best("basic1"), basic2 = best("basic2");
-      const nonMastery = options.supreme.filter(option => !option.mastery).sort((a, b) => utility(options, { supreme: b.id }, input, catalog) - utility(options, { supreme: a.id }, input, catalog) || a.id - b.id)[0];
-      const specials = [...options.supreme.filter(option => option.mastery), ...(nonMastery ? [nonMastery] : [])];
-      candidates = [
+      const basic1 = mode === "mastery" ? HIT_POINTS_MOD : best("basic1");
+      const basic2 = mode === "mastery" ? PHYSICAL_RESISTANCE_MOD : best("basic2");
+      const basicGems = [
         { quality: 0, basic1, basic2: -1, supreme: -1, count: 8 },
         { quality: 1, basic1, basic2, supreme: -1, count: 8 },
-        ...specials.map(special => ({ quality: 2, basic1, basic2, supreme: special.id, count: 8 })),
       ];
+      if (mode === "mastery") {
+        const greaterVessels = catalog.gems.filter(gem => gem.quality === 2).length;
+        candidates = [...basicGems, ...inventory.map(({ id, count }) => ({ quality: 2, basic1, basic2, supreme: id, count: Math.min(count, greaterVessels) }))];
+      } else {
+        const nonMastery = options.supreme.filter(option => !option.mastery).sort((a, b) => utility(options, { supreme: b.id }, input, catalog) - utility(options, { supreme: a.id }, input, catalog) || a.id - b.id)[0];
+        const specials = [...masteryOptions, ...(nonMastery ? [nonMastery] : [])];
+        candidates = [
+          ...basicGems,
+          ...specials.map(special => ({ quality: 2, basic1, basic2, supreme: special.id, count: 8 })),
+        ];
+      }
     } else {
       if (!Array.isArray(input.gemPool) || !input.gemPool.length) throw new Error("Add at least one gem to your available-gem list.");
       candidates = input.gemPool.map(gem => {
@@ -131,7 +152,7 @@
     });
     return { mode, fixed: catalog.gems.map(empty), candidates, grade };
   }
-  function assigned(choice, columns) {
+  function assigned(choice, columns, vesselCount) {
     if (!choice.candidates.length) return { gems: choice.fixed, grades: choice.grades };
     const gems = choice.fixed.map(gem => ({ ...gem }));
     const usage = new Map();
@@ -142,6 +163,12 @@
       if (usage.get(candidate.index) > candidate.count) throw new Error("The allocation uses more gems than are available.");
       gems[assignment.slot] = { ...gems[assignment.slot], basic1: candidate.basic1, basic2: candidate.basic2, supreme: candidate.supreme, hasGem: true };
     }
+    if (choice.mode === "mastery") gems.slice(0, vesselCount).forEach(gem => {
+      if (gem.quality === 2 && !gem.hasGem) {
+        gem.basic1 = HIT_POINTS_MOD;
+        gem.basic2 = PHYSICAL_RESISTANCE_MOD;
+      }
+    });
     return { gems, grades: gradeMap(gems, choice.grade) };
   }
   function describe(options, gems, grades, vesselCount) {

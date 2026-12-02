@@ -203,8 +203,10 @@ html:has(#wo-dialog[open]) { overflow: hidden; }
 #wod-wrapper .WodOptimizer .wo-intro,
 #wod-wrapper .WodOptimizer .wo-help { color: #9bb4ce; }
 #wod-wrapper .WodOptimizer .wo-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-#wod-wrapper #wo-revelations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#wod-wrapper .WodOptimizer label { display: grid; gap: 6px; min-width: 0; color: #cbd4ff; }
+#wod-wrapper #wo-revelations { grid-template-columns: minmax(0, 1fr); }
+#wod-wrapper #wo-revelations select { width: max-content; padding-inline-end: 32px; text-align: left; }
+#wod-wrapper .WodOptimizer label,
+#wod-wrapper .WodOptimizer .wo-perk-field { display: grid; gap: 6px; min-width: 0; color: #cbd4ff; }
 #wod-wrapper .WodOptimizer select,
 #wod-wrapper .WodOptimizer input[type=number] {
   width: 100%;
@@ -238,8 +240,7 @@ html:has(#wo-dialog[open]) { overflow: hidden; }
 #wod-wrapper .WodOptimizer select:focus-visible,
 #wod-wrapper .WodOptimizer input:focus-visible,
 #wod-wrapper .WodOptimizer summary:focus-visible { outline: 2px solid #6f9ae4; outline-offset: 2px; }
-#wod-wrapper .WodOptimizer .wo-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-#wod-wrapper .WodOptimizer .wo-goals { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; counter-reset: goals; }
+#wod-wrapper .WodOptimizer .wo-goals { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
 #wod-wrapper .WodOptimizer .wo-goal {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -248,20 +249,17 @@ html:has(#wo-dialog[open]) { overflow: hidden; }
   padding: 12px;
   border: 1px solid #234a71;
   background: #071326;
-  counter-increment: goals;
 }
-#wod-wrapper .WodOptimizer .wo-goal > strong::before { content: counter(goals) ". "; color: #9bb4ce; }
 #wod-wrapper .WodOptimizer .wo-required { display: flex; align-items: center; gap: 8px; }
 #wod-wrapper .WodOptimizer .wo-required input { width: 18px; height: 18px; margin: 0; accent-color: #6f9ae4; }
-#wod-wrapper .WodOptimizer .wo-allow-other { margin-top: 12px; color: #9bb4ce; }
-#wod-wrapper .WodOptimizer .wo-gem-settings { margin: 12px 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#wod-wrapper .WodOptimizer #wo-gem-add { margin-top: 12px; }
-#wod-wrapper .WodOptimizer .wo-gem-row { grid-template-columns: minmax(0, 1fr) 80px auto; }
-#wod-wrapper .WodOptimizer .wo-gem-row > span { overflow-wrap: anywhere; color: #cbd4ff; }
+#wod-wrapper .WodOptimizer .wo-toggle { margin-top: 12px; color: #9bb4ce; }
+#wod-wrapper #wo-mastery-inventory { margin-top: 12px; }
+#wod-wrapper .WodOptimizer .wo-mastery-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #wod-wrapper #wo-result-gems { overflow-wrap: anywhere; }
-#wod-wrapper .WodOptimizer .wo-goal-actions { display: flex; justify-content: flex-end; gap: 6px; }
+#wod-wrapper .WodOptimizer .wo-goal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+#wod-wrapper .WodOptimizer .wo-goal-actions .wo-perk-field { display: flex; align-items: center; }
+#wod-wrapper .WodOptimizer .wo-goal-actions select { width: max-content; }
 #wod-wrapper .WodOptimizer .wo-goal-actions button { padding: 6px 10px; }
-#wod-wrapper .WodOptimizer .wo-goal-actions { grid-column: 2; }
 #wod-wrapper .WodOptimizer .wo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 #wod-wrapper #wo-generate, #wod-wrapper #wo-apply { border-color: #6f9ae4; background: #1c4b9b; font-weight: bold; }
 #wod-wrapper .WodOptimizer .wo-footer { padding: 14px 20px; border-top: 1px solid #315f91; background: #0c203b; }
@@ -270,6 +268,7 @@ html:has(#wo-dialog[open]) { overflow: hidden; }
 #wod-wrapper .WodOptimizer .wo-result-actions { justify-content: space-between; }
 #wod-wrapper .WodOptimizer .wo-result { margin: 0; padding: 20px; }
 #wod-wrapper .WodOptimizer .wo-result h3 { margin: 0 0 8px; color: #eef6ff; font: bold 18px/1.4 Verdana, sans-serif; }
+#wod-wrapper .WodOptimizer .wo-budget-warning { padding: 12px; border: 1px solid #c99750; border-radius: 6px; background: #392816; color: #ffdfaa; font-weight: bold; }
 #wod-wrapper .WodOptimizer .wo-result-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
 #wod-wrapper .WodOptimizer .wo-result-metrics > div { min-width: 0; padding: 14px 12px; border: 1px solid #315f91; border-radius: 6px; background: linear-gradient(140deg, #16375f, #0b203b); }
 #wod-wrapper .WodOptimizer .wo-result-metrics dt { margin-bottom: 6px; color: #afc8e3; font-size: 11px; }
@@ -287,7 +286,6 @@ html:has(#wo-dialog[open]) { overflow: hidden; }
 #wod-wrapper .WodOptimizer .wo-stats dt { color: #9bb4ce; }
 #wod-wrapper .WodOptimizer .wo-stats dd { margin: 0; color: #e7f2ff; font-variant-numeric: tabular-nums; }
 #wod-wrapper .WodOptimizer .wo-result summary { padding: 12px 14px; color: #cbd4ff; cursor: pointer; }
-#wod-wrapper .WodOptimizer .wo-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 html.planner-embed #wod-wrapper #WheelOfDestiny { flex-direction: column; align-items: center; }
 @media (min-width: 960px) {
   html.planner-embed #wod-wrapper #wod-canvas { width: min(100%, calc(100vh - 82px), 720px) !important; }
@@ -305,12 +303,10 @@ html.planner-embed #wod-wrapper #WheelOfDestiny { flex-direction: column; align-
   #wod-wrapper .WodOptimizer .wo-energy-wheel span { font-size: 26px; }
   #wod-wrapper .WodOptimizer form { padding: 12px; }
   #wod-wrapper .WodOptimizer .wo-fields { grid-template-columns: minmax(0, 1fr); }
-  #wod-wrapper .WodOptimizer .wo-gem-row { grid-template-columns: minmax(0, 1fr); }
   #wod-wrapper .WodOptimizer select, #wod-wrapper .WodOptimizer input[type=number] { font-size: 16px; min-height: 44px; }
   #wod-wrapper .WodOptimizer button { min-height: 44px; }
   #wod-wrapper .WodOptimizer .wo-goal { grid-template-columns: minmax(0, 1fr); }
-  #wod-wrapper .WodOptimizer .wo-goal-actions { grid-column: auto; justify-content: flex-start; }
-  #wod-wrapper #wo-revelations { grid-template-columns: minmax(0, 1fr); }
+  #wod-wrapper .WodOptimizer .wo-goal-actions { justify-content: flex-start; }
 }
 
 #wod-wrapper .TableContainer {

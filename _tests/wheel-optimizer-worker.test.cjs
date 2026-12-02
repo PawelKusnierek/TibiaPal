@@ -27,15 +27,8 @@ test("the browser worker loads local assets lazily and runs the real native engi
     vm.runInContext(fs.readFileSync(file, "utf8"), context, { filename: file });
   });
   vm.runInContext(fs.readFileSync(path.join(root, "scripts/wheel-optimizer-worker.js"), "utf8"), context);
-  await context.onmessage({ data: { id: 1, type: "catalog", input: { vocation: "knight" } } });
-  const catalog = messages.find(message => message.id === 1);
-  assert.equal(catalog.error, undefined);
-  assert.ok(catalog.result.perks.length > 0);
-  assert.equal(catalog.result.corners.length, 4);
-  assert.ok(catalog.result.gemOptions.basic1.length > 0);
-  assert.ok(catalog.result.gemOptions.supreme.some(mod => mod.mastery));
   assert.equal(fetched.some(file => file.endsWith(".wasm")), false);
-  await context.onmessage({ data: { id: 2, type: "solve", input: { vocation: "knight", budget: 17, objective: "health" } } });
+  await context.onmessage({ data: { id: 2, type: "solve", input: { vocation: "knight", budget: 17 } } });
   const result = messages.find(message => message.id === 2 && !message.progress);
   assert.equal(result.error, undefined);
   assert.equal(result.result.feasible, true);
@@ -43,10 +36,24 @@ test("the browser worker loads local assets lazily and runs the real native engi
   assert.equal(result.result.spent, 17);
   assert.match(result.result.code, /^K1/);
   assert.ok(fetched.includes("/scripts/optimizer-assets/highs.wasm"));
-  assert.ok(messages.some(message => message.id === 2 && message.progress));
-  await context.onmessage({ data: { id: 3, type: "solve", input: { vocation: "knight", budget: 200, objective: "health", gemMode: "all", gemGrade: 3 } } });
+  assert.ok(messages.some(message => message.id === 2 && message.progress === "Optimizing damage…"));
+  await context.onmessage({ data: { id: 3, type: "solve", input: {
+    vocation: "druid", budget: 1300, minVessels: 3, revelation: [0, 0, 3, 0], goals: [{ id: 28, target: 1, required: true }],
+    gemMode: "mastery", masteryGems: [{ id: 75, count: 1 }],
+  } } });
   const withGems = messages.find(message => message.id === 3 && !message.progress);
   assert.equal(withGems.error, undefined);
   assert.equal(withGems.result.feasible, true);
-  assert.ok(withGems.result.gems.length > 0);
+  assert.equal(withGems.result.requestedBudget, undefined);
+  assert.equal(withGems.result.domains.find(domain => domain.name === "Twin Bursts").stage, 3);
+  assert.ok(withGems.result.vesselCount >= 3);
+  const greater = withGems.result.gems.filter(gem => gem.quality === 2);
+  assert.equal(greater.length, 1);
+  assert.deepEqual(greater[0].mods.map(mod => mod.id), [31, 0, 75]);
+  assert.deepEqual(withGems.result.pendingGems, [2, 4, 6, 7]
+    .filter(id => id < withGems.result.vesselCount && id + 1 !== greater[0].vessel)
+    .map(id => ({ id, basic1: 31, basic2: 0 })));
+  assert.ok(withGems.result.gems.some(gem => gem.quality === 0));
+  assert.ok(withGems.result.gems.some(gem => gem.quality === 1));
+  assert.ok(withGems.result.gems.every(gem => gem.mods.every(mod => mod.grade === 3)));
 });

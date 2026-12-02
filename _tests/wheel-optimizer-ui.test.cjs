@@ -5,11 +5,12 @@ const vm = require("node:vm");
 const path = require("node:path");
 const html = fs.readFileSync(path.join(__dirname, "../_includes/wheel-optimizer.html"), "utf8");
 const script = fs.readFileSync(path.join(__dirname, "../scripts/wheel-optimizer.js"), "utf8");
+const catalogs = require("../_data/wheel_optimizer.json");
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
-function setup({ configured = true } = {}) {
+function setup({ hash = "", plannerReady = true } = {}) {
   const nodes = new Map(), ready = [], listeners = {}, workers = [], calls = [];
-  let current = { vocation: "knight", code: "original-code", grades: { "supreme:5": 0 } };
+  let current = { vocation: "knight", code: plannerReady ? "original-code" : "", grades: { "supreme:5": 0 } };
   class Element {
     constructor(tag = "div") { this.tag = tag; this.children = []; this.text = ""; this._value = ""; this.dataset = {}; this.events = {}; this.attrs = {}; this.classes = new Set(); this.hidden = false; this.checked = false; }
     set value(value) { this._value = String(value); } get value() { return this._value; }
@@ -24,40 +25,43 @@ function setup({ configured = true } = {}) {
     dispatchEvent(event) { calls.push(event.type); this.fire(event.type, event); }
     click() { return this.fire("click"); }
     focus() { this.focused = true; }
+    stepUp() { this.value = Number(this.value) + Number(this.step); }
+    stepDown() { this.value = Math.max(Number(this.min), Number(this.value) - Number(this.step)); }
     showModal() { this.open = true; }
     close() { this.open = false; this.fire("close"); }
     getBoundingClientRect() { return { left: 10, right: 900, top: 10, bottom: 600 }; }
     get classList() { return { contains: name => this.classes.has(name), add: name => this.classes.add(name), remove: name => this.classes.delete(name) }; }
   }
   for (const match of html.matchAll(/<([\w-]+)\b[^>]*\bid="([^"]+)"[^>]*>/g)) {
-    const node = new Element(match[1]); node.hidden = /\bhidden\b/.test(match[0]); nodes.set(match[2], node);
+    const node = new Element(match[1]);
+    node.hidden = /\bhidden\b/.test(match[0]);
+    node.disabled = /\bdisabled\b/.test(match[0]);
+    nodes.set(match[2], node);
   }
+  nodes.get("wo-catalog").textContent = JSON.stringify(catalogs);
   for (const id of ["wod-limitpoints", "wod-code", "wod-code-input", "wod-code-input-mobile", "wod-code-import", "wod-code-invalid"]) nodes.set(id, new Element());
-  nodes.get("wo-budget").value = "1000"; nodes.get("wo-objective").value = "damage"; nodes.get("wo-vessels").value = "0";
-  nodes.get("wo-gem-mode").value = "all"; nodes.get("wo-gem-grade").value = "3"; nodes.get("wo-gem-quality").value = "2"; nodes.get("wo-gem-count").value = "1";
+  nodes.get("wo-budget").value = "1000"; nodes.get("wo-vessels").value = "0";
   nodes.get("wod-code-invalid").classes.add("hide");
-  nodes.get("wod-code-import").addEventListener("click", () => { calls.push("native import"); current = { ...current, code: nodes.get("wod-code-input").value, grades: {} }; });
-  const catalog = { perks: [{ id: 10, name: "Augmented Fierce Berserk", max: 2 }], corners: ["Gift of Life", "Executioner's Throw", "Combat Mastery", "Avatar of Steel"].map((name, quarter) => ({ name, quarter })) };
-  catalog.hasConfiguredGems = configured;
-  catalog.gemOptions = {
-    basic1: [{ id: 31, name: "Hit Points", effects: [{ id: 10, name: "Hit Points", values: [300, 330, 360, 450], format: "PlusInteger" }] }],
-    basic2: [{ id: 0, name: "Physical Resistance", effects: [{ id: 0, name: "Physical Resistance", values: [1, 1.1, 1.2, 1.5], format: "PlusFullPercent" }] }],
-    supreme: [{ id: 5, name: "Revelation Mastery Gift of Life", effects: ["+150 Gift of Life", "+165 Gift of Life", "+180 Gift of Life", "+225 Gift of Life"], mastery: { quarter: 0, points: [150, 165, 180, 225] } }],
-  };
+  nodes.get("wod-code-import").addEventListener("click", () => {
+    calls.push("native import");
+    const code = nodes.get("wod-code-input").value;
+    current = { vocation: code === "druid-code" ? "druid" : current.vocation, code, grades: {} };
+  });
   class Worker {
     constructor() { this.jobs = []; this.terminated = false; workers.push(this); }
-    postMessage(job) { this.jobs.push(job); if (job.type === "catalog") queueMicrotask(() => this.onmessage({ data: { id: job.id, result: catalog } })); }
+    postMessage(job) { this.jobs.push(job); }
     terminate() { this.terminated = true; }
     reply(result) { const job = this.jobs.findLast(job => job.type === "solve"); this.onmessage({ data: { id: job.id, result } }); }
   }
   const window = {
+    location: new URL(`https://tibiapal.com/wheel-planner?code=original-code${hash}`),
+    history: { replaceState(state, title, url) { window.location = url; } },
     tibiapalWheelSnapshot: () => ({ ...current, grades: { ...current.grades } }),
-    wodPlannerRefresh: () => true,
     addEventListener(type, callback) { listeners[type] = callback; },
     dispatchEvent(event) { calls.push(event.type); if (event.type === "tibiapal:wheel-grades") current.grades = event.detail; listeners[event.type]?.(event); },
   };
   class Event { constructor(type, values = {}) { this.type = type; Object.assign(this, values); } }
-  vm.runInNewContext(script, { window, Worker, Event, CustomEvent: Event, MutationObserver: class { observe() {} }, document: {
+  vm.runInNewContext(script, { window, URL, Worker, Event, CustomEvent: Event, MutationObserver: class { observe() {} }, document: {
     getElementById: id => nodes.get(id) ?? null,
     createElement: tag => new Element(tag), createTextNode: text => { const node = new Element("text"); node.textContent = text; return node; },
     addEventListener(type, callback) { ready.push(callback); },
@@ -65,22 +69,32 @@ function setup({ configured = true } = {}) {
   ready.forEach(callback => callback());
   const result = () => ({ feasible: true, optimal: true, code: "optimized-code", budget: 1000, spent: 1000, damageHealing: 30, vesselCount: 4, grades: { "supreme:5": 0 }, domains: [{ name: "Gift of Life", stage: 1 }], perks: [{ name: "Augmented Fierce Berserk", count: 2 }], dedication: [{ name: "Mitigation Multiplier", value: 127, format: "PercentWithTwoFloatingpoints" }] });
   async function open() { await nodes.get("wo-open").click(); await flush(); }
-  return { nodes, workers, calls, open, result, current: () => current, changeCurrent: values => { current = { ...current, ...values }; } };
+  function choosePerk(id = 10) {
+    const picker = nodes.get("wo-perk");
+    picker.value = id;
+    return picker.fire("change");
+  }
+  return { nodes, workers, calls, open, choosePerk, result, window, current: () => current, changeCurrent: values => { current = { ...current, ...values }; } };
 }
 
-test("the optimizer loads only when opened and previews without changing the current wheel", async () => {
+test("the optimizer opens with usable selectors and starts the worker only on Generate", async () => {
   const page = setup();
   assert.equal(page.workers.length, 0);
   await page.open();
-  assert.equal(page.workers.length, 1);
+  assert.equal(page.workers.length, 0);
   assert.equal(page.nodes.get("wo-generate").disabled, false);
+  assert.equal(page.nodes.get("wo-perk").disabled, false);
+  assert.equal(page.nodes.get("wo-allow-mastery").disabled, false);
+  assert.equal(page.nodes.get("wo-revelations").querySelectorAll("select").length, 4);
   const generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
+  assert.equal(page.workers.length, 1);
   assert.equal(page.nodes.get("wo-cancel").hidden, false);
   assert.equal(page.nodes.get("wo-dialog").open, true);
   assert.equal(page.nodes.get("wo-generating").hidden, false);
   assert.equal(page.nodes.get("wod-optimizer-form").hidden, true);
   assert.equal(page.nodes.get("wod-optimizer-form").attrs["aria-busy"], "true");
   const job = page.workers[0].jobs.findLast(job => job.type === "solve");
+  assert.equal(job.input.objective, undefined);
   page.workers[0].onmessage({ data: { id: job.id, progress: "Choosing and socketing gems…" } });
   assert.equal(page.nodes.get("wo-phase").textContent, "Choosing and socketing gems…");
   page.workers[0].reply(page.result()); await generated;
@@ -90,6 +104,131 @@ test("the optimizer loads only when opened and previews without changing the cur
   assert.equal(page.nodes.get("wo-result-title").textContent, "Optimized wheel");
   assert.match(page.nodes.get("wo-result-stats").textContent, /1.27%/);
   assert.equal(page.current().code, "original-code");
+});
+
+test("the priority picker excludes skill boosts and leeches", async () => {
+  const page = setup(); await page.open();
+  const names = page.nodes.get("wo-perk").options.filter(option => option.value).map(option => option.textContent);
+  assert.ok(names.includes("Augmented Fierce Berserk"));
+  assert.ok(names.includes("Battle Instinct"));
+  assert.ok(names.every(name => !/Skill Boost|Mana Leech|Life Leech/.test(name)));
+});
+
+test("choosing a perk adds it immediately and removing it restores the option", async () => {
+  const page = setup(); await page.open();
+  const picker = page.nodes.get("wo-perk");
+  const goals = page.nodes.get("wo-goals");
+  assert.equal(picker.value, "");
+  await page.choosePerk(8);
+  assert.equal(picker.value, "");
+  const chosen = picker.options.find(option => option.value === "8");
+  assert.equal(chosen.disabled, true);
+  assert.equal(goals.children.length, 1);
+  assert.match(goals.textContent, /Battle Instinct/);
+  await goals.querySelectorAll("button")[0].click();
+  assert.equal(chosen.disabled, false);
+  assert.equal(goals.children.length, 0);
+});
+
+test("selected perks are implicitly required and only multi-tier perks show a Tier selector", async () => {
+  const page = setup(); await page.open();
+  const { nodes, workers } = page;
+  await page.choosePerk();
+  await page.choosePerk(8);
+
+  const [augmented, single] = nodes.get("wo-goals").children;
+  const [tier] = augmented.querySelectorAll("select");
+  assert.equal(tier.attrs["aria-label"], "Tier for Augmented Fierce Berserk");
+  assert.equal(augmented.querySelectorAll("label").length, 0);
+  assert.deepEqual(tier.options.map(option => option.value), ["1", "2"]);
+  assert.equal(single.querySelectorAll("select").length, 0);
+  assert.equal(nodes.get("wo-goals").querySelectorAll("input").length, 0);
+  assert.deepEqual(nodes.get("wo-goals").querySelectorAll("button").map(button => button.textContent), ["Remove", "Remove"]);
+  tier.value = "2"; await tier.fire("change");
+
+  const generated = nodes.get("wod-optimizer-form").fire("submit"); await flush();
+  const input = workers[0].jobs.findLast(job => job.type === "solve").input;
+  assert.deepEqual(Array.from(input.goals, goal => ({ ...goal })), [{ id: 10, target: 2 }, { id: 8, target: 1 }]);
+  workers[0].reply(page.result()); await generated;
+});
+
+test("Revelation targets are displayed in wheel order and submitted by native quadrant", async () => {
+  const page = setup(); await page.open();
+  const section = page.nodes.get("wo-revelations");
+  const targets = section.querySelectorAll("select");
+  assert.equal(section.querySelectorAll("label").length, 0);
+  assert.deepEqual(targets.map(select => select.attrs["aria-label"]), ["Executioner's Throw", "Combat Mastery", "Gift of Life", "Avatar of Steel"]);
+  assert.deepEqual(targets.map(select => select.dataset.quarter), [1, 2, 0, 3]);
+  targets[0].value = "1";
+  targets[1].value = "2";
+  targets[2].value = "3";
+  const generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
+  const [worker] = page.workers;
+  assert.deepEqual(Array.from(worker.jobs.find(job => job.type === "solve").input.revelation), [3, 1, 2, 0]);
+  worker.reply(page.result()); await generated;
+});
+
+test("switching vocation refreshes the requirements and changes the planner only on Apply", async () => {
+  const page = setup(); await page.open();
+  const { nodes, workers } = page;
+  const vocation = nodes.get("wo-vocation");
+  assert.equal(vocation.value, "knight");
+  await page.choosePerk();
+  nodes.get("wo-revelations").querySelectorAll("select")[0].value = "3";
+  nodes.get("wo-budget").value = "1250";
+  vocation.value = "druid";
+  await vocation.fire("change");
+  assert.equal(nodes.get("wo-goals").children.length, 0);
+  assert.match(nodes.get("wo-revelations").textContent, /Avatar of Nature/);
+  assert.match(nodes.get("wo-perk").textContent, /Augmented Strong Ice Wave/);
+  assert.match(nodes.get("wo-mastery-counts").textContent, /Twin Bursts/);
+  assert.doesNotMatch(nodes.get("wo-mastery-counts").textContent, /Combat Mastery/);
+  assert.equal(page.current().vocation, "knight");
+
+  const generated = nodes.get("wod-optimizer-form").fire("submit"); await flush();
+  const job = workers[0].jobs.findLast(job => job.type === "solve");
+  assert.equal(job.input.vocation, "druid");
+  assert.equal(job.input.code, undefined);
+  assert.equal(job.input.grades, undefined);
+  assert.equal(job.input.budget, 1250);
+  assert.deepEqual(Array.from(job.input.revelation), [0, 0, 0, 0]);
+  workers[0].reply({ ...page.result(), code: "druid-code", vocation: "druid", budget: 1250 }); await generated;
+  assert.equal(page.current().code, "original-code");
+  await nodes.get("wo-apply").click();
+  assert.equal(page.current().vocation, "druid");
+  await page.open();
+  assert.equal(vocation.value, "druid");
+  assert.equal(nodes.get("wo-allow-mastery").disabled, false);
+});
+
+test("switching vocations replaces the selectors immediately without starting a worker", async () => {
+  const page = setup(); await page.open();
+  const vocation = page.nodes.get("wo-vocation");
+  vocation.value = "monk";
+  await vocation.fire("change");
+  assert.match(page.nodes.get("wo-perk").textContent, /Augmented Chained Penance/);
+  vocation.value = "druid";
+  await vocation.fire("change");
+  assert.match(page.nodes.get("wo-perk").textContent, /Augmented Strong Ice Wave/);
+  assert.equal(page.workers.length, 0);
+  assert.equal(page.nodes.get("wo-generate").disabled, false);
+});
+
+test("the Optimizer link opens before planner initialization and keeps the build query on close", async () => {
+  const page = setup({ hash: "#Optimizer", plannerReady: false });
+  assert.equal(page.nodes.get("wo-dialog").open, true);
+  assert.equal(page.workers.length, 0);
+  page.changeCurrent({ vocation: "druid", code: "original-code" });
+  page.window.dispatchEvent({ type: "tibiapal:wheel-ready" });
+  await flush();
+  assert.equal(page.nodes.get("wo-vocation").value, "druid");
+  assert.equal(page.nodes.get("wo-generate").disabled, false);
+  await page.nodes.get("wo-close").click();
+  assert.equal(page.window.location.search, "?code=original-code");
+  assert.equal(page.window.location.hash, "");
+  page.window.location.hash = "#optimizer";
+  page.window.dispatchEvent({ type: "hashchange" });
+  assert.equal(page.nodes.get("wo-dialog").open, true);
 });
 
 test("applying a generated wheel uses native import and restores the original gem grades", async () => {
@@ -105,6 +244,20 @@ test("applying a generated wheel uses native import and restores the original ge
   assert.equal(page.nodes.get("wo-dialog").open, false);
   assert.equal(page.nodes.get("wo-open").focused, true);
   assert.equal(page.nodes.get("wo-open-label").textContent, "Edit optimization");
+});
+
+test("applying a wheel prefills unfinished greater gems after import", async () => {
+  const page = setup(); await page.open();
+  const pendingGems = [{ id: 2, basic1: 31, basic2: 0 }];
+  let prefilled;
+  page.window.addEventListener("tibiapal:wheel-prefill-gems", event => { prefilled = event.detail; });
+  const generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
+  page.workers[0].reply({ ...page.result(), pendingGems }); await generated;
+  assert.match(page.nodes.get("wo-result-gems").textContent, /Vessel 3 \(Greater\).*Hit Points and Physical Resistance prefilled/);
+  assert.equal(prefilled, undefined);
+  await page.nodes.get("wo-apply").click();
+  assert.deepEqual(prefilled, pendingGems);
+  assert.ok(page.calls.indexOf("native import") < page.calls.indexOf("tibiapal:wheel-prefill-gems"));
 });
 
 test("cancelling terminates the worker and keeps the original build", async () => {
@@ -146,72 +299,92 @@ test("infeasible requirements produce an explanation and no Apply action", async
   assert.equal(page.current().code, "original-code");
 });
 
-test("unaffordable Revelation targets show their missing progress instead of claiming success", async () => {
+test("an insufficient budget highlights the required minimum and raises the planner limit only on Apply", async () => {
   const page = setup(); await page.open();
+  page.nodes.get("wo-budget").value = "1300";
   const generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
-  page.workers[0].reply({ ...page.result(), targetsMet: false, domains: [{ name: "Twin Bursts", stage: 2, target: 3, progress: 975, targetProgress: 1000 }] });
+  page.workers[0].reply({ ...page.result(), requestedBudget: 1300, budget: 1325, spent: 1325, domains: [{ name: "Twin Bursts", stage: 3, target: 3, progress: 1000 }] });
   await generated;
   assert.equal(page.nodes.get("wo-result").hidden, false);
-  assert.equal(page.nodes.get("wo-result-title").textContent, "Closest wheel to your targets");
-  assert.match(page.nodes.get("wo-status").textContent, /Twin Bursts/);
-  assert.match(page.nodes.get("wo-status").textContent, /975 \/ 1,000/);
-  assert.match(page.nodes.get("wo-result-domains").textContent, /target Stage III/);
+  assert.equal(page.nodes.get("wo-result-title").textContent, "Minimum-point wheel");
+  const warning = page.nodes.get("wo-budget-warning");
+  assert.equal(warning.hidden, false);
+  assert.match(warning.textContent, /Insufficient promotion points. You entered 1,300/);
+  assert.match(warning.textContent, /at least 1,325 points \(25 more\)/);
+  assert.match(page.nodes.get("wo-result-summary").textContent, /Minimum promotion points1,325/);
+  assert.match(page.nodes.get("wo-result-domains").textContent, /Twin Bursts: Stage III/);
   assert.equal(page.current().code, "original-code");
-});
-
-test("gem use can be disabled or switched to automatic all-gem mode", async () => {
-  const page = setup({ configured: false }); await page.open();
-  assert.equal(page.nodes.get("wo-use-gems").checked, false);
-  assert.equal(page.nodes.get("wo-gem-controls").hidden, true);
-  page.nodes.get("wo-use-gems").checked = true; await page.nodes.get("wo-use-gems").fire("change");
-  assert.equal(page.nodes.get("wo-gem-controls").hidden, false);
-  assert.equal(page.nodes.get("wo-gem-mode").value, "all");
-  page.nodes.get("wo-gem-grade").value = "0";
-  const generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
-  const input = page.workers[0].jobs.findLast(job => job.type === "solve").input;
-  assert.equal(input.gemMode, "all"); assert.equal(input.gemGrade, 0);
-  page.workers[0].reply({ ...page.result(), gems: [{ vessel: 3, quality: 2, mods: [{ kind: "supreme", id: 5, grade: 0, name: "Revelation Mastery Gift of Life", effect: "+150 Gift of Life" }] }], grades: { "basic:31": 0, "basic:0": 0, "supreme:5": 0 } });
-  await generated;
-  assert.match(page.nodes.get("wo-result-gems").textContent, /Revelation Mastery Gift of Life \[I\]/);
+  assert.equal(page.nodes.get("wod-limitpoints").value, "");
   await page.nodes.get("wo-apply").click();
-  assert.equal(page.current().grades["basic:31"], 0);
-  assert.equal(page.current().code, "optimized-code");
+  assert.equal(page.nodes.get("wod-limitpoints").value, "1325");
 });
 
-test("the owned-gem editor sends full modifiers and ownership quantities", async () => {
-  const page = setup({ configured: false }); await page.open();
-  page.nodes.get("wo-use-gems").checked = true;
-  page.nodes.get("wo-gem-mode").value = "selected"; await page.nodes.get("wo-gem-mode").fire("change");
-  assert.equal(page.nodes.get("wo-gem-editor").hidden, false);
-  await page.nodes.get("wo-gem-add").click(); await page.nodes.get("wo-gem-add").click();
-  assert.equal(page.nodes.get("wo-gem-pool").children.length, 1);
-  const generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
-  const input = page.workers[0].jobs.findLast(job => job.type === "solve").input;
-  assert.equal(input.gemMode, "selected"); assert.equal(input.gemPool.length, 1);
-  const gem = input.gemPool[0];
-  assert.equal(gem.quality, 2); assert.equal(gem.basic1, 31); assert.equal(gem.basic2, 0); assert.equal(gem.supreme, 5); assert.equal(gem.count, 2);
-  page.workers[0].reply(page.result()); await generated;
+test("enabling Revelation Mastery sends only the entered quantities alongside the vessel minimum", async () => {
+  const page = setup(); await page.open();
+  const { nodes, workers } = page;
+  const checkbox = nodes.get("wo-allow-mastery");
+  const counts = nodes.get("wo-mastery-counts").querySelectorAll("input");
+  assert.equal(checkbox.checked, false);
+  assert.equal(nodes.get("wo-mastery-inventory").hidden, true);
+  assert.ok(counts.every(count => count.value === "0" && count.disabled));
+  checkbox.checked = true; await checkbox.fire("change");
+  assert.equal(nodes.get("wo-mastery-inventory").hidden, false);
+  assert.ok(counts.every(count => !count.disabled));
+  counts[0].value = "2";
+  counts[2].value = "1";
+  nodes.get("wo-vessels").value = "3";
+  const generated = nodes.get("wod-optimizer-form").fire("submit"); await flush();
+  const input = workers[0].jobs.findLast(job => job.type === "solve").input;
+  assert.equal(input.gemMode, "mastery");
+  assert.equal(input.minVessels, 3);
+  assert.deepEqual(Array.from(input.masteryGems, gem => [gem.id, gem.count]), [[22, 2], [5, 1]]);
+  assert.equal(input.gemGrade, undefined);
+  workers[0].reply({ ...page.result(), gems: [{ vessel: 3, quality: 2, mods: [{ kind: "supreme", id: 5, grade: 3, name: "Revelation Mastery Gift of Life", effect: "+225 Gift of Life" }] }], grades: { "supreme:5": 3 } });
+  await generated;
+  assert.match(nodes.get("wo-result-gems").textContent, /Revelation Mastery Gift of Life \[IV\]/);
+  await nodes.get("wo-apply").click();
+  assert.equal(page.current().grades["supreme:5"], 3);
 });
 
-test("disabled gem controls do not block generation and lower qualities hide inapplicable modifiers", async () => {
-  const page = setup({ configured: false }); await page.open();
-  page.nodes.get("wo-use-gems").checked = true; page.nodes.get("wo-gem-mode").value = "selected";
-  page.nodes.get("wo-gem-quality").value = "0"; await page.nodes.get("wo-gem-quality").fire("change");
-  assert.equal(page.nodes.get("wo-gem-basic2").disabled, true);
-  assert.equal(page.nodes.get("wo-gem-supreme").disabled, true);
-  page.nodes.get("wo-gem-count").value = "0";
-  page.nodes.get("wo-use-gems").checked = false; await page.nodes.get("wo-use-gems").fire("change");
-  assert.equal(page.nodes.get("wo-gem-count").disabled, true);
-  const generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
-  assert.equal(page.workers[0].jobs.findLast(job => job.type === "solve").input.gemMode, "none");
-  page.workers[0].reply(page.result()); await generated;
+test("an empty or disabled mastery inventory sends no mastery gems", async () => {
+  const page = setup(); await page.open();
+  const checkbox = page.nodes.get("wo-allow-mastery");
+  checkbox.checked = true; await checkbox.fire("change");
+  const form = page.nodes.get("wod-optimizer-form");
+  let generated = form.fire("submit"); await flush();
+  const [worker] = page.workers;
+  assert.equal(worker.jobs.findLast(job => job.type === "solve").input.masteryGems.length, 0);
+  worker.reply(page.result()); await generated;
+  await page.nodes.get("wo-edit").click();
+  const [count] = page.nodes.get("wo-mastery-counts").querySelectorAll("input");
+  count.value = "2";
+  checkbox.checked = false; await checkbox.fire("change");
+  assert.equal(count.disabled, true);
+  generated = form.fire("submit"); await flush();
+  assert.equal(worker.jobs.findLast(job => job.type === "solve").input.masteryGems.length, 0);
+  worker.reply(page.result()); await generated;
 });
 
-test("existing configured gems default to preservation with their current grades", async () => {
-  const page = setup({ configured: true }); await page.open();
-  assert.equal(page.nodes.get("wo-use-gems").checked, true);
-  assert.equal(page.nodes.get("wo-gem-mode").value, "current");
-  assert.equal(page.nodes.get("wo-gem-grade").disabled, true);
+test("the mouse wheel adjusts an enabled mastery quantity without scrolling the modal", async () => {
+  const page = setup(); await page.open();
+  const [count] = page.nodes.get("wo-mastery-counts").querySelectorAll("input");
+  let prevented = 0;
+  const scroll = (deltaY, ctrlKey = false) => count.fire("wheel", { deltaY, ctrlKey, preventDefault: () => { prevented++; } });
+  await scroll(-100);
+  assert.equal(count.value, "0");
+  assert.equal(prevented, 0);
+
+  const checkbox = page.nodes.get("wo-allow-mastery");
+  checkbox.checked = true; await checkbox.fire("change");
+  await scroll(-100);
+  assert.equal(count.value, "1");
+  await scroll(-100, true);
+  assert.equal(count.value, "1");
+  await scroll(100);
+  await scroll(100);
+  assert.equal(count.value, "0");
+  assert.equal(prevented, 3);
+  assert.deepEqual(page.calls, ["input", "input"]);
 });
 
 test("each opening takes the planner's promotion-point limit, including after editing the budget", async () => {
@@ -243,33 +416,32 @@ test("an empty planner limit leaves the editable optimizer budget in place", asy
   assert.equal(page.nodes.get("wo-budget").value, "1350");
 });
 
-test("Apply closes the modal and reopening preserves perks, targets, goals, and selected gems", async () => {
-  const page = setup({ configured: false }); await page.open();
-  await page.nodes.get("wo-add").click();
-  page.nodes.get("wo-objective").value = "health";
+test("Apply closes the modal and reopening preserves perks, targets, vessel minimum, and selected gems", async () => {
+  const page = setup(); await page.open();
+  await page.choosePerk();
+  page.nodes.get("wo-vessels").value = "2";
   page.nodes.get("wo-revelations").querySelectorAll("select")[1].value = "3";
-  page.nodes.get("wo-use-gems").checked = true;
-  page.nodes.get("wo-gem-mode").value = "selected";
-  await page.nodes.get("wo-gem-mode").fire("change");
-  await page.nodes.get("wo-gem-add").click();
+  page.nodes.get("wo-allow-mastery").checked = true;
+  await page.nodes.get("wo-allow-mastery").fire("change");
+  page.nodes.get("wo-mastery-counts").querySelectorAll("input")[0].value = "1";
   const generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
   page.workers[0].reply(page.result()); await generated;
   await page.nodes.get("wo-apply").click();
   assert.equal(page.nodes.get("wo-dialog").open, false);
   await page.open();
   assert.equal(page.nodes.get("wo-dialog").open, true);
-  assert.equal(page.nodes.get("wo-objective").value, "health");
+  assert.equal(page.nodes.get("wo-vessels").value, "2");
   assert.equal(page.nodes.get("wo-revelations").querySelectorAll("select")[1].value, "3");
   assert.equal(page.nodes.get("wo-goals").children.length, 1);
-  assert.equal(page.nodes.get("wo-gem-pool").children.length, 1);
-  assert.equal(page.nodes.get("wo-gem-mode").value, "selected");
-  assert.equal(page.workers[0].jobs.filter(job => job.type === "catalog").length, 1);
+  assert.equal(page.nodes.get("wo-mastery-counts").querySelectorAll("input")[0].value, "1");
+  assert.equal(page.nodes.get("wo-mastery-inventory").hidden, false);
+  assert.equal(page.workers[0].jobs.length, 1);
 });
 
 for (const method of ["close button", "Escape", "backdrop"]) {
   test(`closing via ${method} cancels generation and retains settings for the next opening`, async () => {
     const page = setup(); await page.open();
-    page.nodes.get("wo-objective").value = "mana";
+    page.nodes.get("wo-vessels").value = "3";
     const generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
     if (method === "close button") await page.nodes.get("wo-close").click();
     else if (method === "Escape") await page.nodes.get("wo-dialog").fire("cancel");
@@ -280,7 +452,7 @@ for (const method of ["close button", "Escape", "backdrop"]) {
     assert.equal(page.nodes.get("wo-generating").hidden, true);
     assert.equal(page.current().code, "original-code");
     await page.open();
-    assert.equal(page.nodes.get("wo-objective").value, "mana");
+    assert.equal(page.nodes.get("wo-vessels").value, "3");
     assert.equal(page.nodes.get("wo-generate").disabled, false);
     assert.equal(page.nodes.get("wo-open").focused, true);
   });
@@ -307,14 +479,16 @@ test("generation replaces the form with a summary at the top and keeps result ac
   assert.equal(page.nodes.get("wo-config-actions").hidden, true);
   assert.equal(page.nodes.get("wo-result-actions").hidden, false);
   assert.equal(page.nodes.get("wo-result-title").focused, true);
+  assert.equal(page.nodes.get("wo-budget-warning").hidden, true);
   assert.equal(page.nodes.get("wo-result-summary").children.length, 4);
+  assert.equal(page.nodes.get("wo-result-summary").children[1].children[1].textContent, "+30");
   assert.match(page.nodes.get("wo-result-summary").textContent, /1,000 \/ 1,000/);
   assert.match(page.nodes.get("wo-status").textContent, /Ready to apply/);
 });
 
 test("requirements and the current summary can be revisited without losing choices or regenerating", async () => {
   const page = setup(); await page.open();
-  await page.nodes.get("wo-add").click();
+  await page.choosePerk();
   const generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
   page.workers[0].reply(page.result()); await generated;
   page.nodes.get("wo-body").scrollTop = 300;
@@ -336,7 +510,7 @@ test("editing requirements invalidates the previous summary and failed generatio
   let generated = page.nodes.get("wod-optimizer-form").fire("submit"); await flush();
   page.workers[0].reply(page.result()); await generated;
   await page.nodes.get("wo-edit").click();
-  page.nodes.get("wo-objective").value = "mana";
+  page.nodes.get("wo-vessels").value = "3";
   await page.nodes.get("wod-optimizer-form").fire("change");
   assert.equal(page.nodes.get("wo-review").hidden, true);
   await page.nodes.get("wo-review").click();
@@ -348,5 +522,5 @@ test("editing requirements invalidates the previous summary and failed generatio
   assert.equal(page.nodes.get("wo-config-actions").hidden, false);
   assert.equal(page.nodes.get("wo-result-actions").hidden, true);
   assert.match(page.nodes.get("wo-status").textContent, /do not fit/);
-  assert.equal(page.nodes.get("wo-objective").value, "mana");
+  assert.equal(page.nodes.get("wo-vessels").value, "3");
 });

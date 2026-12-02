@@ -1,4 +1,5 @@
 <div class="WodOptimizer" id="wod-optimizer">
+  <script type="application/json" id="wo-catalog">{{ site.data.wheel_optimizer | jsonify }}</script>
   <button type="button" class="wo-launch" id="wo-open" aria-haspopup="dialog" aria-controls="wo-dialog"><span class="wo-launch-icon" aria-hidden="true">✦</span><span id="wo-open-label">Optimize wheel</span></button>
   <dialog class="wo-dialog" id="wo-dialog" aria-labelledby="wo-title" aria-describedby="wo-subtitle">
   <header class="wo-header">
@@ -7,57 +8,37 @@
   </header>
   <div class="wo-body" id="wo-body">
   <form id="wod-optimizer-form">
-    <p class="wo-intro">Choose your required perks first, then Revelation targets and a main goal. Enable gems to let the optimizer choose and socket them for your targets.</p>
+    <p class="wo-intro">After meeting your requirements, the optimizer prioritizes damage and healing, then skill boosts, then Hit Points.</p>
     <div class="wo-fields">
-      <label>Promotion points<input id="wo-budget" type="number" min="0" max="9999" step="1" value="1000" required></label>
-      <label>Minimum gem vessels<select id="wo-vessels">
-        <option value="0">No minimum</option><option value="1">1 vessel</option><option value="2">2 vessels</option><option value="3">3 vessels</option><option value="4">4 vessels</option><option value="5">5 vessels</option><option value="6">6 vessels</option><option value="7">7 vessels</option><option value="8">8 vessels</option>
+      <label>Vocation<select id="wo-vocation" disabled>
+        <option value="knight">Knight</option><option value="druid">Druid</option><option value="sorcerer">Sorcerer</option><option value="paladin">Paladin</option><option value="monk">Monk</option>
       </select></label>
+      <label>Promotion points<input id="wo-budget" type="number" min="0" max="9999" step="1" value="1000" required></label>
     </div>
     <fieldset>
-      <legend>1. Perks &amp; priorities</legend>
-      <p class="wo-help">Required perks must fit. Revelation targets come next, then other selected perks from top to bottom, followed by your main goal.</p>
-      <div class="wo-add"><label class="wo-sr-only" for="wo-perk">Perk to add</label><select id="wo-perk" disabled><option>Loading perks…</option></select><button type="button" id="wo-add" disabled>Add perk</button></div>
-      <ol class="wo-goals" id="wo-goals"></ol>
-    </fieldset>
-    <fieldset>
-      <legend>2. Revelation targets</legend>
-      <p class="wo-help">Higher requested stages are prioritized first. If a target does not fit alongside your required perks, the closest build is shown with its missing progress. Paths to required perks can still unlock other Revelation perks.</p>
-      <div class="wo-fields" id="wo-revelations"></div>
-      <label class="wo-required wo-allow-other"><input type="checkbox" id="wo-allow-other">Pursue other Revelation perks after my selected targets</label>
-    </fieldset>
-    <fieldset>
-      <legend>3. Main goal</legend>
-      <p class="wo-help">Uses the remaining points after your required perks, Revelation targets, and other selected perks.</p>
-      <label>Optimize for<select id="wo-objective">
-        <option value="damage">Damage &amp; healing bonus</option>
-        <option value="health">Hit points</option>
-        <option value="mana">Mana</option>
-        <option value="capacity">Capacity</option>
-        <option value="mitigation">Mitigation</option>
-      </select></label>
-    </fieldset>
-    <fieldset>
-      <legend>Gems</legend>
-      <label class="wo-required"><input type="checkbox" id="wo-use-gems">Use gems</label>
-      <div id="wo-gem-controls" hidden>
-        <div class="wo-fields wo-gem-settings">
-          <label>Available gems<select id="wo-gem-mode"><option value="all">Use all gems</option><option value="selected">Only my selected gems</option><option value="current">Keep gems currently in planner</option></select></label>
-          <label>Generated mod grade<select id="wo-gem-grade"><option value="3">Grade IV</option><option value="2">Grade III</option><option value="1">Grade II</option><option value="0">Grade I</option></select></label>
-        </div>
-        <p class="wo-help" id="wo-gem-help"></p>
-        <div id="wo-gem-editor" hidden>
-          <div class="wo-fields">
-            <label>Gem quality<select id="wo-gem-quality"><option value="2">Greater</option><option value="1">Regular</option><option value="0">Lesser</option></select></label>
-            <label>First modifier<select id="wo-gem-basic1"></select></label>
-            <label id="wo-gem-basic2-field">Second modifier<select id="wo-gem-basic2"></select></label>
-            <label id="wo-gem-supreme-field">Special modifier<select id="wo-gem-supreme"></select></label>
-            <label>Quantity<input type="number" id="wo-gem-count" min="1" max="8" step="1" value="1"></label>
-          </div>
-          <button type="button" id="wo-gem-add">Add available gem</button>
-          <ol class="wo-goals" id="wo-gem-pool"></ol>
-        </div>
+      <legend>1. Gems</legend>
+      <p class="wo-help">Unlocked lesser vessels get Hit Points. Regular vessels also get Physical Resistance.</p>
+      <div class="wo-fields">
+        <label>Minimum gem vessels<select id="wo-vessels">
+          <option value="0">No minimum</option><option value="1">1 vessel</option><option value="2">2 vessels</option><option value="3">3 vessels</option><option value="4">4 vessels</option><option value="5">5 vessels</option><option value="6">6 vessels</option><option value="7">7 vessels</option><option value="8">8 vessels</option>
+        </select></label>
       </div>
+      <label class="wo-required wo-toggle"><input type="checkbox" id="wo-allow-mastery" disabled>Allow use of Revelation Mastery gems</label>
+      <div id="wo-mastery-inventory" hidden>
+        <p class="wo-help">Enter how many Grade IV gems you have for each perk. The optimizer fills in the basic modifiers when it sockets a gem.</p>
+        <div class="wo-fields wo-mastery-counts" id="wo-mastery-counts"></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>2. Required Perks</legend>
+      <p class="wo-help">Add each perk and tier the wheel must unlock.</p>
+      <select id="wo-perk" aria-label="Perk to add" disabled><option>Loading perks…</option></select>
+      <ul class="wo-goals" id="wo-goals"></ul>
+    </fieldset>
+    <fieldset>
+      <legend>3. Required Revelation Perks</legend>
+      <p class="wo-help">Choose the minimum stage the wheel must reach for each perk.</p>
+      <div class="wo-fields" id="wo-revelations"></div>
     </fieldset>
   </form>
     <div class="wo-generating" id="wo-generating" hidden>
@@ -66,6 +47,7 @@
     </div>
   <section class="wo-result" id="wo-result" aria-labelledby="wo-result-title" hidden>
     <h3 id="wo-result-title" tabindex="-1">Generated wheel</h3>
+    <p class="wo-budget-warning" id="wo-budget-warning" role="alert" hidden></p>
     <p class="wo-help">Review your build, then apply it to the planner.</p>
     <dl class="wo-result-metrics" id="wo-result-summary"></dl>
     <div class="wo-result-grid">
@@ -73,7 +55,7 @@
       <section class="wo-result-card" aria-labelledby="wo-domains-title"><h4 id="wo-domains-title">Revelation perks</h4><ul id="wo-result-domains"></ul></section>
     </div>
     <details><summary>Unlocked perks</summary><ul id="wo-result-perks"></ul></details>
-    <details><summary>Socketed gems</summary><ul id="wo-result-gems"></ul></details>
+    <details><summary>Gem setup</summary><ul id="wo-result-gems"></ul></details>
   </section>
   </div>
   <footer class="wo-footer">

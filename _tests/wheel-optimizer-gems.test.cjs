@@ -14,11 +14,10 @@ const twinGem = { quality: 2, basic1: 31, basic2: 0, supreme: 75, count: 1 };
 test("all-gem mode sockets a mastery gem to reach Twin Bursts III with Healing Link at 1,300 points", async () => {
   const [engine, highs] = await ready;
   const result = core.solve(engine, highs, strings, { ...druid, gemMode: "all", gemGrade: 3 });
-  assert.equal(result.feasible, true); assert.equal(result.targetsMet, true);
+  assert.equal(result.feasible, true); assert.equal(result.requestedBudget, undefined);
   assert.ok(result.spent <= 1300);
   assert.equal(result.perks.find(perk => perk.name === "Healing Link")?.count, 1);
   assert.equal(result.domains.find(domain => domain.name === "Twin Bursts").stage, 3);
-  assert.equal(result.domains.find(domain => domain.name === "Avatar of Nature").stage, 0);
   assert.ok(result.gems.some(gem => gem.mods.some(mod => mod.kind === "supreme" && mod.id === 75)));
   assert.equal(result.gems.length, result.vesselCount);
   assert.equal(result.grades["supreme:75"], 3);
@@ -34,7 +33,7 @@ test("all-gem mode sockets a mastery gem to reach Twin Bursts III with Healing L
 test("selected gems respect quantities, quality, and grade I mastery values", async () => {
   const [engine, highs] = await ready;
   const result = core.solve(engine, highs, strings, { ...druid, gemMode: "selected", gemGrade: 0, gemPool: [twinGem] });
-  assert.equal(result.feasible, true); assert.equal(result.targetsMet, true);
+  assert.equal(result.feasible, true); assert.equal(result.requestedBudget, undefined);
   assert.equal(result.gems.length, 1);
   assert.equal(result.gems[0].quality, 2);
   assert.deepEqual(result.gems[0].mods.map(mod => mod.id), [31, 0, 75]);
@@ -52,12 +51,10 @@ test("selected gems respect quantities, quality, and grade I mastery values", as
 test("an unavailable mastery gem is never invented for a selected inventory", async () => {
   const [engine, highs] = await ready;
   const result = core.solve(engine, highs, strings, { ...druid, gemMode: "selected", gemGrade: 3, gemPool: [{ quality: 0, basic1: 31, count: 1 }] });
-  assert.equal(result.feasible, true); assert.equal(result.targetsMet, false);
-  assert.equal(result.domains.find(domain => domain.name === "Twin Bursts").progress, 975);
-  assert.equal(result.gems.length, 1);
-  assert.equal(result.gems[0].quality, 0);
-  assert.equal(result.gems[0].mods.length, 1);
-  assert.equal(result.gems[0].mods[0].id, 31);
+  assert.equal(result.feasible, true); assert.equal(result.requestedBudget, 1300);
+  assert.equal(result.spent, 1325);
+  assert.equal(result.domains.find(domain => domain.name === "Twin Bursts").stage, 3);
+  assert.ok(result.gems.every(gem => gem.quality === 0));
 });
 
 test("gems are removed from generated codes when gem use is disabled", async () => {
@@ -67,7 +64,7 @@ test("gems are removed from generated codes when gem use is disabled", async () 
     planner.onModChange(1, 31, 2); planner.onModChange(2, 0, 2); planner.onModChange(3, 75, 2);
     const source = planner.getCode();
     const result = core.solve(engine, highs, strings, { ...druid, code: source, gemMode: "none" });
-    assert.equal(result.feasible, true); assert.equal(result.targetsMet, false);
+    assert.equal(result.feasible, true); assert.equal(result.requestedBudget, 1300);
     assert.equal(result.gems.length, 0); assert.deepEqual(result.grades, {});
     assert.equal(planner.getCode(), source);
     planner.updateByCode(result.code);
@@ -75,6 +72,46 @@ test("gems are removed from generated codes when gem use is disabled", async () 
     try { assert.ok(vessels.every(vessel => !vessel.hasGem && vessel.keyBasicMod1 === -1 && vessel.keySupremeMod === -1)); }
     finally { vessels.forEach(vessel => { vessel.valueBasicMod1.delete(); vessel.valueBasicMod2.delete(); }); }
   } finally { planner.delete(); }
+});
+
+test("an empty mastery inventory exports active basics and prefill instructions for unlocked greater vessels", async () => {
+  const [engine, highs] = await ready;
+  const planner = new engine.SkillwheelPlanner(engine.EActiveVocation.Druid);
+  try {
+    planner.onModChange(1, 31, 2); planner.onModChange(2, 0, 2); planner.onModChange(3, 75, 2);
+    const result = core.solve(engine, highs, strings, { ...druid, code: planner.getCode(), minVessels: 3, gemMode: "mastery", masteryGems: [] });
+    assert.equal(result.feasible, true);
+    assert.equal(result.requestedBudget, 1300);
+    assert.ok(result.vesselCount >= 3);
+    assert.deepEqual(result.grades, { "basic:31": 3, "basic:0": 3 });
+    planner.updateByCode(result.code);
+    const vessels = read(planner.getVesselParameters());
+    try {
+      assert.deepEqual(result.pendingGems, vessels.filter(vessel => vessel.isUnlocked && vessel.vesselLevel === 2)
+        .map(vessel => ({ id: vessel.id, basic1: 31, basic2: 0 })));
+      for (const vessel of vessels) {
+        const filled = vessel.isUnlocked && vessel.vesselLevel < 2;
+        assert.equal(vessel.hasGem, filled);
+        assert.equal(vessel.keyBasicMod1, filled ? 31 : -1);
+        assert.equal(vessel.keyBasicMod2, filled && vessel.vesselLevel === 1 ? 0 : -1);
+        assert.equal(vessel.keySupremeMod, -1);
+      }
+      const hp = result.dedication.find(perk => perk.name === "Hit Points");
+      const nativeHp = read(planner.getGemsBasicModEffectSummary()).find(mod => mod.id === 10);
+      assert.equal(hp.value - hp.baseValue, nativeHp.value);
+    } finally { vessels.forEach(vessel => { vessel.valueBasicMod1.delete(); vessel.valueBasicMod2.delete(); }); }
+  } finally { planner.delete(); }
+});
+
+test("mastery inventory accepts only compatible modifiers and whole owned quantities at Grade IV", async () => {
+  const [engine] = await ready;
+  const catalog = core.inspect(engine, strings, "druid");
+  const input = { ...druid, gemMode: "mastery", gemGrade: 0 };
+  const pool = gems.prepare(catalog, { ...input, masteryGems: [{ id: 75, count: 2 }, { id: 5, count: 1 }] });
+  assert.deepEqual(pool.candidates.filter(gem => gem.quality === 2).map(gem => [gem.supreme, gem.count, gem.mastery.points]), [[75, 2, 225], [5, 1, 225]]);
+  for (const masteryGems of [[{ id: 1, count: 1 }], [{ id: 21, count: 1 }], [{ id: 75, count: 1.5 }], [{ id: 75, count: 1 }, { id: 75, count: 2 }]]) {
+    assert.throws(() => gems.prepare(catalog, { ...input, masteryGems }), /whole quantity/);
+  }
 });
 
 test("a mixed inventory never exceeds ownership counts or places gems in the wrong vessels", async () => {
