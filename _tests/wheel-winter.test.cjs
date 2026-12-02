@@ -122,7 +122,7 @@ async function bridge(t, { ready = true } = {}) {
   let p;
   const parent = { postMessage: message => messages.push(message) };
   const location = { origin: "https://tibiapal.com", search: "?embed=damage", href: "https://tibiapal.com/wheel-planner?embed=damage" };
-  const window = { parent, location, createModule: async () => module, addEventListener: (name, callback) => { listeners[name] = callback; }, setTimeout: () => 1 };
+  const window = { parent, location, createModule: async () => module, addEventListener: (name, callback) => { listeners[name] = callback; }, dispatchEvent: event => listeners[event.type]?.(event), setTimeout: () => 1 };
   const document = {
     documentElement: { classList: { add() {} } },
     addEventListener: (name, callback) => { docListeners[name] = callback; },
@@ -135,7 +135,7 @@ async function bridge(t, { ready = true } = {}) {
     },
   };
   vm.runInNewContext(fs.readFileSync(path.join(root, "scripts/wheel-damage-bridge.js"), "utf8"), {
-    window, document, URLSearchParams, URL, clearTimeout() {}, fetch: async () => ({ ok: true, json: async () => strings }),
+    window, document, Event, URLSearchParams, URL, clearTimeout() {}, fetch: async () => ({ ok: true, json: async () => strings }),
   });
   await window.createModule();
   p = planner(t, module);
@@ -150,14 +150,38 @@ async function bridge(t, { ready = true } = {}) {
     listeners.message({ origin: location.origin, source: parent, data: { type, ...data } });
     await new Promise(resolve => setImmediate(resolve));
   }
-  return { p, module, message, messages, signalReady };
+  return { p, module, message, messages, signalReady, window };
 }
-test("embedded build replies wait for the native perk summary", async t => {
-  const { p, message, messages, signalReady } = await bridge(t, { ready: false });
+test("the live planner prefills an unlocked greater vessel and leaves its special modifier empty", async t => {
+  const { p, module, window } = await bridge(t);
+  for (const key of ["QTL0", "QTL3", "QBR0", "QTR0", "QTR3"]) p.fillSkill(module.EGridTile[key]);
+  p.onModChange(3, 5, 2);
+  const code = p.getCode();
+  assert.equal(vessels(p)[2].isUnlocked, true);
+  assert.equal(vessels(p)[4].isUnlocked, false);
+  window.dispatchEvent({ type: "tibiapal:wheel-prefill-gems", detail: [{ id: 2, basic1: 31, basic2: 0 }, { id: 4, basic1: 31, basic2: 0 }] });
+  const [, , greater, , locked] = vessels(p);
+  assert.equal(greater.keyBasicMod1, 31);
+  assert.equal(greater.keyBasicMod2, 0);
+  assert.equal(greater.keySupremeMod, -1);
+  assert.equal(greater.hasGem, false);
+  assert.equal(locked.keyBasicMod1, -1);
+  assert.equal(p.getCode(), code);
+  assert.deepEqual(read(p.getGemsBasicModEffectSummary()), []);
+  p.onModChange(3, 5, 2);
+  assert.equal(vessels(p)[2].hasGem, true);
+  assert.notEqual(p.getCode(), code);
+});
+test("embedded build replies and the optimizer wait for native initialization", async t => {
+  const { p, message, messages, signalReady, window } = await bridge(t, { ready: false });
   assert.match(p.getCode(), /^K1/);
+  let initialized = false;
+  window.addEventListener("tibiapal:wheel-initialized", () => { initialized = window.tibiapalWheelSnapshot().initialized; });
+  assert.equal(window.tibiapalWheelSnapshot().initialized, false);
   await message("tibiapal:request-wheel-build");
   assert.equal(messages.length, 0);
   await signalReady();
+  assert.equal(initialized, true);
   assert.equal(messages.length, 1);
   assert.equal(messages[0].payload.code, p.getCode());
 });

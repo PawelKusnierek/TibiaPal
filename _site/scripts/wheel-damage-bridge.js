@@ -16,6 +16,8 @@
   let publishTimer = null;
   let refreshTimer = null;
   let wheelModule = null;
+  let activePlanner = null;
+  let plannerInitialized = false;
   let parentRequestedBuild = false;
   const plannerReady = new Promise((resolve) => {
     window.addEventListener("tibiapal:wheel-ready", resolve, { once: true });
@@ -55,6 +57,7 @@
       const prototype = module.SkillwheelPlanner?.prototype;
       wrapEngineMethod(prototype, "getVesselParameters", function (original, args) {
         const result = original.apply(this, args);
+        activePlanner = this;
         window.__tibiapalWheelVessels = listOf(result).map((vessel) => ({
           isUnlocked: vessel.isUnlocked, hasGem: vessel.hasGem, vesselLevel: vessel.vesselLevel,
           keyBasicMod1: vessel.keyBasicMod1, keyBasicMod2: vessel.keyBasicMod2, keySupremeMod: vessel.keySupremeMod,
@@ -92,6 +95,15 @@
   }
 
   wrapWheelEngine();
+
+  // Read-only snapshot for standalone tools, including embedded planners whose
+  // grade preferences deliberately do not travel through the address bar.
+  window.tibiapalWheelSnapshot = () => ({
+    initialized: plannerInitialized,
+    code: document.querySelector("#wod-code")?.textContent?.trim() ?? "",
+    vocation: vocation(),
+    grades: { ...gemGrades },
+  });
 
   function cleanName(value) {
     return String(value ?? "").split("|")[0].replace(/^Aug\.\s*/i, "Augmented ").trim();
@@ -553,6 +565,21 @@
     scheduleRefresh();
   });
 
+  window.addEventListener("tibiapal:wheel-prefill-gems", (event) => {
+    const planner = activePlanner;
+    if (!planner || planner.isDeleted?.() || !Array.isArray(event.detail)) return;
+    const vessels = window.__tibiapalWheelVessels;
+    for (const { id, basic1, basic2 } of event.detail) {
+      const vessel = vessels[id];
+      if (!vessel?.isUnlocked || vessel.vesselLevel !== 2 || vessel.hasGem) continue;
+      if (vessel.keySupremeMod >= 0) planner.onModChange(3, -1, id);
+      planner.onModChange(1, basic1, id);
+      planner.onModChange(2, basic2, id);
+    }
+    refreshPlanner();
+    scheduleRefresh();
+  });
+
   window.addEventListener("message", (event) => {
     if (!embedded || event.origin !== window.location.origin || event.source !== window.parent) return;
     if (event.data?.type === "tibiapal:request-wheel-build") {
@@ -607,6 +634,8 @@
     });
     await plannerReady;
     if (!initialQuery.get("code") && !initialQuery.get("winter")) setVocation(initialQuery.get("vocation"));
+    plannerInitialized = true;
+    window.dispatchEvent(new Event("tibiapal:wheel-initialized"));
     scheduleRefresh();
   });
 })();
