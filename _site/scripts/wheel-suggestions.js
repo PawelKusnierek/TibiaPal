@@ -1,8 +1,9 @@
 (function () {
   "use strict";
 
-  document.addEventListener("DOMContentLoaded", () => {
-    if (!document.getElementById("wod-suggestions")) return;
+  if (window.parent !== window) return;
+
+  window.addEventListener("tibiapal:wheel-initialized", () => {
     const data = JSON.parse(document.getElementById("wod-suggestions-data").textContent);
     const select = document.getElementById("wod-suggestion");
     const status = document.getElementById("wod-suggestion-status");
@@ -25,6 +26,7 @@
       builds = data[vocation]?.builds ?? [];
       select.replaceChildren(new Option("Choose a wheel template…", ""));
       builds.forEach((build, index) => select.add(new Option(buildLabel(build), String(index))));
+      select.disabled = builds.length === 0;
       showStatus();
     }
 
@@ -39,22 +41,15 @@
       showStatus();
       const build = builds[select.value];
       if (!build) return;
-      if (!window.wodPlannerRefresh?.()) {
-        select.value = "";
-        showStatus("The planner is still loading. Please select the build again in a moment.");
-        return;
-      }
-      const code = new URL(build.link, window.location.href).searchParams.get("code");
-      if (!code) return;
+      select.value = "";
       // Use the existing importer so canvas, perks, vocation and URL all update together.
       const input = document.getElementById("wod-code-input");
-      input.value = code;
-      document.getElementById("wod-code-input-mobile").value = code;
+      input.value = build.link;
       document.getElementById("wod-code-import").click();
       const invalid = !document.getElementById("wod-code-invalid").classList.contains("hide");
-      showStatus(invalid ? "This wheel could not be loaded. Please try another build." : `Loaded: ${buildLabel(build)}. You can now adjust the wheel.`);
+      showStatus(invalid ? "This wheel could not be loaded. Please try another build." : `Loaded ${buildLabel(build)}.`);
     });
 
     syncVocation();
-  });
+  }, { once: true });
 })();
