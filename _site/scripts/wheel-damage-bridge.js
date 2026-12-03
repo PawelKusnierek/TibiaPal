@@ -1,7 +1,10 @@
 (function () {
   const embedded = window.parent !== window;
-  if (embedded) document.documentElement.classList.add("planner-embed");
   const initialQuery = new URLSearchParams(window.location.search);
+  if (embedded) {
+    document.documentElement.classList.add("planner-embed");
+    if (initialQuery.get("embed") === "damage") document.documentElement.classList.add("planner-embed-damage");
+  }
   const summaryIds = ["wod-dedication-perks", "wod-conviction-perks", "wod-revelation-perks", "wod-gem-perks"];
   const gradeLabels = ["I", "II", "III", "IV"];
   const supportedVocations = new Set(["knight", "paladin", "sorcerer", "druid", "monk"]);
