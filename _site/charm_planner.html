@@ -47,12 +47,12 @@
     <link rel="shortcut icon" href=/images/crystalcoin.ico type="image/x-icon">
 
     <!-- css files -->
-    <link rel="stylesheet" href="/css/main.css?v=20261201-29">
+    <link rel="stylesheet" href="/css/main.css?v=20261207-1">
     
 
     <!-- javascript files -->
-    <script src="scripts/charm_planner.js?v=20261201-2"></script>
-    <script src="/scripts/onload.js?v=20261201-2"></script>
+    <script src="scripts/charm_planner.js?v=20261207-1"></script>
+    <script src=/scripts/onload.js></script>
 
     <!-- extra googleapi fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
@@ -72,8 +72,7 @@
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 </head>
 
-<body class="tibiapal-site">
-    <a class="skip-link" href="#main-content">Skip to content</a>
+<body>
     <div id="mobile-top-ad">
         <!-- Mobile Top Banner (Responsive) -->
         <ins class="adsbygoogle"
@@ -91,19 +90,19 @@
             <div class="tibiatrade_span">
                 Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a>
             </div>
-            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="auto"></iframe>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
         </div>
     
         <div id="header">
-            <a class="site-brand" href="/" aria-label="TibiaPal home">
-                <img class="site-brand__logo" src="/images/mainlogo.png" width="144" height="162" alt="">
+            <a href="/">
+                <img src=/images/mainlogo.png style="width:100px" alt="TibiaPal beaver logo">
             </a>
         </div>
 
         <div id="banner">
             
             <span class="tibiatrade_span">Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a></span>
-            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="auto"></iframe>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
                 <!--<a href="https://store.steampowered.com/app/2948410/Talus/" target="_blank">
                     <img src=/images/talus/small_capsule.png style="width:300px"  alt="Logo of upcoming ARPG 'Talus'">
                 </a>-->
@@ -113,7 +112,7 @@
     <!--
 <span style="color:red">NEW!</span>
 !-->
-<nav id="left-sidebar" aria-label="Main navigation">
+<nav id="left-sidebar">
     <div class="nav-section">GENERAL</div>
         <div class="nav-item"> <a href="/">
                 <div class="nav-image-container"><img class="nav-image" src=/images/icon-news.gif>Latest News</div>
@@ -132,7 +131,7 @@
                 <div class="nav-image-container"><img class="nav-image" src=/images/tibiatrade_favicon.png>TibiaTrade.gg - Partner Fansite</div>
                 </a>
         </div>
-
+    </div>
 
     <div class="nav-section">TOOLS</div>
     <div class="nav-item"><a href="/tibialootsplit">
@@ -152,9 +151,9 @@
             <div class="nav-image-container"><img class="nav-image" src=/images/wheel_of_destiny.png>Wheel of Destiny Planner
             </div>
         </a></div>
+    </div>
 
-
-    <div class="nav-section">GUIDES &amp; REFERENCES</div>
+    <div class="nav-section">GUIDES / REFERENCES</div>
     <div class="nav-item"><a href="/hunting">
             <div class="nav-image-container"><img class="nav-image" src=/images/Sword.gif>Hunting
                 Places</div>
@@ -186,7 +185,7 @@
             <div class="nav-image-container"><img class="nav-image" src=/images/youtube-icon.png>YouTube Videos &
                 Guides</div>
         </a></div>
-
+    </div>
 
     <div class="nav-section">CALCULATORS</div>
     <div class="nav-item"><a href="/exercise">
@@ -230,20 +229,11 @@
         </a></div>
 </nav>
 
-
-    <header class="mobile-header">
-        <a class="mobile-header__brand" href="/" aria-label="TibiaPal home">
-            <img src="/images/mainlogo.png" width="44" height="50" alt="">
-            <span>TibiaPal<small>Tools &amp; guides</small></span>
-        </a>
-        <button class="nav-toggle" type="button" onclick="toggleNavigation()" aria-controls="left-sidebar" aria-expanded="false">
-            <span class="nav-toggle__icon" aria-hidden="true">☰</span>
-            <span class="nav-toggle__label">Menu</span>
-        </button>
-    </header>
-    <div class="nav-backdrop" hidden aria-hidden="true"></div>
-
-    <section id="main-content" tabindex="-1">
+    
+    <!-- Navigation toggle button for mobile -->
+    <button class="nav-toggle" onclick="toggleNavigation()" style="display: none;">☰ Menu</button>
+    
+    <section id="main-content">
     <section class="charm-planner" aria-labelledby="charm-planner-title">
     <header class="cp-header">
         <h1 id="charm-planner-title">Charm Planner</h1>
@@ -294,11 +284,11 @@
                 <button type="button" class="tablinks active" data-panel="Major Charms" aria-pressed="true" onclick="show_tab(event, 'Major Charms')">Major charms <span>14</span></button>
                 <button type="button" class="tablinks" data-panel="Minor Charms" aria-pressed="false" onclick="show_tab(event, 'Minor Charms')">Minor charms <span>11</span></button>
             </div>
-            <p class="cp-help">Choose a stage for each charm. Select 0 to remove it from your plan.</p>
+            <p class="cp-help">Left-click a charm to add one stage or right-click to remove one. You can also select a stage directly.</p>
     <div id="Major Charms" class="tabcontent" style="display: block">
         <div id="planner_major_charms" class="cp-grid">
             <article class="charm_div" id="low_blow" data-charm="low_blow" data-stage="0" aria-label="Low Blow">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Low Blow">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Low Blow">
                     <span class="cp-charm-name">Low Blow</span>
                     <img src="/images/charms/low_blow.png" width="64" height="64" alt="">
                 </button>
@@ -309,7 +299,7 @@
                 <p class="cp-cost"><span>Stage costs</span>800 / 1,200 / 4,000</p>
             </article>
             <article class="charm_div" id="savage_blow" data-charm="savage_blow" data-stage="0" aria-label="Savage Blow">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Savage Blow">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Savage Blow">
                     <span class="cp-charm-name">Savage Blow</span>
                     <img src="/images/charms/savage_blow.png" width="64" height="64" alt="">
                 </button>
@@ -320,7 +310,7 @@
                 <p class="cp-cost"><span>Stage costs</span>800 / 1,200 / 4,000</p>
             </article>
             <article class="charm_div" id="overpower" data-charm="overpower" data-stage="0" aria-label="Overpower">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Overpower">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Overpower">
                     <span class="cp-charm-name">Overpower</span>
                     <img src="/images/charms/overpower.png" width="64" height="64" alt="">
                 </button>
@@ -331,7 +321,7 @@
                 <p class="cp-cost"><span>Stage costs</span>600 / 900 / 3,000</p>
             </article>
             <article class="charm_div" id="overflux" data-charm="overflux" data-stage="0" aria-label="Overflux">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Overflux">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Overflux">
                     <span class="cp-charm-name">Overflux</span>
                     <img src="/images/charms/overflux.png" width="64" height="64" alt="">
                 </button>
@@ -342,7 +332,7 @@
                 <p class="cp-cost"><span>Stage costs</span>600 / 900 / 3,000</p>
             </article>
             <article class="charm_div" id="carnage" data-charm="carnage" data-stage="0" aria-label="Carnage">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Carnage">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Carnage">
                     <span class="cp-charm-name">Carnage</span>
                     <img src="/images/charms/carnage.png" width="64" height="64" alt="">
                 </button>
@@ -353,7 +343,7 @@
                 <p class="cp-cost"><span>Stage costs</span>600 / 900 / 3,000</p>
             </article>
             <article class="charm_div" id="parry" data-charm="parry" data-stage="0" aria-label="Parry">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Parry">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Parry">
                     <span class="cp-charm-name">Parry</span>
                     <img src="/images/charms/parry.png" width="64" height="64" alt="">
                 </button>
@@ -364,7 +354,7 @@
                 <p class="cp-cost"><span>Stage costs</span>400 / 600 / 2,000</p>
             </article>
             <article class="charm_div" id="dodge" data-charm="dodge" data-stage="0" aria-label="Dodge">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Dodge">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Dodge">
                     <span class="cp-charm-name">Dodge</span>
                     <img src="/images/charms/dodge.png" width="64" height="64" alt="">
                 </button>
@@ -375,7 +365,7 @@
                 <p class="cp-cost"><span>Stage costs</span>240 / 360 / 1,200</p>
             </article>
             <article class="charm_div" id="wound" data-charm="wound" data-stage="0" aria-label="Wound">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Wound">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Wound">
                     <span class="cp-charm-name">Wound</span>
                     <img src="/images/charms/wound.png" width="64" height="64" alt="">
                 </button>
@@ -386,7 +376,7 @@
                 <p class="cp-cost"><span>Stage costs</span>240 / 360 / 1,200</p>
             </article>
             <article class="charm_div" id="poison" data-charm="poison" data-stage="0" aria-label="Poison">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Poison">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Poison">
                     <span class="cp-charm-name">Poison</span>
                     <img src="/images/charms/poison.png" width="64" height="64" alt="">
                 </button>
@@ -397,7 +387,7 @@
                 <p class="cp-cost"><span>Stage costs</span>240 / 360 / 1,200</p>
             </article>
             <article class="charm_div" id="freeze" data-charm="freeze" data-stage="0" aria-label="Freeze">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Freeze">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Freeze">
                     <span class="cp-charm-name">Freeze</span>
                     <img src="/images/charms/freeze.png" width="64" height="64" alt="">
                 </button>
@@ -408,7 +398,7 @@
                 <p class="cp-cost"><span>Stage costs</span>320 / 480 / 1,600</p>
             </article>
             <article class="charm_div" id="zap" data-charm="zap" data-stage="0" aria-label="Zap">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Zap">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Zap">
                     <span class="cp-charm-name">Zap</span>
                     <img src="/images/charms/zap.png" width="64" height="64" alt="">
                 </button>
@@ -419,7 +409,7 @@
                 <p class="cp-cost"><span>Stage costs</span>320 / 480 / 1,600</p>
             </article>
             <article class="charm_div" id="curse" data-charm="curse" data-stage="0" aria-label="Curse">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Curse">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Curse">
                     <span class="cp-charm-name">Curse</span>
                     <img src="/images/charms/curse.png" width="64" height="64" alt="">
                 </button>
@@ -430,7 +420,7 @@
                 <p class="cp-cost"><span>Stage costs</span>360 / 540 / 1,800</p>
             </article>
             <article class="charm_div" id="enflame" data-charm="enflame" data-stage="0" aria-label="Enflame">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Enflame">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Enflame">
                     <span class="cp-charm-name">Enflame</span>
                     <img src="/images/charms/enflame.png" width="64" height="64" alt="">
                 </button>
@@ -441,7 +431,7 @@
                 <p class="cp-cost"><span>Stage costs</span>400 / 600 / 2,000</p>
             </article>
             <article class="charm_div" id="divine_wrath" data-charm="divine_wrath" data-stage="0" aria-label="Divine Wrath">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Divine Wrath">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Divine Wrath">
                     <span class="cp-charm-name">Divine Wrath</span>
                     <img src="/images/charms/divine_wrath.png" width="64" height="64" alt="">
                 </button>
@@ -456,7 +446,7 @@
     <div id="Minor Charms" class="tabcontent">
         <div id="planner_minor_charms" class="cp-grid">
             <article class="charm_div" id="fatal_hold" data-charm="fatal_hold" data-stage="0" aria-label="Fatal Hold">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Fatal Hold">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Fatal Hold">
                     <span class="cp-charm-name">Fatal Hold</span>
                     <img src="/images/charms/fatal_hold.png" width="64" height="64" alt="">
                 </button>
@@ -467,7 +457,7 @@
                 <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
             </article>
             <article class="charm_div" id="void_inversion" data-charm="void_inversion" data-stage="0" aria-label="Void Inversion">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Void Inversion">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Void Inversion">
                     <span class="cp-charm-name">Void Inversion</span>
                     <img src="/images/charms/void_inversion.png" width="64" height="64" alt="">
                 </button>
@@ -478,7 +468,7 @@
                 <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
             </article>
             <article class="charm_div" id="vampiric_embrace" data-charm="vampiric_embrace" data-stage="0" aria-label="Vampiric Embrace">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Vampiric Embrace">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Vampiric Embrace">
                     <span class="cp-charm-name">Vampiric Embrace</span>
                     <img src="/images/charms/vampiric_embrace.png" width="64" height="64" alt="">
                 </button>
@@ -489,7 +479,7 @@
                 <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
             </article>
             <article class="charm_div" id="voids_call" data-charm="voids_call" data-stage="0" aria-label="Void's Call">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Void's Call">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Void's Call">
                     <span class="cp-charm-name">Void's Call</span>
                     <img src="/images/charms/voids_call.png" width="64" height="64" alt="">
                 </button>
@@ -500,7 +490,7 @@
                 <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
             </article>
             <article class="charm_div" id="gut" data-charm="gut" data-stage="0" aria-label="Gut">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Gut">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Gut">
                     <span class="cp-charm-name">Gut</span>
                     <img src="/images/charms/gut.png" width="64" height="64" alt="">
                 </button>
@@ -511,7 +501,7 @@
                 <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
             </article>
             <article class="charm_div" id="scavenge" data-charm="scavenge" data-stage="0" aria-label="Scavenge">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Scavenge">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Scavenge">
                     <span class="cp-charm-name">Scavenge</span>
                     <img src="/images/charms/scavenge.png" width="64" height="64" alt="">
                 </button>
@@ -522,7 +512,7 @@
                 <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
             </article>
             <article class="charm_div" id="adrenaline_burst" data-charm="adrenaline_burst" data-stage="0" aria-label="Adrenaline Burst">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Adrenaline Burst">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Adrenaline Burst">
                     <span class="cp-charm-name">Adrenaline Burst</span>
                     <img src="/images/charms/adrenaline_burst.png" width="64" height="64" alt="">
                 </button>
@@ -533,7 +523,7 @@
                 <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
             </article>
             <article class="charm_div" id="cleanse" data-charm="cleanse" data-stage="0" aria-label="Cleanse">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Cleanse">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Cleanse">
                     <span class="cp-charm-name">Cleanse</span>
                     <img src="/images/charms/cleanse.png" width="64" height="64" alt="">
                 </button>
@@ -544,7 +534,7 @@
                 <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
             </article>
             <article class="charm_div" id="cripple" data-charm="cripple" data-stage="0" aria-label="Cripple">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Cripple">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Cripple">
                     <span class="cp-charm-name">Cripple</span>
                     <img src="/images/charms/cripple.png" width="64" height="64" alt="">
                 </button>
@@ -555,7 +545,7 @@
                 <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
             </article>
             <article class="charm_div" id="numb" data-charm="numb" data-stage="0" aria-label="Numb">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Numb">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Numb">
                     <span class="cp-charm-name">Numb</span>
                     <img src="/images/charms/numb.png" width="64" height="64" alt="">
                 </button>
@@ -566,7 +556,7 @@
                 <p class="cp-cost"><span>Stage costs</span>100 / 150 / 225</p>
             </article>
             <article class="charm_div" id="bless" data-charm="bless" data-stage="0" aria-label="Bless">
-                <button type="button" class="cp-charm-pick" data-charm-inspect aria-label="View the effect of Bless">
+                <button type="button" class="cp-charm-pick" aria-label="Add one stage to Bless">
                     <span class="cp-charm-name">Bless</span>
                     <img src="/images/charms/bless.png" width="64" height="64" alt="">
                 </button>
@@ -590,12 +580,11 @@
                 <article class="feature-item feature-item--discord">
                     <header class="content-top">
                         <span class="feature-item__eyebrow">Community</span>
-                        <h4 class="feature-item__title">TibiaPal Discord</h4>
+                        <h4 class="feature-item__title">Join the TibiaPal & Kusnier Discord</h4>
                     </header>
-                    <a class="feature-item__cta discord-join" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
-                        <img src="/images/site-decor/discord.svg" width="20" height="20" alt="">
-                        <span>Join Discord</span>
-                    </a>
+                    <a class="feature-item__cta" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
+                        discord.gg/Kusnier
+                    </a><br>
                 </article>
                 
                 <!-- IglaOTS -->
@@ -674,9 +663,7 @@
             <br>
         </aside>
         <aside id="left-footer-space"></aside>
-        <footer id="footer">
-            <div class="site-footer__ornament" aria-hidden="true"></div>
-            <p class="site-footer__text">TibiaPal · Tibia tools &amp; guides · Created by Kusnier</p><!--
+        <footer id="footer"><!--
             <p id="footerParagraph">
                 Tibia and all products related to Tibia are copyrighted by <a href="https://www.cipsoft.com"
                     target="_blank">CipSoft GmbH</a>. The official

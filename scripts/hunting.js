@@ -1,5 +1,3 @@
-let huntingRestoring = false;
-
 function apply_level_filter() {
 	let vocation = get_active_vocation()
 	apply_combined_filters(vocation);
@@ -10,13 +8,6 @@ function apply_weapon_type_filter() {
 	apply_combined_filters(vocation);
 }
 
-function huntingMinimum(id) {
-	const input = document.getElementById(id);
-	if (!input || input.value.trim() === '') return null;
-	const value = Number(input.value);
-	return Number.isFinite(value) && value >= 0 ? value : null;
-}
-
 function apply_combined_filters(vocation) {
 	const levelFilter = document.getElementById("levelFilter_" + vocation);
 	const weaponTypeFilter = document.getElementById("weaponTypeFilter_" + vocation);
@@ -24,12 +15,7 @@ function apply_combined_filters(vocation) {
 	const playerLevel = levelFilter && levelFilter.value ? parseInt(levelFilter.value) : null;
 	const weaponType = weaponTypeFilter ? weaponTypeFilter.value : "All";
 	
-	// Raw exp is compared in thousands; loot is compared in gold pieces.
-	const minimumExp = huntingMinimum('rawExpFilter_' + vocation);
-	const minimumLoot = huntingMinimum('lootFilter_' + vocation);
-	filter_hunting_table_combined(playerLevel, weaponType, vocation, minimumExp, minimumLoot);
-	updateHuntingResults(vocation);
-	if (!huntingRestoring && vocation === get_active_vocation()) syncHuntingUrl();
+	filter_hunting_table_combined(playerLevel, weaponType, vocation);
 	
 	// Reapply color coding after filtering
 	setTimeout(() => {
@@ -37,15 +23,15 @@ function apply_combined_filters(vocation) {
 	}, 10);
 }
 
-function filter_hunting_table_combined(level_filter, weapon_type, vocation, minimum_exp = null, minimum_loot = null) {
+function filter_hunting_table_combined(level_filter, weapon_type, vocation) {
 	let hunting_table = document.getElementById("hunting_table_" + vocation);
 	let number_of_rows = hunting_table.rows.length;
 	unfilter_hunting_table(vocation);
 	
 	// If no filters are set, show all rows
 	const bothForksCheckbox = document.getElementById("bothForksFilter_druid");
-	const bothForksActive = vocation === 'druid' && bothForksCheckbox && bothForksCheckbox.checked;
-	if ((level_filter === null || level_filter === 0) && weapon_type === "All" && !bothForksActive && minimum_exp === null && minimum_loot === null) {
+	const bothForksActive = bothForksCheckbox && bothForksCheckbox.checked;
+	if ((level_filter === null || level_filter === 0) && weapon_type === "All" && !bothForksActive) {
 		return;
 	}
 	
@@ -79,15 +65,6 @@ function filter_hunting_table_combined(level_filter, weapon_type, vocation, mini
 			}
 		}
 
-		const expText = hunting_table.rows[i].cells[2].textContent.trim();
-		const lootText = hunting_table.rows[i].cells[3].textContent.trim();
-		if (minimum_exp !== null && (!/\d/.test(expText) || extractExpValue(expText) < minimum_exp)) {
-			should_hide = true;
-		}
-		if (minimum_loot !== null && (!/\d/.test(lootText) || extractLootValue(lootText) < minimum_loot)) {
-			should_hide = true;
-		}
-
 		if (should_hide) {
 			hunting_table.rows[i].style.display = 'none'
 		}
@@ -111,7 +88,7 @@ function unfilter_hunting_table(vocation) {
 
 function get_active_vocation() {
 	let vocation_buttons = document.getElementsByClassName("tablinks");
-	for (let i = 0; i < vocation_buttons.length; i++) {
+	for (i = 0; i < vocation_buttons.length; i++) {
 		if (vocation_buttons[i].classList.contains("active")) {
 			return vocation_buttons[i].id
 		}
@@ -162,11 +139,9 @@ function sortTable(columnIndex, vocation, forceDirection) {
 	const headers = table.querySelector("tr").cells;
 	for (let i = 0; i < headers.length; i++) {
 		headers[i].setAttribute("data-sort-direction", "");
-		headers[i].setAttribute('aria-sort', 'none');
 		headers[i].classList.remove("sort-asc", "sort-desc");
 	}
 	header.setAttribute("data-sort-direction", newDirection);
-	header.setAttribute('aria-sort', newDirection === 'asc' ? 'ascending' : 'descending');
 	header.classList.add("sort-" + newDirection);
 	
 	// Sort rows - get text content before any innerHTML modifications
@@ -204,124 +179,91 @@ function sortTable(columnIndex, vocation, forceDirection) {
 	}, 10);
 }
 
-function huntingMetric(text, plainMultiplier) {
-	const match = String(text).replace(/−/g, '-').match(/(-?\d+(?:[.,]\d+)?)\s*(kk|k|m|b)?/i);
-	if (!match) return null;
-	const multiplier = { k: 1000, kk: 1000000, m: 1000000, b: 1000000000 }[match[2]?.toLowerCase()] ?? plainMultiplier;
-	const value = Number(match[1].replace(',', '.')) * multiplier;
-	return Number.isFinite(value) ? Math.round(value) : null;
-}
-
 function extractExpValue(text) {
-	// Sorting and filtering compare raw exp in thousands.
-	const value = huntingMetric(text, 1000);
-	return value === null ? 0 : value / 1000;
+	// Handle experience values like "1.0kk", "1000k", "6.6kk", "6500k"
+	// Convert everything to a base number (thousands)
+	
+	// Handle "kk" notation (1kk = 1000k = 1,000,000)
+	const kkMatch = text.match(/(\d+(?:\.\d+)?)kk/i);
+	if (kkMatch) {
+		return parseFloat(kkMatch[1]) * 1000; // Convert to thousands
+	}
+	
+	// Handle "k" notation
+	const kMatch = text.match(/(\d+(?:\.\d+)?)k/i);
+	if (kMatch) {
+		return parseFloat(kMatch[1]);
+	}
+	
+	// Handle plain numbers
+	const numMatch = text.match(/(\d+(?:\.\d+)?)/);
+	if (numMatch) {
+		return parseFloat(numMatch[1]);
+	}
+	
+	return 0;
 }
 
 function extractLootValue(text) {
-	// Bare loot values use thousands: 250 = 250k; 1,5kk = 1,500,000 gp.
-	return huntingMetric(text, 1000) ?? 0;
-}
-
-function formatHuntingAmount(value) {
-	if (value >= 1000000000) return `${Number((value / 1000000000).toFixed(3))}b`;
-	if (value >= 1000000) return `${Number((value / 1000000).toFixed(3))}kk`;
-	if (value >= 1000) return `${Number((value / 1000).toFixed(3))}k`;
-	return String(value);
-}
-
-function huntingOption(value, label) {
-	const option = document.createElement('option');
-	option.value = String(value);
-	option.textContent = label;
-	return option;
-}
-
-function setupHuntingThresholds(vocation) {
-	const table = document.getElementById('hunting_table_' + vocation);
-	if (!table) return;
-	const rows = Array.from(table.rows).slice(1);
-	for (const [prefix, column, label, unit] of [['rawExpFilter_', 2, 'raw exp', 'exp'], ['lootFilter_', 3, 'loot', 'loot']]) {
-		const select = document.getElementById(prefix + vocation);
-		if (!select) continue;
-		const amounts = rows.map(row => huntingMetric(row.cells[column].textContent, 1000)).filter(value => value !== null && value >= 0);
-		const values = [...new Set(amounts.length && unit === 'loot' ? [0, ...amounts] : amounts)].sort((a, b) => a - b);
-		select.replaceChildren(huntingOption('', 'Any ' + label), ...values.map(value => huntingOption(
-			unit === 'exp' ? value / 1000 : value,
-			unit === 'loot' && value === 0 ? 'No losses (0 gp/h or higher)' : `${formatHuntingAmount(value)} ${unit === 'exp' ? 'exp' : 'gp'}/h or higher`,
-		)));
-		select.disabled = values.length === 0;
-		const hint = document.getElementById('hunting_' + (unit === 'exp' ? 'exp' : 'loot') + '_hint_' + vocation);
-		if (!values.length && hint) hint.textContent = 'No ' + label + ' values have been recorded yet.';
+	// Handle loot values including negative numbers and dashes
+	if (text === "-" || text === "" || text === "—") {
+		return 0;
 	}
-}
-
-const huntingVocations = ['knight', 'paladin', 'monk', 'sorcerer', 'druid', 'teamhunt'];
-
-function syncHuntingUrl() {
-	const vocation = get_active_vocation();
-	if (!huntingVocations.includes(vocation)) return;
-	const url = new URL(window.location.href);
-	for (const key of ['vocation', 'level', 'exp', 'loot', 'weapon', 'forks']) url.searchParams.delete(key);
-	url.searchParams.set('vocation', vocation);
-	const level = document.getElementById('levelFilter_' + vocation).value;
-	if (level !== '' && Number.isFinite(Number(level)) && Number(level) > 0) url.searchParams.set('level', String(Math.floor(Number(level))));
-	const exp = huntingMinimum('rawExpFilter_' + vocation);
-	const loot = huntingMinimum('lootFilter_' + vocation);
-	if (exp !== null) url.searchParams.set('exp', formatHuntingAmount(exp * 1000));
-	if (loot !== null) url.searchParams.set('loot', loot === 0 ? '0k' : formatHuntingAmount(loot));
-	const weapon = document.getElementById('weaponTypeFilter_' + vocation);
-	if (weapon && weapon.value !== 'All') url.searchParams.set('weapon', weapon.value);
-	if (vocation === 'druid' && document.getElementById('bothForksFilter_druid').checked) url.searchParams.set('forks', '1');
-	url.hash = vocation[0].toUpperCase() + vocation.slice(1);
-	if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url.href);
-	const status = document.getElementById('hunting_share_status');
-	if (status) status.textContent = '';
-}
-
-function restoreHuntingFilters() {
-	const url = new URL(window.location.href);
-	const requested = url.searchParams.get('vocation') || url.hash.slice(1).toLowerCase();
-	const vocation = huntingVocations.includes(requested) ? requested : 'knight';
-	const panel = vocation[0].toUpperCase() + vocation.slice(1);
-	huntingRestoring = true;
-	document.querySelectorAll('.hp-tabs .tablinks').forEach(button => button.classList.toggle('active', button.id === vocation));
-	for (const name of huntingVocations) {
-		const content = document.getElementById(name[0].toUpperCase() + name.slice(1));
-		content.style.display = name === vocation ? 'block' : 'none';
-	}
-	const level = url.searchParams.get('level');
-	if (level !== null && Number.isFinite(Number(level)) && Number(level) >= 0) document.getElementById('levelFilter_' + vocation).value = String(Math.floor(Number(level)));
-	const weapon = document.getElementById('weaponTypeFilter_' + vocation);
-	if (weapon && Array.from(weapon.options).some(option => option.value === url.searchParams.get('weapon'))) weapon.value = url.searchParams.get('weapon');
-	if (vocation === 'druid') document.getElementById('bothForksFilter_druid').checked = url.searchParams.get('forks') === '1';
-	for (const [key, prefix] of [['exp', 'rawExpFilter_'], ['loot', 'lootFilter_']]) {
-		const text = url.searchParams.get(key);
-		const amount = text === null ? null : huntingMetric(text, 1000);
-		if (amount === null || amount < 0) continue;
-		const select = document.getElementById(prefix + vocation);
-		const value = String(key === 'exp' ? amount / 1000 : amount);
-		if (!Array.from(select.options).some(option => option.value === value)) {
-			select.appendChild(huntingOption(value, `${formatHuntingAmount(amount)} ${key === 'exp' ? 'exp' : 'gp'}/h or higher`));
+	
+	// Handle negative values
+	const isNegative = text.includes("-") && !text.match(/\d+\s*-\s*\d+/); // Not a range like "50k-100k"
+	
+	// Handle "kk" notation first (1kk = 1000k = 1,000,000)
+	const kkMatch = text.match(/(\d+(?:\.\d+)?)kk/i);
+	if (kkMatch) {
+		let value = parseFloat(kkMatch[1]) * 1000000; // Convert to actual number
+		if (isNegative) {
+			value = -value;
 		}
-		select.value = value;
-		select.disabled = false;
+		return value;
 	}
-	apply_combined_filters(vocation);
-	updateHuntingTabs();
-	huntingRestoring = false;
-	syncHuntingUrl();
-}
-
-async function copy_hunting_link() {
-	syncHuntingUrl();
-	const status = document.getElementById('hunting_share_status');
-	try {
-		await window.navigator.clipboard.writeText(window.location.href);
-		status.textContent = 'Link copied';
-	} catch {
-		status.textContent = 'Copy the link from your address bar.';
+	
+	// Handle "k" notation
+	const kMatch = text.match(/(\d+(?:\.\d+)?)k/i);
+	if (kMatch) {
+		let value = parseFloat(kMatch[1]) * 1000; // Convert to actual number
+		if (isNegative) {
+			value = -value;
+		}
+		return value;
 	}
+	
+	// Handle "m" notation
+	const mMatch = text.match(/(\d+(?:\.\d+)?)m/i);
+	if (mMatch) {
+		let value = parseFloat(mMatch[1]) * 1000000; // Convert to actual number
+		if (isNegative) {
+			value = -value;
+		}
+		return value;
+	}
+	
+	// Handle "b" notation
+	const bMatch = text.match(/(\d+(?:\.\d+)?)b/i);
+	if (bMatch) {
+		let value = parseFloat(bMatch[1]) * 1000000000; // Convert to actual number
+		if (isNegative) {
+			value = -value;
+		}
+		return value;
+	}
+	
+	// Handle plain numbers
+	const numMatch = text.match(/(\d+(?:\.\d+)?)/);
+	if (numMatch) {
+		let value = parseFloat(numMatch[1]);
+		if (isNegative) {
+			value = -value;
+		}
+		return value;
+	}
+	
+	return 0;
 }
 
 // Setup sorting headers for a specific vocation
@@ -387,45 +329,6 @@ function sortTableInitial(vocation) {
 	rows.forEach(row => tbody.appendChild(row));
 }
 
-function updateHuntingResults(vocation) {
-	const table = document.getElementById('hunting_table_' + vocation);
-	const count = document.getElementById('hunting_count_' + vocation);
-	if (!table || !count) return;
-	const rows = Array.from(table.rows).slice(1);
-	const visible = rows.filter(row => row.style.display !== 'none').length;
-	count.textContent = `${visible} of ${rows.length} places`;
-	document.getElementById('hunting_wrap_' + vocation).hidden = visible === 0;
-	document.getElementById('hunting_empty_' + vocation).hidden = visible !== 0;
-}
-
-function reset_hunting_filters(vocation) {
-	document.getElementById('levelFilter_' + vocation).value = '';
-	for (const prefix of ['rawExpFilter_', 'lootFilter_']) {
-		const input = document.getElementById(prefix + vocation);
-		if (input) input.value = '';
-	}
-	const weapon = document.getElementById('weaponTypeFilter_' + vocation);
-	if (weapon) weapon.value = 'All';
-	if (vocation === 'druid') document.getElementById('bothForksFilter_druid').checked = false;
-	sortTableInitial(vocation);
-	const headers = document.getElementById('hunting_table_' + vocation).rows[0].cells;
-	Array.from(headers).forEach(header => {
-		header.classList.remove('sort-asc', 'sort-desc');
-		header.setAttribute('data-sort-direction', '');
-		header.setAttribute('aria-sort', 'none');
-	});
-	headers[0].classList.add('sort-asc');
-	headers[0].setAttribute('data-sort-direction', 'asc');
-	headers[0].setAttribute('aria-sort', 'ascending');
-	apply_combined_filters(vocation);
-}
-
-function updateHuntingTabs() {
-	document.querySelectorAll('.hp-tabs .tablinks').forEach(button => {
-		button.setAttribute('aria-pressed', String(button.classList.contains('active')));
-	});
-}
-
 // Initialize sorting headers when page loads
 function initializeSortingHeaders() {
 	const vocations = ['knight', 'paladin', 'sorcerer', 'druid', 'monk', 'teamhunt'];
@@ -439,7 +342,6 @@ function initializeSortingHeaders() {
 	vocations.forEach(vocation => {
 		sortTableInitial(vocation);
 		setupSortingHeaders(vocation);
-		setupHuntingThresholds(vocation);
 
 		// Set up level filter event listeners
 		const levelFilter = document.getElementById("levelFilter_" + vocation);
@@ -447,10 +349,6 @@ function initializeSortingHeaders() {
 			levelFilter.addEventListener("input", function() {
 				apply_level_filter();
 			});
-		}
-		for (const prefix of ['rawExpFilter_', 'lootFilter_']) {
-			const input = document.getElementById(prefix + vocation);
-			if (input) input.addEventListener('change', () => apply_combined_filters(vocation));
 		}
 	});
 }
@@ -557,9 +455,4 @@ function applyColorCoding() {
 document.addEventListener('DOMContentLoaded', function() {
 	initializeSortingHeaders();
 	applyColorCoding();
-	['knight', 'paladin', 'monk', 'sorcerer', 'druid', 'teamhunt'].forEach(updateHuntingResults);
-	const tabs = document.querySelector('.hp-tabs');
-	if (tabs) tabs.addEventListener('click', () => setTimeout(() => { updateHuntingTabs(); syncHuntingUrl(); }, 0));
-	restoreHuntingFilters();
-	setTimeout(updateHuntingTabs, 0);
 });

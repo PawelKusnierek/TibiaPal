@@ -2,94 +2,64 @@
 layout: default
 title: "TibiaLootSplit | TibiaPal.com"
 description: "Paste your Tibia Party Hunt analyser to split the loot instantly - see who pays whom, profit per hour and damage per player, with extra expenses and history."
-scripts: <script src="scripts/tibialootsplit.js?v=20261201-2"></script>
+scripts: <script src="scripts/tibialootsplit.js"></script>
 ---
 
-<section class="loot-split" aria-labelledby="tls-title">
-    <header class="tls-header">
-        <h1 id="tls-title">TibiaLootSplit</h1>
-        <p>Split your party's loot, settle transfers, and review your hunt.</p>
-    </header>
+<h4 id="howtouse"><br>How to use TibiaLootSplit:</h4>
+<ol id="instruction-list">
+    <li class="instructions-list">In your 'Party Hunt' analyser select 'Copy to Clipboard'</li>
+    <li class="instructions-list">Paste the values into the input field and click 'Submit'</li>
+</ol>
+<img id="analyser_image" src={{"images/analyser.png" | relative_url}}
+    alt="Picture of 'Party Hunt' analsyer highlighting which button to click">
+<form id="tibialootsplitform">
+    <!--suppress HtmlFormInputWithoutLabel -->
+    <input type="text" id="analyserData" name="analyserData" placeholder="Paste party hunt session log here..."
+        autocomplete="off"><br>
 
-    <div class="tls-workspace">
-        <aside class="tls-panel tls-help" aria-labelledby="howtouse">
-            <h2 class="tls-caption" id="howtouse">How to use</h2>
-            <div class="tls-panel-body">
-                <ol id="instruction-list">
-                    <li>Open the <strong>Party Hunt</strong> analyser in Tibia.</li>
-                    <li>Select <strong>Copy to Clipboard</strong>.</li>
-                    <li>Paste the log and select <strong>Calculate split</strong>.</li>
-                </ol>
-                <details>
-                    <summary>Where to copy the log</summary>
-                    <img id="analyser_image" src="{{ 'images/analyser.png' | relative_url }}" alt="Party Hunt analyser with the Copy to Clipboard button highlighted" loading="lazy">
-                </details>
-                <p class="tls-hint">Use extra expenses for costs outside the analyser, or remove players who aren't sharing the loot.</p>
-            </div>
-        </aside>
+    <input type="radio" id="regularlootsplit" name="lootsplittype" value="regularlootsplit" checked="checked">
+    <label for="regularlootsplit">Regular</label>
+    <input type="radio" id="extraexpenseslootsplit" name="lootsplittype" value="extraexpenseslootsplit">
+    <label for="extraexpenseslootsplit">Add Extra Expenses</label>
+    <input type="radio" id="removeplayerslootsplit" name="lootsplittype" value="removeplayerslootsplit">
+    <label for="removeplayerslootsplit">Remove Players</label><br>
 
-        <section class="tls-panel" aria-labelledby="tls-log-title">
-            <h2 class="tls-caption" id="tls-log-title">Party hunt log</h2>
-            <form id="tibialootsplitform" class="tls-panel-body" onsubmit="event.preventDefault(); initial_submit()">
-                <label class="tls-field-label" for="analyserData">Paste your analyser data</label>
-                <textarea id="analyserData" name="analyserData" rows="9" placeholder="Session data: From …&#10;Session: 01:00h&#10;Loot Type: Market&#10;…" autocomplete="off" spellcheck="false" aria-describedby="tls-log-hint"></textarea>
-                <p id="tls-log-hint" class="tls-hint">Paste the complete session, including every player.</p>
-                <fieldset class="tls-modes">
-                    <legend>Split options</legend>
-                    <label for="regularlootsplit"><input type="radio" id="regularlootsplit" name="lootsplittype" value="regularlootsplit" checked><span>Regular split</span></label>
-                    <label for="extraexpenseslootsplit"><input type="radio" id="extraexpenseslootsplit" name="lootsplittype" value="extraexpenseslootsplit"><span>Extra expenses</span></label>
-                    <label for="removeplayerslootsplit"><input type="radio" id="removeplayerslootsplit" name="lootsplittype" value="removeplayerslootsplit"><span>Remove players</span></label>
-                </fieldset>
-                <div class="tls-actions">
-                    <button type="submit" id="submitbutton" class="tls-primary">Calculate split</button>
-                    <button type="button" onclick="reset_tibialootsplit()">New split</button>
-                    <button type="button" onclick="view_tibialootsplit_history()">History</button>
-                </div>
-            </form>
-        </section>
-    </div>
+    <input type="submit" id="submitbutton" value="Submit" onclick="event.preventDefault(); initial_submit()" />
+    <input type="button" onclick="location.href='https:/\/tibiapal.com/tibialootsplit';" value="Refresh page" />
+    <input type="button" onclick="view_tibialootsplit_history()" value="History" />
+</form>
+<section id="list-remove-players">
 
-    <section id="tls-players-panel" class="tls-panel tls-output" aria-labelledby="tls-players-title" hidden>
-        <h2 class="tls-caption" id="tls-players-title">Choose players</h2>
-        <div class="tls-panel-body">
-            <div id="list-remove-players"></div>
-            <button type="button" id="submitremoveplayers" class="tls-primary" onclick="calculate_remove_players_click()">Calculate split</button>
-        </div>
-    </section>
-
-    <section id="tls-expenses-panel" class="tls-panel tls-output" aria-labelledby="tls-expenses-title" hidden>
-        <h2 class="tls-caption" id="tls-expenses-title">Extra expenses</h2>
-        <div class="tls-panel-body">
-            <p class="tls-hint">Enter each player's additional expenses. Gold amounts are in thousands (k).</p>
-            <div id="extra-expenses-div"></div>
-            <div class="tls-table-scroll" tabindex="0" role="region" aria-label="Player extra expenses">
-                <table id="extra-expense-table">
-                    <tbody><tr><th scope="col">Player</th><th scope="col">Tibia Coins</th><th scope="col">Gold (k)</th></tr></tbody>
-                </table>
-            </div>
-            <div id="extra-container">
-                <label for="TCvalue">Tibia Coin price (gp)</label>
-                <input type="number" id="TCvalue" name="TCvalue" min="0" step="1" inputmode="numeric" placeholder="e.g. 40000" autocomplete="off">
-                <button type="button" id="submitextrabutton" class="tls-primary" onclick="calculate_extra_expenses_click()">Calculate with expenses</button>
-            </div>
-        </div>
-    </section>
-
-    <section id="tls-results-panel" class="tls-panel tls-output" aria-labelledby="tls-results-title" hidden>
-        <h2 class="tls-caption" id="tls-results-title">Split results</h2>
-        <div id="results" class="tls-panel-body"></div>
-    </section>
-
-    <section id="tls-history-panel" class="tls-panel tls-output" aria-labelledby="h4_history_tls" hidden>
-        <h2 id="h4_history_tls" class="tls-caption">Loot split history</h2>
-        <div class="tls-panel-body">
-            <p id="tls-history-empty" class="tls-hint" hidden>No saved splits yet. Calculate a split to start your history.</p>
-            <div class="tls-table-scroll" tabindex="0" role="region" aria-label="Saved loot splits">
-                <table id="tibialootsplit-history-table">
-                    <tbody><tr><th scope="col">Date</th><th scope="col">Duration</th><th scope="col">Players</th><th scope="col">Total profit</th><th scope="col">Per player</th><th scope="col">Results</th><th scope="col">Log</th></tr></tbody>
-                </table>
-            </div>
-            <p class="tls-hint tls-history-note">History is saved in this browser.</p>
-        </div>
-    </section>
 </section>
+
+<input type="submit" id="submitremoveplayers" value="Calculate!"
+    onclick="event.preventDefault(); calculate_remove_players_click()" />
+<section id="results"></section>
+<section id="extra-expenses-div"></section>
+<table id="extra-expense-table" style="width:100%">
+    <tr>
+        <th>Player</th>
+        <th>Extra TC expense</th>
+        <th>Extra gold expense (in k)</th>
+    </tr>
+</table>
+<section id="extra-container">
+    <!--suppress HtmlFormInputWithoutLabel -->
+    <input type="text" id="TCvalue" name="TCvalue" placeholder="Tibia Coin gold value" autocomplete="off">
+    <input type="submit" id="submitextrabutton" value="Recalculate"
+        onclick="event.preventDefault(); calculate_extra_expenses_click()" />
+</section>
+
+<p id="h4_history_tls"><br>TibiaLootSplit History</p>
+
+<table id="tibialootsplit-history-table" style="width:100%">
+    <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Players</th>
+        <th>Total Profit</th>
+        <th>Profit per player</th>
+        <th>Results</th>
+        <th>Log</th>
+    </tr>
+</table>

@@ -47,12 +47,12 @@
     <link rel="shortcut icon" href=/images/crystalcoin.ico type="image/x-icon">
 
     <!-- css files -->
-    <link rel="stylesheet" href="/css/main.css?v=20261201-29">
+    <link rel="stylesheet" href="/css/main.css?v=20261207-1">
     
 
     <!-- javascript files -->
     <script src="scripts/bestiary_guide.js"></script>
-    <script src="/scripts/onload.js?v=20261201-2"></script>
+    <script src=/scripts/onload.js></script>
 
     <!-- extra googleapi fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
@@ -72,8 +72,7 @@
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 </head>
 
-<body class="tibiapal-site">
-    <a class="skip-link" href="#main-content">Skip to content</a>
+<body>
     <div id="mobile-top-ad">
         <!-- Mobile Top Banner (Responsive) -->
         <ins class="adsbygoogle"
@@ -91,19 +90,19 @@
             <div class="tibiatrade_span">
                 Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a>
             </div>
-            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="auto"></iframe>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
         </div>
     
         <div id="header">
-            <a class="site-brand" href="/" aria-label="TibiaPal home">
-                <img class="site-brand__logo" src="/images/mainlogo.png" width="144" height="162" alt="">
+            <a href="/">
+                <img src=/images/mainlogo.png style="width:100px" alt="TibiaPal beaver logo">
             </a>
         </div>
 
         <div id="banner">
             
             <span class="tibiatrade_span">Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a></span>
-            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="auto"></iframe>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
                 <!--<a href="https://store.steampowered.com/app/2948410/Talus/" target="_blank">
                     <img src=/images/talus/small_capsule.png style="width:300px"  alt="Logo of upcoming ARPG 'Talus'">
                 </a>-->
@@ -113,7 +112,7 @@
     <!--
 <span style="color:red">NEW!</span>
 !-->
-<nav id="left-sidebar" aria-label="Main navigation">
+<nav id="left-sidebar">
     <div class="nav-section">GENERAL</div>
         <div class="nav-item"> <a href="/">
                 <div class="nav-image-container"><img class="nav-image" src=/images/icon-news.gif>Latest News</div>
@@ -132,7 +131,7 @@
                 <div class="nav-image-container"><img class="nav-image" src=/images/tibiatrade_favicon.png>TibiaTrade.gg - Partner Fansite</div>
                 </a>
         </div>
-
+    </div>
 
     <div class="nav-section">TOOLS</div>
     <div class="nav-item"><a href="/tibialootsplit">
@@ -152,9 +151,9 @@
             <div class="nav-image-container"><img class="nav-image" src=/images/wheel_of_destiny.png>Wheel of Destiny Planner
             </div>
         </a></div>
+    </div>
 
-
-    <div class="nav-section">GUIDES &amp; REFERENCES</div>
+    <div class="nav-section">GUIDES / REFERENCES</div>
     <div class="nav-item"><a href="/hunting">
             <div class="nav-image-container"><img class="nav-image" src=/images/Sword.gif>Hunting
                 Places</div>
@@ -186,7 +185,7 @@
             <div class="nav-image-container"><img class="nav-image" src=/images/youtube-icon.png>YouTube Videos &
                 Guides</div>
         </a></div>
-
+    </div>
 
     <div class="nav-section">CALCULATORS</div>
     <div class="nav-item"><a href="/exercise">
@@ -230,20 +229,11 @@
         </a></div>
 </nav>
 
-
-    <header class="mobile-header">
-        <a class="mobile-header__brand" href="/" aria-label="TibiaPal home">
-            <img src="/images/mainlogo.png" width="44" height="50" alt="">
-            <span>TibiaPal<small>Tools &amp; guides</small></span>
-        </a>
-        <button class="nav-toggle" type="button" onclick="toggleNavigation()" aria-controls="left-sidebar" aria-expanded="false">
-            <span class="nav-toggle__icon" aria-hidden="true">☰</span>
-            <span class="nav-toggle__label">Menu</span>
-        </button>
-    </header>
-    <div class="nav-backdrop" hidden aria-hidden="true"></div>
-
-    <section id="main-content" tabindex="-1">
+    
+    <!-- Navigation toggle button for mobile -->
+    <button class="nav-toggle" onclick="toggleNavigation()" style="display: none;">☰ Menu</button>
+    
+    <section id="main-content">
     <button type="button" class="expandable-div">How to use this guide</button>
 <div class="expandable-div-content">
     <ol id="align-left">
@@ -353,12 +343,11 @@
                 <article class="feature-item feature-item--discord">
                     <header class="content-top">
                         <span class="feature-item__eyebrow">Community</span>
-                        <h4 class="feature-item__title">TibiaPal Discord</h4>
+                        <h4 class="feature-item__title">Join the TibiaPal & Kusnier Discord</h4>
                     </header>
-                    <a class="feature-item__cta discord-join" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
-                        <img src="/images/site-decor/discord.svg" width="20" height="20" alt="">
-                        <span>Join Discord</span>
-                    </a>
+                    <a class="feature-item__cta" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
+                        discord.gg/Kusnier
+                    </a><br>
                 </article>
                 
                 <!-- IglaOTS -->
@@ -437,9 +426,7 @@
             <br>
         </aside>
         <aside id="left-footer-space"></aside>
-        <footer id="footer">
-            <div class="site-footer__ornament" aria-hidden="true"></div>
-            <p class="site-footer__text">TibiaPal · Tibia tools &amp; guides · Created by Kusnier</p><!--
+        <footer id="footer"><!--
             <p id="footerParagraph">
                 Tibia and all products related to Tibia are copyrighted by <a href="https://www.cipsoft.com"
                     target="_blank">CipSoft GmbH</a>. The official

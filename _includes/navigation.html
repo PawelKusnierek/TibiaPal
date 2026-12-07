@@ -1,7 +1,7 @@
 <!--
 <span style="color:red">NEW!</span>
 !-->
-<nav id="left-sidebar" aria-label="Main navigation">
+<nav id="left-sidebar">
     <div class="nav-section">GENERAL</div>
         <div class="{% if page.url == "/" %}active {% endif %}nav-item"> <a href="/">
                 <div class="nav-image-container"><img class="nav-image" src={{"images/icon-news.gif" | relative_url}}>Latest News</div>
@@ -23,7 +23,7 @@
                         relative_url}}>TibiaTrade.gg - Partner Fansite</div>
                 </a>
         </div>
-
+    </div>
 
     <div class="nav-section">TOOLS</div>
     <div class="{% if page.url == "/tibialootsplit.html" %}active {% endif %}nav-item"><a href="/tibialootsplit">
@@ -48,9 +48,9 @@
                     relative_url}}>Wheel of Destiny Planner
             </div>
         </a></div>
+    </div>
 
-
-    <div class="nav-section">GUIDES &amp; REFERENCES</div>
+    <div class="nav-section">GUIDES / REFERENCES</div>
     <div class="{% if page.url contains "/hunting.html" %}active {% endif %}nav-item"><a href="/hunting">
             <div class="nav-image-container"><img class="nav-image" src={{"images/Sword.gif" | relative_url}}>Hunting
                 Places</div>
@@ -90,7 +90,7 @@
                     relative_url}}>YouTube Videos &
                 Guides</div>
         </a></div>
-
+    </div>
 
     <div class="nav-section">CALCULATORS</div>
     <div class="{% if page.url == "/exercise.html" %}active {% endif %}nav-item"><a href="/exercise">
@@ -108,7 +108,7 @@
             relative_url}}>Imbue
                 Calculator</div>
         </a></div>
-    <div class="{% if page.url == "/weekly_tasks.html" %}active {% endif %}nav-item"><a href="/weekly_tasks">
+    <div class="{% if page.url == "/weekly_task_calculator.html" %}active {% endif %}nav-item"><a href="/weekly_tasks">
             <div class="nav-image-container"><img class="nav-image" src={{"images/Weekly.png" |
             relative_url}}>Weekly Task Calculator</div>
         </a></div>

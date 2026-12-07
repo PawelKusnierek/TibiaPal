@@ -15,7 +15,7 @@ function sort_quest_table() {
 	rows.forEach(row => tbody.appendChild(row))
 }
 
-document.addEventListener("DOMContentLoaded", () => { sort_quest_table(); apply_filters() })
+document.addEventListener("DOMContentLoaded", sort_quest_table)
 
 function apply_filters() {
 	let level_selection = document.getElementById('level_filter').value
@@ -24,19 +24,6 @@ function apply_filters() {
 	let hunt_selection = document.getElementById('hunt_filter').value
 
 	filter_quest_table(level_selection, team_selection, boss_selection, hunt_selection)
-
-    let query = document.getElementById('quest_search').value.trim().toLowerCase()
-    let rows = Array.from(document.getElementById('quest_table').rows).slice(1)
-    if (query) {
-        rows.forEach(row => {
-            let text = row.cells[1].textContent + ' ' + row.cells[5].textContent
-            if (!text.toLowerCase().includes(query)) row.style.display = 'none'
-        })
-    }
-    let count = rows.filter(row => row.style.display !== 'none').length
-    document.getElementById('quest_count').textContent = count + ' of ' + rows.length + ' quests'
-    document.getElementById('quest_table_wrap').hidden = count === 0
-    document.getElementById('quest_empty').hidden = count !== 0
 }
 
 function filter_quest_table(level_selection, team_selection, boss_selection, hunt_selection) {
@@ -53,7 +40,7 @@ function filter_quest_table(level_selection, team_selection, boss_selection, hun
 		let row = quest_table.rows[i]
 
 		if (apply_level_filter) {
-			let row_level = parseInt(row.cells[0].textContent)
+			let row_level = parseInt(row.cells[0].childNodes[0].data)
 			if (level_over) {
 				if (row_level < level_value) {
 					row.style.display = 'none'
@@ -96,12 +83,4 @@ function unfilter_quest_table() {
 	for (let i = number_of_rows - 1; i > 0; i--) {
 		quest_table.rows[i].style.display = 'table-row'
 	}
-}
-
-
-function reset_quest_filters() {
-    document.getElementById('quest_search').value = ''
-    document.getElementById('level_filter').value = '0'
-    for (let id of ['team_filter', 'boss_filter', 'hunt_filter']) document.getElementById(id).value = 'All'
-    apply_filters()
 }

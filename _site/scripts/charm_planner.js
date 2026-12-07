@@ -230,11 +230,13 @@ document.addEventListener('DOMContentLoaded', function () {
     })
     document.getElementById('reset_charms').addEventListener('click', reset_charms)
     planner.addEventListener('click', function (event) {
-        var button = event.target.closest('[data-charm-stage], [data-charm-inspect]')
-        if (button) {
-            var card = button.closest('[data-charm]')
-            description_on_hover(card.dataset.charm)
-            if (button.dataset.charmStage !== undefined) select_charm_stage(card.dataset.charm, Number(button.dataset.charmStage))
+        var card = event.target.closest('[data-charm]')
+        if (card) {
+            var charm_name = card.dataset.charm
+            var button = event.target.closest('[data-charm-stage]')
+            description_on_hover(charm_name)
+            if (button) select_charm_stage(charm_name, Number(button.dataset.charmStage))
+            else charm_pressed(charm_name)
         }
         if (event.target.closest('.tablinks')) update_charm_tabs()
     })

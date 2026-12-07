@@ -30,7 +30,11 @@ function loadPlanner() {
     card.buttons = Array.from({ length: 4 }, (_, stage) => {
       const button = element();
       button.dataset.charmStage = String(stage);
-      button.closest = selector => selector === '[data-charm]' ? card : button;
+      button.closest = selector => {
+        if (selector === '[data-charm]') return card;
+        if (selector === '[data-charm-stage]') return button;
+        return null;
+      };
       return button;
     });
     card.querySelectorAll = () => card.buttons;
@@ -135,6 +139,37 @@ test('clicking the stage buttons updates the selection, counters and assignments
   planner.listeners.click({ target: card.buttons[0] });
   assert.deepEqual(totals(c), [0, 0, 100]);
   assert.equal(card.buttons[0].getAttribute('aria-pressed'), 'true');
+});
+
+test('left- and right-clicking a charm card adjust it one stage at a time', () => {
+  const { context: c, planner, elements } = loadPlanner();
+  const card = elements.get('low_blow');
+  const target = { closest: selector => selector === '[data-charm]' ? card : null };
+  const leftClick = () => planner.listeners.click({ target });
+  const rightClick = () => {
+    let menuPrevented = false;
+    planner.listeners.contextmenu({ target, preventDefault() { menuPrevented = true; } });
+    assert.equal(menuPrevented, true);
+  };
+
+  leftClick();
+  assert.equal(card.dataset.stage, '1');
+  assert.deepEqual(totals(c), [800, 0, 150]);
+  leftClick();
+  assert.equal(card.dataset.stage, '2');
+  assert.deepEqual(totals(c), [2000, 0, 250]);
+  leftClick();
+  leftClick();
+  assert.equal(card.dataset.stage, '3');
+  assert.deepEqual(totals(c), [6000, 0, 450]);
+  rightClick();
+  assert.equal(card.dataset.stage, '2');
+  assert.deepEqual(totals(c), [2000, 0, 250]);
+  rightClick();
+  rightClick();
+  rightClick();
+  assert.equal(card.dataset.stage, '0');
+  assert.deepEqual(totals(c), [0, 0, 100]);
 });
 
 test('budget edits show the remaining balance without altering assigned charms', () => {

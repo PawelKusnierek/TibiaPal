@@ -47,12 +47,12 @@
     <link rel="shortcut icon" href=/images/crystalcoin.ico type="image/x-icon">
 
     <!-- css files -->
-    <link rel="stylesheet" href="/css/main.css?v=20261201-29">
+    <link rel="stylesheet" href="/css/main.css?v=20261207-1">
     
 
     <!-- javascript files -->
-    <script src="scripts/quest_reference.js?v=20261201-1"></script>
-    <script src="/scripts/onload.js?v=20261201-2"></script>
+    <script src="scripts/quest_reference.js"></script>
+    <script src=/scripts/onload.js></script>
 
     <!-- extra googleapi fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
@@ -72,8 +72,7 @@
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 </head>
 
-<body class="tibiapal-site">
-    <a class="skip-link" href="#main-content">Skip to content</a>
+<body>
     <div id="mobile-top-ad">
         <!-- Mobile Top Banner (Responsive) -->
         <ins class="adsbygoogle"
@@ -91,19 +90,19 @@
             <div class="tibiatrade_span">
                 Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a>
             </div>
-            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="auto"></iframe>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
         </div>
     
         <div id="header">
-            <a class="site-brand" href="/" aria-label="TibiaPal home">
-                <img class="site-brand__logo" src="/images/mainlogo.png" width="144" height="162" alt="">
+            <a href="/">
+                <img src=/images/mainlogo.png style="width:100px" alt="TibiaPal beaver logo">
             </a>
         </div>
 
         <div id="banner">
             
             <span class="tibiatrade_span">Featured on <a href="https://tibiatrade.gg/?ref=tibiapal" target="_blank"><b>TibiaTrade</b>:</a></span>
-            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="auto"></iframe>
+            <iframe id="tibiatrade" src="https://tibiatrade.gg/iframe/highlighted/" title="TibiaTrade" loading="lazy" scrolling="no"></iframe>
                 <!--<a href="https://store.steampowered.com/app/2948410/Talus/" target="_blank">
                     <img src=/images/talus/small_capsule.png style="width:300px"  alt="Logo of upcoming ARPG 'Talus'">
                 </a>-->
@@ -113,7 +112,7 @@
     <!--
 <span style="color:red">NEW!</span>
 !-->
-<nav id="left-sidebar" aria-label="Main navigation">
+<nav id="left-sidebar">
     <div class="nav-section">GENERAL</div>
         <div class="nav-item"> <a href="/">
                 <div class="nav-image-container"><img class="nav-image" src=/images/icon-news.gif>Latest News</div>
@@ -132,7 +131,7 @@
                 <div class="nav-image-container"><img class="nav-image" src=/images/tibiatrade_favicon.png>TibiaTrade.gg - Partner Fansite</div>
                 </a>
         </div>
-
+    </div>
 
     <div class="nav-section">TOOLS</div>
     <div class="nav-item"><a href="/tibialootsplit">
@@ -152,9 +151,9 @@
             <div class="nav-image-container"><img class="nav-image" src=/images/wheel_of_destiny.png>Wheel of Destiny Planner
             </div>
         </a></div>
+    </div>
 
-
-    <div class="nav-section">GUIDES &amp; REFERENCES</div>
+    <div class="nav-section">GUIDES / REFERENCES</div>
     <div class="nav-item"><a href="/hunting">
             <div class="nav-image-container"><img class="nav-image" src=/images/Sword.gif>Hunting
                 Places</div>
@@ -186,7 +185,7 @@
             <div class="nav-image-container"><img class="nav-image" src=/images/youtube-icon.png>YouTube Videos &
                 Guides</div>
         </a></div>
-
+    </div>
 
     <div class="nav-section">CALCULATORS</div>
     <div class="nav-item"><a href="/exercise">
@@ -230,655 +229,641 @@
         </a></div>
 </nav>
 
+    
+    <!-- Navigation toggle button for mobile -->
+    <button class="nav-toggle" onclick="toggleNavigation()" style="display: none;">☰ Menu</button>
+    
+    <section id="main-content">
+    <p id="quest_info">
+    <span style="color: gold"><b>PURPOSE:</b></span> List of most important Tibia quests that reward shortcuts, boss and hunting ground accesses.<br><br>
+    Start Level column is based on the earliest level you may want to start the quest for a particular access, not necessarily when you can complete the whole questline. <br><br>
+    <span style="color: green"><b>UPDATED:</b></span> Winter Update 2025.
+</p>
+<br>
 
-    <header class="mobile-header">
-        <a class="mobile-header__brand" href="/" aria-label="TibiaPal home">
-            <img src="/images/mainlogo.png" width="44" height="50" alt="">
-            <span>TibiaPal<small>Tools &amp; guides</small></span>
-        </a>
-        <button class="nav-toggle" type="button" onclick="toggleNavigation()" aria-controls="left-sidebar" aria-expanded="false">
-            <span class="nav-toggle__icon" aria-hidden="true">☰</span>
-            <span class="nav-toggle__label">Menu</span>
-        </button>
-    </header>
-    <div class="nav-backdrop" hidden aria-hidden="true"></div>
+<div class="filter_container">
+    <div class="filter_row">
+        <label for="level_filter"><b>Level Filter:</b></label>
+        <select id="level_filter" onchange="apply_filters()">
+            <option value="8+">8+</option>
+            <option value="20+">20+</option>
+            <option value="50+">50+</option>
+            <option value="100+">100+</option>
+            <option value="200+">200+</option>
+            <option value="300+">300+</option>
+            <option value="400+">400+</option>
+            <option value="500+">500+</option>
+        </select>
+    </div>
+    <div class="filter_row">
+        <label for="team_filter"><b>Doable Solo:</b></label>
+        <select id="team_filter" onchange="apply_filters()">
+            <option value="All">All</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+        </select>
+    </div>
+    <div class="filter_row">
+        <label for="boss_filter"><b>Boss Access:</b></label>
+        <select id="boss_filter" onchange="apply_filters()">
+            <option value="All">All</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+        </select>
+    </div>
+    <div class="filter_row">
+        <label for="hunt_filter"><b>Hunt Access:</b></label>
+        <select id="hunt_filter" onchange="apply_filters()">
+            <option value="All">All</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+        </select>
+    </div>
+</div>
 
-    <section id="main-content" tabindex="-1">
-    <section class="quest-reference" aria-labelledby="qr-title">
-    <header class="qr-header">
-        <div><h1 id="qr-title">Quest reference</h1><p>Find quests for shortcuts, boss access, and hunting grounds.</p></div>
-        <span class="qr-update">Winter Update 2025</span>
-    </header>
-    <p class="qr-info"><strong>About start levels:</strong> These indicate when you may want to begin a quest for a particular access, rather than when you can complete the whole questline.</p>
-
-    <section class="qr-panel" aria-labelledby="qr-filters-title">
-        <h2 class="qr-caption" id="qr-filters-title">Find quests</h2>
-        <div class="qr-filter-body">
-            <div class="qr-toolbar">
-                <div class="qr-search"><label for="quest_search">Quest or reward</label><input type="search" id="quest_search" placeholder="Search quest names, access, or rewards…" oninput="apply_filters()" autocomplete="off"></div>
-                <button type="button" class="qr-reset" onclick="reset_quest_filters()">Clear filters</button>
-            </div>
-            <div class="qr-filters-grid">
-                <div class="filter_row">
-                    <label for="level_filter">Start level</label>
-                    <select id="level_filter" onchange="apply_filters()">
-                        <option value="0">All levels</option>
-                        <option value="8+">8+</option>
-                        <option value="20+">20+</option>
-                        <option value="50+">50+</option>
-                        <option value="100+">100+</option>
-                        <option value="200+">200+</option>
-                        <option value="300+">300+</option>
-                        <option value="400+">400+</option>
-                        <option value="500+">500+</option>
-                    </select>
-                </div>
-                <div class="filter_row">
-                    <label for="team_filter">Doable solo</label>
-                    <select id="team_filter" onchange="apply_filters()"><option value="All">All quests</option><option value="Yes">Yes</option><option value="No">No — team needed</option></select>
-                </div>
-                <div class="filter_row">
-                    <label for="boss_filter">Boss access</label>
-                    <select id="boss_filter" onchange="apply_filters()"><option value="All">Any</option><option value="Yes">Yes</option><option value="No">No</option></select>
-                </div>
-                <div class="filter_row">
-                    <label for="hunt_filter">Hunting access</label>
-                    <select id="hunt_filter" onchange="apply_filters()"><option value="All">Any</option><option value="Yes">Yes</option><option value="No">No</option></select>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="qr-panel qr-results" aria-labelledby="qr-results-title">
-        <div class="qr-caption"><h2 id="qr-results-title">Quests &amp; unlocks</h2><span id="quest_count" role="status">63 of 63 quests</span></div>
-        <div id="quest_table_wrap" class="qr-table-scroll" role="region" aria-labelledby="qr-results-title" tabindex="0">
-            <table class="quest_table" id="quest_table">
-                <thead>
-                    <tr>
-                        <th scope="col" class="rec_level_row">Start level</th>
-                        <th scope="col" class="quest_name_row">Quest</th>
-                        <th scope="col" class="team_row">Solo</th>
-                        <th scope="col" class="check_row">Boss access</th>
-                        <th scope="col" class="check_row">Hunt access</th>
-                        <th scope="col" class="other_row">Rewards &amp; notes</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    
-                    
-                    <tr>
-                        <td class="rec_level_cell">8</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Killing_in_the_Name_of..._Quest" target="_blank" rel="noopener">Killing in the Name of... Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="qr-notes">Boat Shortcuts</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">20</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Explorer_Society_Quest" target="_blank" rel="noopener">The Explorer Society Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">20+ for Yalahar access, 80+ for rest of missions</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">30</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Travelling_Trader_Quest" target="_blank" rel="noopener">The Travelling Trader Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="qr-notes">Trader NPC (Rashid)</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">30</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Barbarian_Test_Quest" target="_blank" rel="noopener">Barbarian Test Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="qr-notes">Ice Islands Pre-requisite</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">30</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Ice_Islands_Quest" target="_blank" rel="noopener">The Ice Islands Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Soulpit Access (Nibelor)</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">50</td>
-                        <td><a href="https://tibia.fandom.com/wiki/In_Service_of_Yalahar_Quest" target="_blank" rel="noopener">In Service of Yalahar Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">50</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Djinn_War_-_Marid_Faction" target="_blank" rel="noopener">The Djinn War</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="qr-notes">Trader NPCs (Choose Green or Blue)</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">50</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Lion%27s_Rock_Quest" target="_blank" rel="noopener">Lion&#39;s Rock Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">50</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Shattered_Isles_Quest" target="_blank" rel="noopener">The Shattered Isles Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">50</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Blood_Brothers_Quest" target="_blank" rel="noopener">Blood Brothers Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">70</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Adventures_of_Galthen_Quest#Galthen_and_the_City_of_Gold" target="_blank" rel="noopener">Galthen and the City of Gold</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Upper Iksupan Access</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">80</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Pits_of_Inferno_Quest" target="_blank" rel="noopener">The Pits of Inferno Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Inq Pre-requisite</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">80</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Thieves_Guild_Quest" target="_blank" rel="noopener">The Thieves Guild Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="qr-notes">Trader NPC (Black Bert)</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">80</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_New_Frontier_Quest" target="_blank" rel="noopener">The New Frontier Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Soloable until final</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">80</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Threatened_Dreams_Quest" target="_blank" rel="noopener">Threatened Dreams Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Candia and Dream Courts Pre-requisite</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">100</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Cults_of_Tibia_Quest" target="_blank" rel="noopener">Cults of Tibia Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Accesses from 100+, Bosses from 250+</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">100</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Inquisition_Quest" target="_blank" rel="noopener">The Inquisition Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Blessing of the Inquisition</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">100</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank" rel="noopener">Grimvale Quest - The Curse Spreads</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">100</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Children_of_the_Revolution_Quest" target="_blank" rel="noopener">Children of the Revolution Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="qr-notes">WOTE Pre-requisite, Soloable until final</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">100</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Oramond_Quest" target="_blank" rel="noopener">Oramond Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">100</td>
-                        <td><a href="https://tibia.fandom.com/wiki/A_Pirate%27s_Tail_Quest" target="_blank" rel="noopener">A Pirate&#39;s Tail Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">100</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Dangerous_Depths_Quest" target="_blank" rel="noopener">Dangerous Depths Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Tasks from 100+, Bosses from 300+</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">130</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Ape_City_Quest" target="_blank" rel="noopener">The Ape City Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">130</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Liquid_Black_Quest" target="_blank" rel="noopener">Liquid Black Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">130</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Wrath_of_the_Emperor_Quest" target="_blank" rel="noopener">Wrath of the Emperor Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">150</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Bigfoot%27s_Burden_Quest" target="_blank" rel="noopener">Bigfoot&#39;s Burden Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Warzone 1/2/3 Access</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">150</td>
-                        <td><a href="https://www.tibiawiki.com.br/wiki/I_Smell_a_Rat_Quest" target="_blank" rel="noopener">I Smell a Rat Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Rattica and Greed Dimension access, Greed Marks and Stylish Ratmobile. Two players are needed for the Ratlantis lever.</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">200</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank" rel="noopener">Grimvale Quest - An Ancient Feud</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">200</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Twenty_Miles_Beneath_the_Sea_Quest" target="_blank" rel="noopener">Twenty Miles Beneath the Sea Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">250</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Order_of_the_Lion_Quest" target="_blank" rel="noopener">The Order of the Lion Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">250</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Dark_Trails_Quest" target="_blank" rel="noopener">Dark Trails Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">250</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Asura_Palace_Quest" target="_blank" rel="noopener">Asura Palace Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="qr-notes">Marapur Pre-requisite</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">250</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Within_the_Tides_Quest" target="_blank" rel="noopener">Within the Tides Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">250</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Between_the_Lines_Quest" target="_blank" rel="noopener">Between the Lines Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">250</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank" rel="noopener">Grave Danger Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">250</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank" rel="noopener">The Secret Library Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">250</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank" rel="noopener">The Dream Courts Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Soloable outside of Bosses</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">250</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank" rel="noopener">Forgotten Knowledge Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Powerful Imbue Access</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">250</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Lost_Brother_Quest" target="_blank" rel="noopener">The Lost Brother Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="qr-notes">Trader NPC (Tarun), Marapur Pre-requisite</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">250</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank" rel="noopener">Heart of Destruction Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Powerful Imbue Access</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">275</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Way_of_the_Monk_Quest" target="_blank" rel="noopener">The Way of the Monk Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="qr-notes">10 Wheel of Destiny Points</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">300</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Adventures_of_Galthen_Quest#Galthen_and_the_Lost_Queen" target="_blank" rel="noopener">Galthen and the Lost Queen</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">300</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Ferumbras%27_Ascension_Quest" target="_blank" rel="noopener">Ferumbras&#39; Ascendant Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">300</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank" rel="noopener">Feaster of Souls Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">300</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Opticording_Sphere_Quest" target="_blank" rel="noopener">Opticording Sphere Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="qr-notes">Supreme Cube, Soloable from 500+</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">300</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Adventures_of_Galthen_Quest#Galthen_and_the_City_of_Gold_Part_II" target="_blank" rel="noopener">Galthen and the City of Gold Part II</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Deeper Iksupan Access</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">300</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank" rel="noopener">Grimvale Quest - Paradise Lost</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">400</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Bloody_Tusks_Quest" target="_blank" rel="noopener">Bloody Tusks Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">400</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Cradle_of_Monsters_Quest" target="_blank" rel="noopener">The Cradle of Monsters Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">400</td>
-                        <td><a href="https://tibia.fandom.com/wiki/20_Years_a_Cook_Quest" target="_blank" rel="noopener">20 Years a Cook Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">400</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Too_Hot_to_Handle_Quest" target="_blank" rel="noopener">Too Hot to Handle Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">400</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Order_of_the_Stag_Quest" target="_blank" rel="noopener">The Order of the Stag Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">400</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Kilmaresh_Quest" target="_blank" rel="noopener">Kilmaresh Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">400</td>
-                        <td><a href="https://tibia.fandom.com/wiki/No_Rest_for_the_Wicked_Quest" target="_blank" rel="noopener">No Rest for the Wicked Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">500</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Rotten_Blood_Quest" target="_blank" rel="noopener">Rotten Blood Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">500</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Podzilla_Quest" target="_blank" rel="noopener">Podzilla Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">500</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Primal_Ordeal_Quest" target="_blank" rel="noopener">Primal Ordeal Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">500</td>
-                        <td><a href="https://tibia.fandom.com/wiki/The_Roost_of_the_Graveborn_Quest" target="_blank" rel="noopener">The Roost of the Graveborn Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">500</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Shards_of_a_Broken_Moon_Quest" target="_blank" rel="noopener">Shards of a Broken Moon Quest</a></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">500</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Soul_War_Quest" target="_blank" rel="noopener">Soul War Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Random Soul-set Item</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">700</td>
-                        <td><a href="https://www.tibiawiki.com.br/wiki/Winter_Update_2026#Novas_Quests" target="_blank" rel="noopener">Omega Knight Outfits Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="qr-notes">Omega Knight addons. The helmet blueprint drops from Banner&#39;s Nemesis at difficulty 10 or higher.</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">700</td>
-                        <td><a href="https://www.tibiawiki.com.br/wiki/Banner%27s_Return_Quest" target="_blank" rel="noopener">Banner&#39;s Return Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes">Requires The Order of the Stag. Onyx Massif, Darkfire Gorge and Red Gullet access, Omega Knight outfit and Enemy Mine achievement. Optional mission rewards a Ring of the Gullet and the Last of Xenom&#39;s Men achievement.</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="rec_level_cell">1000</td>
-                        <td><a href="https://tibia.fandom.com/wiki/Make_Believe_Quest" target="_blank" rel="noopener">Make Believe Quest</a></td>
-                        <td class="check_cell" data-value="No"><span class="qr-status is-no">No</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="check_cell" data-value="Yes"><span class="qr-status is-yes">Yes</span></td>
-                        <td class="qr-notes"><span class="qr-muted">—</span></td>
-                    </tr>
-                    
-                </tbody>
-            </table>
-        </div>
-        <div id="quest_empty" class="qr-empty" hidden><strong>No quests match your filters.</strong><p>Try a different search, start level, or access type.</p><button type="button" onclick="reset_quest_filters()">Clear filters</button></div>
-    </section>
-</section>
+<table class="quest_table" id="quest_table">
+    <thead>
+        <tr>
+            <th class="rec_level_row">Start Level</th>
+            <th class="quest_name_row">Quest</th>
+            <th class="team_row">Doable Solo</th>
+            <th class="check_row">Boss Access</th>
+            <th class="check_row">Hunt Access</th>
+            <th class="other_row">Other Reward/Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        
+        <tr>
+            <td class="rec_level_cell">8</td>
+            <td><a href="https://tibia.fandom.com/wiki/Killing_in_the_Name_of..._Quest" target="_blank">Killing in the Name of... Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td>Boat Shortcuts</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">20</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Explorer_Society_Quest" target="_blank">The Explorer Society Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>20+ for Yalahar access, 80+ for rest of missions</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">30</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Ice_Islands_Quest" target="_blank">The Ice Islands Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Soulpit Access (Nibelor)</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">30</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Travelling_Trader_Quest" target="_blank">The Travelling Trader Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td>Trader NPC (Rashid)</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">30</td>
+            <td><a href="https://tibia.fandom.com/wiki/Barbarian_Test_Quest" target="_blank">Barbarian Test Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td>Ice Islands Pre-requisite</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">50</td>
+            <td><a href="https://tibia.fandom.com/wiki/Lion%27s_Rock_Quest" target="_blank">Lion's Rock Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">50</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Djinn_War_-_Marid_Faction" target="_blank">The Djinn War</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td>Trader NPCs (Choose Green or Blue)</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">50</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Shattered_Isles_Quest" target="_blank">The Shattered Isles Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">50</td>
+            <td><a href="https://tibia.fandom.com/wiki/In_Service_of_Yalahar_Quest" target="_blank">In Service of Yalahar Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">50</td>
+            <td><a href="https://tibia.fandom.com/wiki/Blood_Brothers_Quest" target="_blank">Blood Brothers Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">70</td>
+            <td><a href="https://tibia.fandom.com/wiki/Adventures_of_Galthen_Quest#Galthen_and_the_City_of_Gold" target="_blank">Galthen and the City of Gold</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Upper Iksupan Access</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">80</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Thieves_Guild_Quest" target="_blank">The Thieves Guild Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td>Trader NPC (Black Bert)</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">80</td>
+            <td><a href="https://tibia.fandom.com/wiki/Threatened_Dreams_Quest" target="_blank">Threatened Dreams Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Candia and Dream Courts Pre-requisite</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">80</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_New_Frontier_Quest" target="_blank">The New Frontier Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Soloable until final</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">80</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Pits_of_Inferno_Quest" target="_blank">The Pits of Inferno Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Inq Pre-requisite</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">100</td>
+            <td><a href="https://tibia.fandom.com/wiki/Oramond_Quest" target="_blank">Oramond Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">100</td>
+            <td><a href="https://tibia.fandom.com/wiki/Cults_of_Tibia_Quest" target="_blank">Cults of Tibia Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Accesses from 100+, Bosses from 250+</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">100</td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank">Grimvale Quest - The Curse Spreads</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">100</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Inquisition_Quest" target="_blank">The Inquisition Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Blessing of the Inquisition</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">100</td>
+            <td><a href="https://tibia.fandom.com/wiki/Children_of_the_Revolution_Quest" target="_blank">Children of the Revolution Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td>WOTE Pre-requisite, Soloable until final</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">100</td>
+            <td><a href="https://tibia.fandom.com/wiki/A_Pirate%27s_Tail_Quest" target="_blank">A Pirate's Tail Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">100</td>
+            <td><a href="https://tibia.fandom.com/wiki/Dangerous_Depths_Quest" target="_blank">Dangerous Depths Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Tasks from 100+, Bosses from 300+</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">130</td>
+            <td><a href="https://tibia.fandom.com/wiki/Wrath_of_the_Emperor_Quest" target="_blank">Wrath of the Emperor Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">130</td>
+            <td><a href="https://tibia.fandom.com/wiki/Liquid_Black_Quest" target="_blank">Liquid Black Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">130</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Ape_City_Quest" target="_blank">The Ape City Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">150</td>
+            <td><a href="https://www.tibiawiki.com.br/wiki/I_Smell_a_Rat_Quest" target="_blank">I Smell a Rat Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Rattica and Greed Dimension access, Greed Marks and Stylish Ratmobile. Two players are needed for the Ratlantis lever.</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">150</td>
+            <td><a href="https://tibia.fandom.com/wiki/Bigfoot%27s_Burden_Quest" target="_blank">Bigfoot's Burden Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Warzone 1/2/3 Access</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">200</td>
+            <td><a href="https://tibia.fandom.com/wiki/Twenty_Miles_Beneath_the_Sea_Quest" target="_blank">Twenty Miles Beneath the Sea Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">200</td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank">Grimvale Quest - An Ancient Feud</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">250</td>
+            <td><a href="https://tibia.fandom.com/wiki/Heart_of_Destruction_Quest" target="_blank">Heart of Destruction Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Powerful Imbue Access</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">250</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Dream_Courts_Quest" target="_blank">The Dream Courts Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Soloable outside of Bosses</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">250</td>
+            <td><a href="https://tibia.fandom.com/wiki/Forgotten_Knowledge_Quest" target="_blank">Forgotten Knowledge Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Powerful Imbue Access</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">250</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Secret_Library_Quest" target="_blank">The Secret Library Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">250</td>
+            <td><a href="https://tibia.fandom.com/wiki/Grave_Danger_Quest" target="_blank">Grave Danger Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">250</td>
+            <td><a href="https://tibia.fandom.com/wiki/Between_the_Lines_Quest" target="_blank">Between the Lines Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">250</td>
+            <td><a href="https://tibia.fandom.com/wiki/Within_the_Tides_Quest" target="_blank">Within the Tides Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">250</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Lost_Brother_Quest" target="_blank">The Lost Brother Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td>Trader NPC (Tarun), Marapur Pre-requisite</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">250</td>
+            <td><a href="https://tibia.fandom.com/wiki/Dark_Trails_Quest" target="_blank">Dark Trails Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">250</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Order_of_the_Lion_Quest" target="_blank">The Order of the Lion Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">250</td>
+            <td><a href="https://tibia.fandom.com/wiki/Asura_Palace_Quest" target="_blank">Asura Palace Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td>Marapur Pre-requisite</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">275</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Way_of_the_Monk_Quest" target="_blank">The Way of the Monk Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td>10 Wheel of Destiny Points</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">300</td>
+            <td><a href="https://tibia.fandom.com/wiki/Feaster_of_Souls_Quest" target="_blank">Feaster of Souls Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">300</td>
+            <td><a href="https://tibia.fandom.com/wiki/Grimvale_Quest" target="_blank">Grimvale Quest - Paradise Lost</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">300</td>
+            <td><a href="https://tibia.fandom.com/wiki/Ferumbras%27_Ascension_Quest" target="_blank">Ferumbras' Ascendant Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">300</td>
+            <td><a href="https://tibia.fandom.com/wiki/Adventures_of_Galthen_Quest#Galthen_and_the_Lost_Queen" target="_blank">Galthen and the Lost Queen</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">300</td>
+            <td><a href="https://tibia.fandom.com/wiki/Opticording_Sphere_Quest" target="_blank">Opticording Sphere Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td>Supreme Cube, Soloable from 500+</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">300</td>
+            <td><a href="https://tibia.fandom.com/wiki/Adventures_of_Galthen_Quest#Galthen_and_the_City_of_Gold_Part_II" target="_blank">Galthen and the City of Gold Part II</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Deeper Iksupan Access</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">400</td>
+            <td><a href="https://tibia.fandom.com/wiki/Too_Hot_to_Handle_Quest" target="_blank">Too Hot to Handle Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">400</td>
+            <td><a href="https://tibia.fandom.com/wiki/Bloody_Tusks_Quest" target="_blank">Bloody Tusks Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">400</td>
+            <td><a href="https://tibia.fandom.com/wiki/20_Years_a_Cook_Quest" target="_blank">20 Years a Cook Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">400</td>
+            <td><a href="https://tibia.fandom.com/wiki/No_Rest_for_the_Wicked_Quest" target="_blank">No Rest for the Wicked Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">400</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Cradle_of_Monsters_Quest" target="_blank">The Cradle of Monsters Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">400</td>
+            <td><a href="https://tibia.fandom.com/wiki/Kilmaresh_Quest" target="_blank">Kilmaresh Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">400</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Order_of_the_Stag_Quest" target="_blank">The Order of the Stag Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">500</td>
+            <td><a href="https://tibia.fandom.com/wiki/The_Roost_of_the_Graveborn_Quest" target="_blank">The Roost of the Graveborn Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">500</td>
+            <td><a href="https://tibia.fandom.com/wiki/Podzilla_Quest" target="_blank">Podzilla Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">500</td>
+            <td><a href="https://tibia.fandom.com/wiki/Soul_War_Quest" target="_blank">Soul War Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Random Soul-set Item</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">500</td>
+            <td><a href="https://tibia.fandom.com/wiki/Primal_Ordeal_Quest" target="_blank">Primal Ordeal Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">500</td>
+            <td><a href="https://tibia.fandom.com/wiki/Rotten_Blood_Quest" target="_blank">Rotten Blood Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">500</td>
+            <td><a href="https://tibia.fandom.com/wiki/Shards_of_a_Broken_Moon_Quest" target="_blank">Shards of a Broken Moon Quest</a></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">700</td>
+            <td><a href="https://www.tibiawiki.com.br/wiki/Banner%27s_Return_Quest" target="_blank">Banner's Return Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td>Requires The Order of the Stag. Onyx Massif, Darkfire Gorge and Red Gullet access, Omega Knight outfit and Enemy Mine achievement. Optional mission rewards a Ring of the Gullet and the Last of Xenom's Men achievement.</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">700</td>
+            <td><a href="https://www.tibiawiki.com.br/wiki/Winter_Update_2026#Novas_Quests" target="_blank">Omega Knight Outfits Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td>Omega Knight addons. The helmet blueprint drops from Banner's Nemesis at difficulty 10 or higher.</td>
+        </tr>
+        
+        <tr>
+            <td class="rec_level_cell">1000</td>
+            <td><a href="https://tibia.fandom.com/wiki/Make_Believe_Quest" target="_blank">Make Believe Quest</a></td>
+            <td class="check_cell" data-value="No"><span class="quest-cross">✗</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td class="check_cell" data-value="Yes"><span class="quest-check">✓</span></td>
+            <td></td>
+        </tr>
+        
+    </tbody>
+</table>
 
     </section>
     
@@ -888,12 +873,11 @@
                 <article class="feature-item feature-item--discord">
                     <header class="content-top">
                         <span class="feature-item__eyebrow">Community</span>
-                        <h4 class="feature-item__title">TibiaPal Discord</h4>
+                        <h4 class="feature-item__title">Join the TibiaPal & Kusnier Discord</h4>
                     </header>
-                    <a class="feature-item__cta discord-join" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
-                        <img src="/images/site-decor/discord.svg" width="20" height="20" alt="">
-                        <span>Join Discord</span>
-                    </a>
+                    <a class="feature-item__cta" href="https://discord.gg/kusnier" target="_blank" rel="noopener">
+                        discord.gg/Kusnier
+                    </a><br>
                 </article>
                 
                 <!-- IglaOTS -->
@@ -972,9 +956,7 @@
             <br>
         </aside>
         <aside id="left-footer-space"></aside>
-        <footer id="footer">
-            <div class="site-footer__ornament" aria-hidden="true"></div>
-            <p class="site-footer__text">TibiaPal · Tibia tools &amp; guides · Created by Kusnier</p><!--
+        <footer id="footer"><!--
             <p id="footerParagraph">
                 Tibia and all products related to Tibia are copyrighted by <a href="https://www.cipsoft.com"
                     target="_blank">CipSoft GmbH</a>. The official

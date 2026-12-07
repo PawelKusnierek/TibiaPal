@@ -1,0 +1,14 @@
+{%- assign vocation_icon_key = include.vocation | downcase -%}
+{%- case vocation_icon_key -%}
+    {%- when 'druid', 'mage' -%}
+        {%- assign vocation_icon = 'Cobra_Rod.gif' -%}
+    {%- when 'knight' -%}
+        {%- assign vocation_icon = 'Falcon_Longsword.gif' -%}
+    {%- when 'paladin' -%}
+        {%- assign vocation_icon = 'Falcon_Bow.gif' -%}
+    {%- when 'sorcerer' -%}
+        {%- assign vocation_icon = 'Cobra_Wand.gif' -%}
+    {%- when 'monk' -%}
+        {%- assign vocation_icon = 'Soulkamas.gif' -%}
+{%- endcase -%}
+<img class="vocation-tab-icon" src="{{ vocation_icon | prepend: '/images/equipment/' | relative_url }}" width="24" height="24" alt="">
