@@ -2,15 +2,16 @@
 layout: default
 title: "Tibia Weekly Task Calculator | TibiaPal.com"
 description: "Calculate your Tibia weekly task rewards for your level - maximum experience per kill and delivery task at Beginner, Adept, Expert and Master difficulty."
-scripts: <script src="scripts/experience.js"></script><script src="scripts/weekly_task_calculator.js"></script>
+scripts: <script src="scripts/experience.js"></script><script src="scripts/weekly_task_calculator.js"></script><script src="scripts/calculator-ui.js?v=20261201-1"></script>
 ---
 
-<p id="weekly_task_paragraph"> Calculate your weekly task rewards based on your level & task difficulty. Supports levels up to 3499. <br></p>
-<form id="weekly_task_form">
-    <input type="text" id="level" name="level" placeholder="Enter your level" autocomplete="off" required>
-    <input type="submit" id="submit_button" value="Submit"
-        onclick="event.preventDefault(); submit_weekly_task()" />
-</form>
-<div id="weekly_task_results">
-</div>
-
+<section class="calculator-page calculator-weekly_tasks" aria-labelledby="calculator-title">
+<header class="calc-header"><h1 id="calculator-title">Weekly task calculator</h1><p>Compare weekly kill and delivery task rewards for levels 1–3499.</p></header>
+<div class="calc-layout">
+        <section class="calc-panel"><h2 class="calc-caption">Your inputs</h2><form id="weekly_task_form" class="calc-form" onsubmit="event.preventDefault(); submit_weekly_task(); updateCalculatorResults()"><div class="calc-fields">
+<div class="calc-field calc-field-wide"><label for="level">Character level</label><input type="text" inputmode="decimal" id="level" name="level" placeholder="Enter your level" autocomplete="off" required></div>
+</div><button type="submit" id="submit_button" class="calc-submit">Calculate rewards</button></form></section>
+        <section class="calc-panel calc-result-panel"><h2 class="calc-caption">Weekly rewards</h2><div class="calc-result-body"><div class="calc-empty"><strong>Your results will appear here</strong><p>Enter your values and calculate to see the estimate.</p></div><div id="weekly_task_results" class="calc-results" aria-live="polite"></div></div></section>
+    </div>
+<details class="calc-help"><summary>How this calculator works</summary><p>This calculator supports character levels up to 3499.</p></details>
+</section>

@@ -2624,7 +2624,7 @@ function setPlannerFrameSrc(frame, url) {
 }
 
 function wheelPlannerUrl(build) {
-  return plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261203-2", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code });
+  return plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261207-2", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code });
 }
 
 function initializePlannerFrames(build) {

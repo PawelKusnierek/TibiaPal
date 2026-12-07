@@ -24,11 +24,11 @@ scripts: <script src="../scripts/hunting-old.js"></script>
     Updated results will be added here: <a href="/hunting" style="color: #2d8cf8;">tibiapal.com/hunting</a><br>
 </p>
 
-<div class="hunting_tab">
-    <button id="knight" class="tablinks active" onclick="show_tab(event, 'Knight')">Knight</button>
-    <button id="paladin" class="tablinks" onclick="show_tab(event, 'Paladin')">Paladin</button>
-    <button id="mage" class="tablinks" onclick="show_tab(event, 'Mage')">Druid/Sorcerer</button>
-    <button id="monk" class="tablinks" onclick="show_tab(event, 'Monk')">Monk</button>
+<div class="hunting_tab vocation-tabs">
+    <button id="knight" class="tablinks active" onclick="show_tab(event, 'Knight')">{% include vocation-icon.html vocation="Knight" %}Knight</button>
+    <button id="paladin" class="tablinks" onclick="show_tab(event, 'Paladin')">{% include vocation-icon.html vocation="Paladin" %}Paladin</button>
+    <button id="mage" class="tablinks" onclick="show_tab(event, 'Mage')">{% include vocation-icon.html vocation="Mage" %}Druid/Sorcerer</button>
+    <button id="monk" class="tablinks" onclick="show_tab(event, 'Monk')">{% include vocation-icon.html vocation="Monk" %}Monk</button>
     <button id="duo" class="tablinks" onclick="show_tab(event, 'Duo')">Duos</button>
     <button id="teamhunt" class="tablinks" onclick="show_tab(event, 'Teamhunt')">Teamhunts</button>
 </div>

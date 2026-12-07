@@ -47,11 +47,11 @@
     <link rel="shortcut icon" href=/images/crystalcoin.ico type="image/x-icon">
 
     <!-- css files -->
-    <link rel="stylesheet" href="/css/main.css?v=20261130-2">
+    <link rel="stylesheet" href="/css/main.css?v=20261207-3">
     
 
     <!-- javascript files -->
-    <script src="scripts/leech.js"></script>
+    <script src="scripts/leech.js"></script><script src="scripts/calculator-ui.js?v=20261201-1"></script>
     <script src=/scripts/onload.js></script>
 
     <!-- extra googleapi fonts -->
@@ -238,21 +238,21 @@
     <button class="nav-toggle" onclick="toggleNavigation()" style="display: none;">☰ Menu</button>
     
     <section id="main-content">
-    <br>Leech formula is as follows:<br><br> 100% Leech for first monster hit, additional 10% for each
-subsequent monster <br><br> For example, if you hit 1 monster, you will Leech 100% (damage * leech
-percentage), when you hit 6 monsters, you will Leech 150% (100% + 5 * 10%)
-<form id="leechform">
-       <label for="damagedealt">Damage Dealt:</label>
-       <input type="text" id="damagedealt" name="damagedealt" placeholder="damage dealt e.g. 300"
-              autocomplete="off"><br>
-       <label id="leechpercentlabel" for="leechpercent">Leech %:</label>
-       <input type="text" id="leechpercent" name="leechpercent" placeholder="% value e.g. 15" autocomplete="off"><br>
-       <label id="mobshitlabel" for="mobshit">Number of monsters hit:</label>
-       <input type="text" id="mobshit" name="mobshit" placeholder="number of monsters hit e.g. 8"
-              autocomplete="off"><br>
-       <input type="submit" id="leechsubmitbutton" value="Submit" onclick="event.preventDefault(); submit_leech()" />
-</form>
-<div id="leechresults"></div>
+    <section class="calculator-page calculator-leech" aria-labelledby="calculator-title">
+<header class="calc-header"><h1 id="calculator-title">Leech calculator</h1><p>Estimate life or mana leeched from your damage, leech percentage, and targets hit.</p></header>
+<div class="calc-layout">
+        <section class="calc-panel"><h2 class="calc-caption">Your inputs</h2><form id="leechform" class="calc-form" onsubmit="event.preventDefault(); submit_leech(); updateCalculatorResults()"><div class="calc-fields">
+<div class="calc-field"><label for="damagedealt">Damage Dealt:</label><input type="text" inputmode="decimal" id="damagedealt" name="damagedealt" placeholder="damage dealt e.g. 300"
+              autocomplete="off"></div>
+<div class="calc-field"><label id="leechpercentlabel" for="leechpercent">Leech %:</label><input type="text" inputmode="decimal" id="leechpercent" name="leechpercent" placeholder="% value e.g. 15" autocomplete="off"></div>
+<div class="calc-field calc-field-wide"><label id="mobshitlabel" for="mobshit">Number of monsters hit:</label><input type="text" inputmode="decimal" id="mobshit" name="mobshit" placeholder="number of monsters hit e.g. 8"
+              autocomplete="off"></div>
+</div><button type="submit" id="leechsubmitbutton" class="calc-submit">Calculate leech</button></form></section>
+        <section class="calc-panel calc-result-panel"><h2 class="calc-caption">Leech amount</h2><div class="calc-result-body"><div class="calc-empty"><strong>Your results will appear here</strong><p>Enter your values and calculate to see the estimate.</p></div><div id="leechresults" class="calc-results" aria-live="polite"></div></div></section>
+    </div>
+<details class="calc-help"><summary>How this calculator works</summary><p>The formula uses 100% leech for the first monster hit, plus 10% for each additional monster. One target gives damage × leech percentage; six targets give 150% of that amount.</p></details>
+</section>
+
     </section>
     
     <aside id="right-sidebar" class="right-sidebar">

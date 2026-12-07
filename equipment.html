@@ -11,12 +11,12 @@ scripts: <script src="scripts/equipment.js"></script>
     <span style="color: green"><b>UPDATED:</b></span> Winter Update 2026.
 </p>
 <br>
-<div class="equipment_tab">
-    <button id="druid" class="tablinks active" onclick="show_tab(event, 'Druid')">Druid</button>
-    <button id="knight" class="tablinks" onclick="show_tab(event, 'Knight')">Knight</button>
-    <button id="paladin" class="tablinks" onclick="show_tab(event, 'Paladin')">Paladin</button>
-    <button id="sorcerer" class="tablinks" onclick="show_tab(event, 'Sorcerer')">Sorcerer</button>
-    <button id="monk" class="tablinks" onclick="show_tab(event, 'Monk')">Monk</button>
+<div class="equipment_tab vocation-tabs">
+    <button id="druid" class="tablinks active" onclick="show_tab(event, 'Druid')">{% include vocation-icon.html vocation="Druid" %}Druid</button>
+    <button id="knight" class="tablinks" onclick="show_tab(event, 'Knight')">{% include vocation-icon.html vocation="Knight" %}Knight</button>
+    <button id="paladin" class="tablinks" onclick="show_tab(event, 'Paladin')">{% include vocation-icon.html vocation="Paladin" %}Paladin</button>
+    <button id="sorcerer" class="tablinks" onclick="show_tab(event, 'Sorcerer')">{% include vocation-icon.html vocation="Sorcerer" %}Sorcerer</button>
+    <button id="monk" class="tablinks" onclick="show_tab(event, 'Monk')">{% include vocation-icon.html vocation="Monk" %}Monk</button>
 </div>
 
 <div id="Druid" class="tabcontent">
