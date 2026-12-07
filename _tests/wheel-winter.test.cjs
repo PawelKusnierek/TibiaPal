@@ -122,7 +122,7 @@ async function bridge(t, { ready = true } = {}) {
   let p;
   const parent = { postMessage: message => messages.push(message) };
   const location = { origin: "https://tibiapal.com", search: "?embed=damage", href: "https://tibiapal.com/wheel-planner?embed=damage" };
-  const window = { parent, location, createModule: async () => module, addEventListener: (name, callback) => { listeners[name] = callback; }, setTimeout: () => 1 };
+  const window = { parent, location, createModule: async () => module, addEventListener: (name, callback) => { listeners[name] = callback; }, dispatchEvent: event => listeners[event.type]?.(event), setTimeout: () => 1 };
   const document = {
     documentElement: { classList: { add() {} } },
     addEventListener: (name, callback) => { docListeners[name] = callback; },
@@ -135,7 +135,7 @@ async function bridge(t, { ready = true } = {}) {
     },
   };
   vm.runInNewContext(fs.readFileSync(path.join(root, "scripts/wheel-damage-bridge.js"), "utf8"), {
-    window, document, URLSearchParams, URL, clearTimeout() {}, fetch: async () => ({ ok: true, json: async () => strings }),
+    window, document, Event, URLSearchParams, URL, clearTimeout() {}, fetch: async () => ({ ok: true, json: async () => strings }),
   });
   await window.createModule();
   p = planner(t, module);
@@ -150,14 +150,38 @@ async function bridge(t, { ready = true } = {}) {
     listeners.message({ origin: location.origin, source: parent, data: { type, ...data } });
     await new Promise(resolve => setImmediate(resolve));
   }
-  return { p, module, message, messages, signalReady };
+  return { p, module, message, messages, signalReady, window };
 }
-test("embedded build replies wait for the native perk summary", async t => {
-  const { p, message, messages, signalReady } = await bridge(t, { ready: false });
+test("the live planner prefills an unlocked greater vessel and leaves its special modifier empty", async t => {
+  const { p, module, window } = await bridge(t);
+  for (const key of ["QTL0", "QTL3", "QBR0", "QTR0", "QTR3"]) p.fillSkill(module.EGridTile[key]);
+  p.onModChange(3, 5, 2);
+  const code = p.getCode();
+  assert.equal(vessels(p)[2].isUnlocked, true);
+  assert.equal(vessels(p)[4].isUnlocked, false);
+  window.dispatchEvent({ type: "tibiapal:wheel-prefill-gems", detail: [{ id: 2, basic1: 31, basic2: 0 }, { id: 4, basic1: 31, basic2: 0 }] });
+  const [, , greater, , locked] = vessels(p);
+  assert.equal(greater.keyBasicMod1, 31);
+  assert.equal(greater.keyBasicMod2, 0);
+  assert.equal(greater.keySupremeMod, -1);
+  assert.equal(greater.hasGem, false);
+  assert.equal(locked.keyBasicMod1, -1);
+  assert.equal(p.getCode(), code);
+  assert.deepEqual(read(p.getGemsBasicModEffectSummary()), []);
+  p.onModChange(3, 5, 2);
+  assert.equal(vessels(p)[2].hasGem, true);
+  assert.notEqual(p.getCode(), code);
+});
+test("embedded build replies and the optimizer wait for native initialization", async t => {
+  const { p, message, messages, signalReady, window } = await bridge(t, { ready: false });
   assert.match(p.getCode(), /^K1/);
+  let initialized = false;
+  window.addEventListener("tibiapal:wheel-initialized", () => { initialized = window.tibiapalWheelSnapshot().initialized; });
+  assert.equal(window.tibiapalWheelSnapshot().initialized, false);
   await message("tibiapal:request-wheel-build");
   assert.equal(messages.length, 0);
   await signalReady();
+  assert.equal(initialized, true);
   assert.equal(messages.length, 1);
   assert.equal(messages[0].payload.code, p.getCode());
 });
@@ -262,6 +286,47 @@ test("damage calculator accepts longer winter codes and old preview links", () =
   const code = preview();
   assert.equal(parse(`https://tibiapal.com/wheel-planner-winter?winter=${code}`), code);
   assert.equal(parse("https://www.tibia.com/community/?subtopic=wheelofdestinyplanner&code=K1Y2AgDP7jAAA"), "K1Y2AgDP7jAAA");
+});
+test("damage requests include both Augmented Focus Spells bonuses", async t => {
+  const source = fs.readFileSync(path.join(root, "damage-calculator/app.js"), "utf8");
+  const spells = [
+    { id: 23, scope: "hells-core", name: "Hell's Core", spellType: "spell" },
+    { id: 24, scope: "rage-of-the-skies", name: "Rage of the Skies", spellType: "spell" },
+  ];
+  const perks = spells.map((spell, index) => ({
+    id: index === 0 ? 90 : 93, name: `${spell.name} base damage`, scopes: [spell.scope], bonusType: "base-damage", valueType: "percent",
+  }));
+  let request;
+  const build = vm.runInNewContext(source.slice(0, source.indexOf("const builds = ")) + `
+    Object.assign(metadata, testMetadata);
+    createBuild("a");
+  `, {
+    document: { querySelector: () => null }, AbortController, testMetadata: { spells, perks },
+    fetch: async (_url, options) => {
+      request = JSON.parse(options.body);
+      return { ok: true, json: async () => ({}) };
+    },
+  });
+  build.state.stats.vocation = "sorcerer";
+  build.state.rotation = [{ id: 23, targets: 13.7, ratio: 1 }];
+  const p = planner(t, await engineReady, "Sorcerer");
+  const augment = strings.MediumPerkInfos[27];
+  const name = augment.Name.split("|")[0];
+  const bonusPerks = [{ id: 90, value: 5 }, { id: 93, value: 5 }];
+  const codeWithAugment = "S1Y2BgYJh2AkgwpEgwMBgZeacAmUYMIBIOWP7_ZxH9ry5p-R8VAAA";
+  const codeWithoutAugment = "S1Y2BgYJjWDyQYUnwZGIyMvFOATCMGEAkHLP__s4j-V5e0_I8KAA";
+  for (const [code, expected] of [[codeWithAugment, bonusPerks], [codeWithoutAugment, []]]) {
+    assert.equal(p.updateByCode(code), 1);
+    const active = read(p.getMediumPerksSummary()).some(({ id }) => id === 27);
+    build.state.wheelPlanner.effects = active ? [{ name, value: "I", details: [augment.Aug1Info] }] : [];
+    build.state.wheelPerks = build.mappedPlannerPerks("wheel");
+    await build.calculate();
+    assert.deepEqual(request.perks, expected);
+  }
+  build.state.wheelPlanner.effects = [{ name, value: "II", details: [augment.Aug1Info, augment.Aug2Info] }];
+  build.state.wheelPerks = build.mappedPlannerPerks("wheel");
+  await build.calculate();
+  assert.deepEqual(request.perks, bonusPerks);
 });
 test("damage calculator lets preview migration restore its embedded grades", () => {
   const source = fs.readFileSync(path.join(root, "damage-calculator/app.js"), "utf8");

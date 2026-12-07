@@ -393,33 +393,25 @@
     },
     {
         "level":  "200+",
-        "place":  "Rattica Outskirts",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "place":  "Rattica -3",
+        "raw_exp":  "3.0kk",
+        "loot":  "500k",
         "link":  "https://youtu.be/",
         "weapon_type":  "Earth, Physical"
     },
     {
-        "level":  "200+",
-        "place":  "Rattica Warrens",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "level":  "300+",
+        "place":  "Rattica -7",
+        "raw_exp":  "4.4kk",
+        "loot":  "1.0kk",
         "link":  "https://youtu.be/",
         "weapon_type":  "Earth, Physical"
     },
     {
-        "level":  "200+",
-        "place":  "Rattica Underbelly",
-        "raw_exp":  "-",
-        "loot":  "-",
-        "link":  "https://youtu.be/",
-        "weapon_type":  "Earth, Physical"
-    },
-    {
-        "level":  "200+",
+        "level":  "300+",
         "place":  "Greed Dimension",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "4.9kk",
+        "loot":  "1.0kk",
         "link":  "https://youtu.be/",
         "weapon_type":  "Energy, Ice, Death"
     },
@@ -650,17 +642,17 @@
     {
         "level":  "300+",
         "place":  "Wote 8 Drakens",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "3.0kk",
+        "loot":  "1.2kk",
         "weapon_type":  "Ice",
         "link":  "https://youtu.be/"
     },
     {
         "level":  "300+",
         "place":  "Warzone 5",
-        "raw_exp":  "-",
-        "loot":  "-",
-        "weapon_type":  "Ice, Fire",
+        "raw_exp":  "4.2kk",
+        "loot":  "1.5kk",
+        "weapon_type":  "Fire, Ice, Earth",
         "link":  "https://youtu.be/"
     },
     {
@@ -706,16 +698,16 @@
     {
         "level":  "300+",
         "place":  "Roshamuul Mines",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "4.5kk",
+        "loot":  "1.0kk",
         "weapon_type":  "Energy",
         "link":  "https://youtu.be/"
     },
     {
         "level":  "300+",
         "place":  "Roshamuul West",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "4.8kk",
+        "loot":  "1.4kk",
         "weapon_type":  "Physical, Ice",
         "link":  "https://youtu.be/"
     },
@@ -730,8 +722,8 @@
     {
         "level":  "300+",
         "place":  "Warzone 6",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "3.2kk",
+        "loot":  "1.2kk",
         "weapon_type":  "Ice",
         "link":  "https://youtu.be/"
     },
@@ -794,8 +786,8 @@
     {
         "level":  "300+",
         "place":  "Summer Court",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "5.4kk",
+        "loot":  "1.3kk",
         "weapon_type":  "Ice",
         "link":  "https://youtu.be/"
     },
@@ -834,8 +826,8 @@
     {
         "level":  "300+",
         "place":  "Oramond Catacombs",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "4.3kk",
+        "loot":  "600k",
         "weapon_type":  "Physical",
         "link":  "https://youtu.be/"
     },

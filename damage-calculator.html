@@ -2,7 +2,7 @@
 layout: default
 title: Tibia Damage Calculator - Compare Builds | TibiaPal.com
 description: "Free Tibia damage calculator: compare two builds' damage per turn with Wheel of Destiny, weapon proficiency, spell rotation, creature resistances and charms."
-scripts: <script type="module" src="/damage-calculator/app.js?v=20261207-1"></script>
+scripts: <script type="module" src="/damage-calculator/app.js?v=20261207-2"></script>
 ---
 
 <script type="application/ld+json">
@@ -159,6 +159,8 @@ scripts: <script type="module" src="/damage-calculator/app.js?v=20261207-1"></sc
           <div class="dc-wheel-tool-row">
             <select id="wheelTemplateSelect" aria-label="Wheel template" disabled><option value="">Choose a wheel template…</option></select>
             <button id="wheelResetBtn" class="dc-button dc-button-secondary" type="button" disabled>Reset wheel</button>
+            <button id="wheelCopyCode" class="dc-button dc-button-secondary" type="button" disabled>Copy code</button>
+            <button id="wheelCopyLink" class="dc-button dc-button-secondary" type="button" disabled>Copy link</button>
           </div>
         </div>
         <script id="wheelTemplatesData" type="application/json">{{ site.data.wheels | jsonify }}</script>
