@@ -5937,13 +5937,17 @@ button.proficiency-weapon-toggle.active-expanded-div:after {
 }
 
 .vocation-tabs .tablinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: max-content;
   padding-inline: 4px;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 .vocation-tab-icon {
-  display: block;
-  margin: 0 auto 4px;
+  flex: none;
 }
 
 .home-tools {
