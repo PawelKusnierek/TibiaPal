@@ -30,7 +30,7 @@ function setup({ fail = false } = {}) {
     append(...children) { this.children.push(...children); }
     replaceChildren(...children) { this.children = children; }
     fire(type) { return Promise.all((this.events[type] ?? []).map(cb => cb())); }
-    focus() { this.focused = true; }
+    focus(options) { this.focused = true; this.focusOptions = options; }
   }
   for (const match of html.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>([^<]*)/g)) {
     const node = new Element();
@@ -247,6 +247,7 @@ test("selecting a gem shows its own icon indices and reshaping updates that slot
   assert.equal(reshape(1).textContent, "Reshape · 1kk + 2 lesser fragments");
   await reshape(1).fire("click");
   assert.equal(reshape(1).focused, true);
+  assert.equal(reshape(1).focusOptions.preventScroll, true);
   await reshape(2).fire("click");
   assert.match(tiles()[0].attrs["aria-label"], /Gem 1,.*Ice Resistance.*Augmented Fierce Berserk/);
   assert.match(tiles()[1].attrs["aria-label"], /Gem 2,.*Physical Resistance.*Revelation Mastery/);

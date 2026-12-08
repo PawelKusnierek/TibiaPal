@@ -196,7 +196,7 @@
         card.append(heading, button, element("p", alternatives ? `1 in ${alternatives} odds` : "No alternative modifiers", "gs-reshape-odds"));
         return card;
       }));
-      if (reshapeSlot !== undefined) buttons[reshapeSlot].focus();
+      if (reshapeSlot !== undefined) buttons[reshapeSlot].focus({ preventScroll: true });
     }
 
     function renderUpgrades(gem, focusSlot) {

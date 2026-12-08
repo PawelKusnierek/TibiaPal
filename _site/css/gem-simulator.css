@@ -234,6 +234,8 @@
 
 .gem-simulator .gs-supreme-mod { border-color: #665782; background: #201d35; }
 .gem-simulator .gs-mod-heading { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.gem-simulator .gs-modifiers .gs-mod-heading { block-size: 4.75rem; }
+.gem-simulator .gs-modifiers .gs-mod-heading > div { min-width: 0; max-block-size: 100%; overflow-y: auto; }
 .gem-simulator .gs-mod-heading h3 { font: bold 11px/1.35 Verdana, sans-serif; }
 .gem-simulator .gs-mod-type, .gem-simulator .gs-reshape-odds { color: var(--gs-muted); font-size: 10px; }
 .gem-simulator .gs-mod-effect { color: #b4d2ef; font-size: 11px; }
