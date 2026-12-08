@@ -237,7 +237,7 @@ test("selecting a gem shows its own icon indices and reshaping updates that slot
   assert.equal(modifierStrip.properties["--gs-mod-count"], 3);
   assert.deepEqual(icons.map(emblem => emblem.children[0].properties["--mod-index"]), [31, 0, 5]);
   assert.match(icons[2].className, /gs-emblem-supreme/);
-  assert.match($("gs-modifiers").children[2].textContent, /1 in 2 per alternative/);
+  assert.match($("gs-modifiers").children[2].textContent, /1 in 2 odds/);
   assert.equal(reshape(0).textContent, "Reshape · 125k + 1 lesser fragment");
   assert.equal(reshape(1).textContent, "Reshape · 1kk + 2 lesser fragments");
   assert.equal(reshape(2).textContent, "Reshape · 5kk + 1 greater fragment");

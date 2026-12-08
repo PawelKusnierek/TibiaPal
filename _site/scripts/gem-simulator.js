@@ -193,7 +193,7 @@
           }
         });
         buttons.push(button);
-        card.append(heading, button, element("p", alternatives ? `1 in ${alternatives} per alternative` : "No alternative modifiers", "gs-reshape-odds"));
+        card.append(heading, button, element("p", alternatives ? `1 in ${alternatives} odds` : "No alternative modifiers", "gs-reshape-odds"));
         return card;
       }));
       if (reshapeSlot !== undefined) buttons[reshapeSlot].focus();
