@@ -25,12 +25,12 @@ scripts: <script src="../scripts/hunting.js"></script>
     <span style="color: #ababab; font-size: 0.9em;">All places will be re-tested and updated results added here over time.</span>
 </div>
 
-<div class="hunting_tab">
-    <button id="knight" class="tablinks active" onclick="show_tab(event, 'Knight')">Knight</button>
-    <button id="paladin" class="tablinks" onclick="show_tab(event, 'Paladin')">Paladin</button>
-    <button id="monk" class="tablinks" onclick="show_tab(event, 'Monk')">Monk</button>
-    <button id="sorcerer" class="tablinks" onclick="show_tab(event, 'Sorcerer')">Sorcerer</button>
-    <button id="druid" class="tablinks" onclick="show_tab(event, 'Druid')">Druid</button>
+<div class="hunting_tab vocation-tabs">
+    <button id="knight" class="tablinks active" onclick="show_tab(event, 'Knight')">{% include vocation-icon.html vocation="Knight" %}Knight</button>
+    <button id="paladin" class="tablinks" onclick="show_tab(event, 'Paladin')">{% include vocation-icon.html vocation="Paladin" %}Paladin</button>
+    <button id="monk" class="tablinks" onclick="show_tab(event, 'Monk')">{% include vocation-icon.html vocation="Monk" %}Monk</button>
+    <button id="sorcerer" class="tablinks" onclick="show_tab(event, 'Sorcerer')">{% include vocation-icon.html vocation="Sorcerer" %}Sorcerer</button>
+    <button id="druid" class="tablinks" onclick="show_tab(event, 'Druid')">{% include vocation-icon.html vocation="Druid" %}Druid</button>
     <button id="teamhunt" class="tablinks" onclick="show_tab(event, 'Teamhunt')">Teamhunts</button>
 </div>
 

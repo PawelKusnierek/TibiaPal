@@ -1597,6 +1597,16 @@ function createBuild(key) {
   // `keepSkillBonuses` is only for the synced-effect chips, which need to know whether a row was
   // dropped as an already-on-the-character-sheet skill bonus or genuinely didn't map to anything.
   function mapPlannerEffectPerks(effect, { keepSkillBonuses = false } = {}) {
+    // Augmented Focus Spells grants the same base damage bonus to two spells. Its second-stage
+    // cooldown detail does not carry a damage bonus.
+    if (normalized(effect.name) === "augmented focus spells") {
+      const percent = normalized(effect.detail).match(/^\+(\d+(?:[.,]\d+)?)%\s+base damage\b/)?.[1];
+      if (percent == null) return [];
+      const value = Number(percent.replace(",", "."));
+      return ["hells-core", "rage-of-the-skies"]
+        .map((scope) => perkFromSpec({ scope, bonusType: "base-damage", value }))
+        .filter(Boolean);
+    }
     const situational = situationalPerks(effect);
     if (situational) return situational;
     const mapped = mapPlannerEffect(effect, { keepSkillBonuses });
@@ -2584,8 +2594,9 @@ function setPlannerLoading(name, loading) {
   const overlay = document.querySelector(`#${name}PlannerLoading`);
   if (name === "wheel") {
     const disabled = loading || Boolean(document.querySelector("#wheelPlannerFrame").dataset.pendingNav);
-    document.querySelector("#wheelTemplateSelect").disabled = disabled;
-    document.querySelector("#wheelResetBtn").disabled = disabled;
+    for (const id of ["wheelTemplateSelect", "wheelResetBtn", "wheelCopyCode", "wheelCopyLink"]) {
+      document.getElementById(id).disabled = disabled;
+    }
   }
   window.clearTimeout(plannerLoadingTimers[name]);
   if (loading) {
@@ -2613,7 +2624,7 @@ function setPlannerFrameSrc(frame, url) {
 }
 
 function wheelPlannerUrl(build) {
-  return plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261202-34", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code });
+  return plannerUrl("/wheel-planner.html", { embed: "damage", v: "20261207-2", vocation: build.state.stats.vocation, code: build.state.wheelPlanner.code });
 }
 
 function initializePlannerFrames(build) {
@@ -2758,6 +2769,31 @@ function syncPlannerVocation(build, target = "both") {
 
 const WHEEL_PRESETS_KEY = "tibiapalWheelPresetsV1";
 const WHEEL_CODE_PATTERN = /^(?:[-_.~a-zA-Z0-9]{3,160}|TPW26_[-_a-zA-Z0-9]{1,19994})$/;
+
+async function copyCurrentWheel(button, asLink) {
+  const frame = document.querySelector("#wheelPlannerFrame");
+  if (plannerModal.hidden || frame.hidden || frame.dataset.pendingNav) return;
+  // The wheel's live snapshot includes edits made since its last debounced calculator sync.
+  const snapshot = frame.contentWindow?.tibiapalWheelSnapshot?.();
+  if (!snapshot?.initialized || !snapshot.code) return;
+
+  const kind = asLink ? "link" : "code";
+  let text = snapshot.code;
+  if (asLink) {
+    const url = new URL("/wheel-planner.html", window.location.origin);
+    url.searchParams.set("code", snapshot.code);
+    if (Object.keys(snapshot.grades).length) url.searchParams.set("grades", JSON.stringify(snapshot.grades));
+    text = url.href;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    window.prompt(`Copy this wheel ${kind}`, text);
+    return;
+  }
+  button.textContent = "Copied!";
+  window.setTimeout(() => { button.textContent = `Copy ${kind}`; }, 1500);
+}
 
 function resetWheelPlanner() {
   const build = builds[activeBuildKey];
@@ -3510,6 +3546,8 @@ function wireTabs() {
 function wireGlobalEvents() {
   document.querySelector("#wheelTemplateSelect").addEventListener("change", loadSelectedWheelTemplate);
   document.querySelector("#wheelResetBtn").addEventListener("click", resetWheelPlanner);
+  document.querySelector("#wheelCopyCode").addEventListener("click", (event) => copyCurrentWheel(event.currentTarget, false));
+  document.querySelector("#wheelCopyLink").addEventListener("click", (event) => copyCurrentWheel(event.currentTarget, true));
   document.querySelector("#wheelImportBtn").addEventListener("click", importWheelFromInput);
   document.querySelector("#wheelImportInput").addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); importWheelFromInput(); } });
   document.querySelector("#wheelPresetLoad").addEventListener("click", () => { const build = builds[activeBuildKey]; if (build) loadSelectedWheelPreset(build); });

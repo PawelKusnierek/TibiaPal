@@ -5929,4 +5929,1108 @@ button.proficiency-weapon-toggle.active-expanded-div:after {
 .dc-diff-badge.dc-diff-flat,
 .dc-diff-badge.dc-diff-na {
   color: var(--dc-muted);
-}/*# sourceMappingURL=main.css.map */
+}
+
+.vocation-tabs {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.vocation-tabs .tablinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: max-content;
+  padding-inline: 4px;
+  white-space: nowrap;
+}
+
+.vocation-tab-icon {
+  flex: none;
+}
+
+.home-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.home-tools a {
+  display: flex;
+  flex: 1 1 155px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #1c4b9b;
+  border-radius: 5px;
+  background-color: #0d1e38;
+  text-align: left;
+  text-decoration: none;
+}
+.home-tools a:hover, .home-tools a:focus-visible {
+  background-color: #14356d;
+}
+.home-tools small {
+  display: block;
+  color: #ccc;
+}
+
+/* Charm planner refresh — source: _sass/_charm_planner.sass. */
+.charm-planner {
+  color: #e7f2ff;
+  font: 12px/1.45 Verdana, Arial, sans-serif;
+  text-align: left;
+}
+.charm-planner *, .charm-planner *::before, .charm-planner *::after {
+  box-sizing: border-box;
+}
+.charm-planner [hidden] {
+  display: none !important;
+}
+.charm-planner p {
+  display: block;
+  margin: 0;
+}
+.charm-planner .cp-header {
+  margin-bottom: 16px;
+}
+.charm-planner .cp-header h1 {
+  margin: 0 0 6px;
+  color: #e7f2ff;
+  font: bold 20px/1.3 Verdana, Arial, sans-serif;
+}
+.charm-planner .cp-header p, .charm-planner .cp-help, .charm-planner small, .charm-planner .cp-empty {
+  color: #9bb4ce;
+}
+.charm-planner .cp-panel {
+  min-width: 0;
+  border: 1px solid #315f91;
+  background: linear-gradient(145deg, #0b1b32, #071326);
+  box-shadow: 0 5px 18px #020814;
+}
+.charm-planner .cp-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 12px;
+  border-bottom: 1px solid #2d8cf8;
+  background: linear-gradient(#16375f, #0b203b);
+  color: #eef6ff;
+  font: bold 12px/1.4 Verdana, Arial, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px #000;
+}
+.charm-planner .cp-caption span {
+  color: #9bb4ce;
+  font-size: 10px;
+  font-weight: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.charm-planner .cp-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid #173b61;
+  background: #0a1a31;
+}
+.charm-planner .cp-budget {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.charm-planner .cp-budget label {
+  font-weight: bold;
+}
+.charm-planner #max_charm_points {
+  width: 140px;
+  max-width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid #315f91;
+  border-radius: 0;
+  background: #071426;
+  box-shadow: inset 0 0 0 1px #071525;
+  color: #e7f2ff;
+  font: inherit;
+}
+.charm-planner #max_charm_points::placeholder {
+  color: #9bb4ce;
+}
+.charm-planner button {
+  cursor: pointer;
+  font-family: inherit;
+}
+.charm-planner button:focus-visible, .charm-planner #max_charm_points:focus-visible {
+  outline: 2px solid #2d8cf8;
+  outline-offset: 3px;
+}
+.charm-planner .cp-reset {
+  min-height: 32px;
+  border: 1px solid #315f91;
+  background: linear-gradient(#1a4677, #0c2848);
+  box-shadow: inset 0 0 0 1px #071525;
+  color: #e7f2ff;
+  font-size: 12px;
+}
+.charm-planner .cp-reset {
+  margin: 0;
+  padding: 6px 14px;
+}
+.charm-planner .cp-reset:hover {
+  filter: brightness(1.2);
+}
+.charm-planner .cp-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: #173b61;
+}
+.charm-planner .cp-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: #0d2038;
+}
+.charm-planner .cp-stat:nth-child(even) {
+  background: #0a1a31;
+}
+.charm-planner .cp-stat > span {
+  color: #9bb4ce;
+  font-size: 11px;
+}
+.charm-planner .cp-stat strong {
+  font-size: 18px;
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.charm-planner .cp-stat .is-over-budget {
+  color: #ff9a9a;
+}
+.charm-planner .cp-error {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #b75a5a;
+  background: #301c2c;
+  color: #ffbaba;
+}
+.charm-planner .cp-workspace {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin-top: 16px;
+}
+.charm-planner .cp-sidebar {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.charm-planner .cp-inspector {
+  min-height: 200px;
+  padding: 14px 12px;
+  background: #0a1a31;
+}
+.charm-planner .cp-inspector img {
+  display: block;
+  margin: 0 auto 10px;
+  image-rendering: pixelated;
+}
+.charm-planner .cp-inspector h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #e7f2ff;
+}
+.charm-planner .cp-inspector small {
+  display: block;
+  margin-top: 12px;
+  font-size: 10px;
+}
+.charm-planner .cp-assigned-columns > section {
+  padding: 12px;
+  background: #0a1a31;
+}
+.charm-planner .cp-assigned-columns > section + section {
+  border-top: 1px solid #173b61;
+  background: #0d2038;
+}
+.charm-planner .cp-assigned-columns h3 {
+  margin: 0 0 8px;
+  color: #9bb4ce;
+  font-size: 11px;
+}
+.charm-planner .cp-assigned {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid #173b61;
+}
+.charm-planner .cp-assigned strong {
+  flex: 0 0 auto;
+  color: #6f9ae4;
+  font-size: 11px;
+}
+.charm-planner .charm_tab {
+  display: flex;
+  overflow: visible;
+  border-bottom: 1px solid #2d8cf8;
+  background: #0a1a31;
+}
+.charm-planner .charm_tab button, .charm-planner .charm_tab button.active {
+  float: none;
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #9bb4ce;
+  font-size: 12px;
+  transition: none;
+}
+.charm-planner .charm_tab button + button {
+  border-left: 1px solid #315f91;
+}
+.charm-planner .charm_tab button span {
+  margin-left: 6px;
+  font-size: 10px;
+  font-weight: normal;
+  color: #9bb4ce;
+}
+.charm-planner .charm_tab button.active {
+  background: linear-gradient(#1a4677, #0c2848);
+  box-shadow: inset 0 2px 0 #2d8cf8;
+  color: #e7f2ff;
+}
+.charm-planner .charm_tab button:hover {
+  background: #16375f;
+  color: #e7f2ff;
+}
+.charm-planner .cp-help {
+  padding: 10px 12px;
+  font-size: 11px;
+  border-bottom: 1px solid #173b61;
+}
+.charm-planner .tabcontent {
+  padding: 12px;
+}
+.charm-planner #planner_major_charms, .charm-planner #planner_minor_charms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+  gap: 10px;
+  padding: 0;
+}
+.charm-planner .charm_div {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #315f91;
+  background: #0a1a31;
+  text-align: center;
+}
+.charm-planner .charm_div:hover, .charm-planner .charm_div:focus-within {
+  opacity: 1;
+  border-color: #6f9ae4;
+  background: #0d2038;
+}
+.charm-planner .charm_div[data-stage="1"], .charm-planner .charm_div[data-stage="2"], .charm-planner .charm_div[data-stage="3"] {
+  border-color: #2d8cf8;
+  background: #0c2848;
+  box-shadow: inset 0 0 0 1px #173b61;
+}
+.charm-planner .cp-charm-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 6px;
+  border: 0;
+  background: transparent;
+  color: #e7f2ff;
+  font-size: 12px;
+}
+.charm-planner .cp-charm-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  font-weight: bold;
+}
+.charm-planner .cp-charm-pick img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+}
+.charm-planner .cp-stage-picker {
+  display: grid;
+  gap: 6px;
+  padding: 0 8px;
+}
+.charm-planner .cp-stage-label {
+  color: #9bb4ce;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.charm-planner .cp-stage-options {
+  display: flex;
+  gap: 4px;
+}
+.charm-planner .cp-stage-options button {
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  padding: 0;
+  border: 1px solid #315f91;
+  background: #0c2848;
+  color: #e7f2ff;
+  font-size: 11px;
+}
+.charm-planner .cp-stage-options button:hover {
+  border-color: #64c7ff;
+  background: #16375f;
+}
+.charm-planner .cp-stage-options button.selected {
+  background: #23588d;
+  border-color: #64c7ff;
+  color: #e7f2ff;
+}
+.charm-planner .cp-cost {
+  margin: 10px 0 0;
+  padding: 8px 3px;
+  border-top: 1px solid #173b61;
+  color: #cbd4ff;
+  font-size: 10px;
+}
+.charm-planner .cp-cost span {
+  display: block;
+  margin-bottom: 3px;
+  color: #9bb4ce;
+}
+
+@media (max-width: 1280px) {
+  .charm-planner .cp-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .charm-planner .cp-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .charm-planner .cp-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .charm-planner .cp-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .charm-planner .cp-inspector {
+    min-height: 0;
+  }
+  .charm-planner .cp-toolbar {
+    gap: 10px;
+  }
+  .charm-planner .cp-budget {
+    flex: 1 1 100%;
+  }
+  .charm-planner .cp-reset, .charm-planner #max_charm_points {
+    min-height: 40px;
+  }
+  .charm-planner .charm_tab button, .charm-planner .charm_tab button.active {
+    min-height: 44px;
+    padding: 8px 4px;
+  }
+  .charm-planner .tabcontent {
+    padding: 8px;
+  }
+  .charm-planner #planner_major_charms, .charm-planner #planner_minor_charms {
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+    gap: 8px;
+  }
+  .charm-planner .cp-stage-picker {
+    padding: 0 5px;
+  }
+  .charm-planner .cp-stage-options {
+    gap: 3px;
+  }
+  .charm-planner .cp-stage-options button {
+    min-height: 40px;
+  }
+  .charm-planner .cp-charm-pick {
+    padding: 8px 4px;
+  }
+  .charm-planner .cp-cost {
+    font-size: 9px;
+  }
+}
+
+/* Exercise calculator refresh — source: _sass/_exerciseweapons.sass. */
+.exercise-calculator {
+  color: #e7f2ff;
+  font: 12px/1.45 Verdana, Arial, sans-serif;
+  text-align: left;
+}
+.exercise-calculator *, .exercise-calculator *::before, .exercise-calculator *::after {
+  box-sizing: border-box;
+}
+.exercise-calculator p {
+  display: block;
+  margin: 0;
+}
+.exercise-calculator .exc-header {
+  margin-bottom: 16px;
+}
+.exercise-calculator .exc-header h1 {
+  margin: 0 0 6px;
+  color: #e7f2ff;
+  font: bold 20px/1.3 Verdana, Arial, sans-serif;
+}
+.exercise-calculator .exc-header p, .exercise-calculator .exc-intro, .exercise-calculator .exc-empty p {
+  color: #9bb4ce;
+}
+.exercise-calculator .exc-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 4px;
+  border: 1px solid #315f91;
+  background: #071326;
+}
+.exercise-calculator .exc-tabs button {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #9bb4ce;
+  font: bold 12px/1.4 Verdana, Arial, sans-serif;
+  cursor: pointer;
+}
+.exercise-calculator .exc-tabs button:hover {
+  border-color: #315f91;
+  background: #16375f;
+  color: #e7f2ff;
+}
+.exercise-calculator .exc-tabs button.active {
+  border-color: #64c7ff;
+  background: #23588d;
+  color: #e7f2ff;
+}
+.exercise-calculator .tabcontent {
+  padding: 0;
+}
+.exercise-calculator .exc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 16px;
+}
+.exercise-calculator .exc-panel {
+  min-width: 0;
+  border: 1px solid #315f91;
+  background: linear-gradient(145deg, #0b1b32, #071326);
+  box-shadow: 0 5px 18px #020814;
+}
+.exercise-calculator .exc-caption {
+  margin: 0;
+  padding: 8px 12px;
+  border-bottom: 1px solid #2d8cf8;
+  background: linear-gradient(#16375f, #0b203b);
+  color: #eef6ff;
+  font: bold 12px/1.4 Verdana, Arial, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px #000;
+}
+.exercise-calculator #vocation_exercise_form, .exercise-calculator #vocation_exercise_form_spend {
+  margin: 0;
+  padding: 14px;
+  background: #0a1a31;
+  text-align: left;
+}
+.exercise-calculator .exc-intro {
+  margin-bottom: 14px;
+  font-size: 11px;
+}
+.exercise-calculator .exc-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.exercise-calculator .ex-field {
+  min-width: 0;
+}
+.exercise-calculator .ex-field-wide {
+  grid-column: 1/-1;
+}
+.exercise-calculator #vocation_exercise_form label, .exercise-calculator #vocation_exercise_form_spend label {
+  display: block;
+  width: auto;
+  margin: 0;
+  font-size: 11px;
+  color: #9bb4ce;
+}
+.exercise-calculator #vocation_exercise_form .ex-field label, .exercise-calculator #vocation_exercise_form_spend .ex-field label {
+  margin-bottom: 6px;
+}
+.exercise-calculator #vocation_exercise_form input, .exercise-calculator #vocation_exercise_form select, .exercise-calculator #vocation_exercise_form_spend input, .exercise-calculator #vocation_exercise_form_spend select {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  margin: 0;
+  padding: 6px 9px;
+  border: 1px solid #315f91;
+  border-radius: 0;
+  background: #071426;
+  box-shadow: inset 0 0 0 1px #071525;
+  color: #e7f2ff;
+  font: 12px/1.4 Verdana, Arial, sans-serif;
+}
+.exercise-calculator input::placeholder {
+  color: #9bb4ce;
+}
+.exercise-calculator .exc-field-hint {
+  margin-top: 10px;
+  color: #9bb4ce;
+  font-size: 10px;
+}
+.exercise-calculator .exc-modifiers, .exercise-calculator .exc-currency {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+.exercise-calculator .exc-currency {
+  grid-template-columns: minmax(0, 1fr);
+}
+.exercise-calculator .exc-modifiers legend, .exercise-calculator .exc-currency legend {
+  margin-bottom: 7px;
+  color: #9bb4ce;
+  font-size: 11px;
+}
+.exercise-calculator #vocation_exercise_form .ex-toggle, .exercise-calculator #vocation_exercise_form_spend .ex-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 9px;
+  border: 1px solid #315f91;
+  background: #071426;
+  color: #e7f2ff;
+  cursor: pointer;
+}
+.exercise-calculator #vocation_exercise_form .ex-toggle:has(input:checked), .exercise-calculator #vocation_exercise_form_spend .ex-toggle:has(input:checked) {
+  border-color: #6f9ae4;
+  background: #0c2848;
+}
+.exercise-calculator .ex-toggle strong {
+  font-size: 11px;
+}
+.exercise-calculator .ex-toggle small {
+  display: block;
+  margin-top: 3px;
+  color: #9bb4ce;
+  font-size: 10px;
+}
+.exercise-calculator #vocation_exercise_form input[type=checkbox], .exercise-calculator #vocation_exercise_form_spend input[type=checkbox] {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  accent-color: #2d8cf8;
+  box-shadow: none;
+}
+.exercise-calculator #exercisesubmitbutton, .exercise-calculator #exercisesubmitbutton_spend {
+  width: 100% !important;
+  min-height: 40px;
+  margin-top: 16px;
+  padding: 9px 14px;
+  border: 1px solid #6f9ae4;
+  border-radius: 0;
+  background: linear-gradient(#23588d, #16375f);
+  box-shadow: inset 0 0 0 1px #071525;
+  color: #e7f2ff;
+  font: bold 12px/1.4 Verdana, Arial, sans-serif;
+  cursor: pointer;
+}
+.exercise-calculator .exc-submit:hover {
+  filter: brightness(1.2);
+}
+.exercise-calculator button:focus-visible, .exercise-calculator select:focus-visible, .exercise-calculator input:focus-visible, .exercise-calculator summary:focus-visible {
+  outline: 2px solid #2d8cf8;
+  outline-offset: 3px;
+}
+.exercise-calculator #exerciseformresults, .exercise-calculator #exerciseformresults_spend {
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  background: #0a1a31;
+}
+.exercise-calculator .exc-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px 12px;
+  text-align: center;
+}
+.exercise-calculator .exc-empty img {
+  image-rendering: pixelated;
+}
+.exercise-calculator .exc-empty p {
+  max-width: 36ch;
+  color: #9bb4ce;
+  font-size: 11px;
+}
+.exercise-calculator .ex-results {
+  width: 100%;
+  max-width: none;
+}
+.exercise-calculator .ex-summary {
+  padding: 12px;
+  border: 1px solid #315f91;
+  border-radius: 0;
+  background: #0d2038;
+}
+.exercise-calculator .ex-label {
+  color: #9bb4ce;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.exercise-calculator .ex-headline {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.exercise-calculator .ex-subline {
+  line-height: 1.6;
+}
+.exercise-calculator .ex-tag {
+  padding: 3px 6px;
+  border: 1px solid #315f91;
+  border-radius: 0;
+  background: #0c2848;
+  font-size: 10px;
+}
+.exercise-calculator .ex-intro {
+  margin: 14px 0 8px;
+  font-size: 11px;
+}
+.exercise-calculator .ex-table th, .exercise-calculator .ex-table td {
+  width: auto;
+  padding: 9px 6px;
+  border-bottom: 1px solid #173b61;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.exercise-calculator .ex-table thead th {
+  background: #0c2848;
+  color: #9bb4ce;
+  font-size: 10px;
+}
+.exercise-calculator .ex-table tbody tr:nth-child(even) {
+  background: #0d2038;
+}
+.exercise-calculator .ex-table .ex-num {
+  font-variant-numeric: tabular-nums;
+}
+.exercise-calculator .ex-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.exercise-calculator .ex-stats div {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #315f91;
+  border-radius: 0;
+  background: #0d2038;
+}
+.exercise-calculator .ex-stats dt {
+  font-size: 10px;
+  color: #9bb4ce;
+}
+.exercise-calculator .ex-stats dd {
+  margin-top: 6px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.exercise-calculator .ex-note {
+  margin-top: 12px;
+  color: #9bb4ce;
+  font-size: 10px;
+}
+.exercise-calculator .exc-help {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid #173b61;
+  background: #0a1a31;
+  color: #9bb4ce;
+  font-size: 11px;
+}
+.exercise-calculator .exc-help summary {
+  color: #cbd4ff;
+  cursor: pointer;
+}
+.exercise-calculator .exc-help p {
+  margin-top: 10px;
+}
+
+@media (max-width: 1250px) {
+  .exercise-calculator .exc-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .exercise-calculator .exc-tabs button {
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+  .exercise-calculator #vocation_exercise_form input, .exercise-calculator #vocation_exercise_form select, .exercise-calculator #vocation_exercise_form_spend input, .exercise-calculator #vocation_exercise_form_spend select {
+    min-height: 40px;
+  }
+  .exercise-calculator #vocation_exercise_form input[type=checkbox], .exercise-calculator #vocation_exercise_form_spend input[type=checkbox] {
+    min-height: 0;
+  }
+  .exercise-calculator .ex-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 400px) {
+  .exercise-calculator .exc-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Shared calculator pages — source: _sass/_calculator_pages.sass. */
+.calculator-page {
+  color: #e7f2ff;
+  font: 12px/1.45 Verdana, Arial, sans-serif;
+  text-align: left;
+}
+.calculator-page *, .calculator-page *::before, .calculator-page *::after {
+  box-sizing: border-box;
+}
+.calculator-page [hidden] {
+  display: none !important;
+}
+.calculator-page p {
+  display: block;
+  margin: 0;
+}
+.calculator-page .calc-header {
+  margin-bottom: 16px;
+}
+.calculator-page .calc-header h1 {
+  margin: 0 0 6px;
+  color: #e7f2ff;
+  font: bold 20px/1.3 Verdana, Arial, sans-serif;
+}
+.calculator-page .calc-header p, .calculator-page .calc-empty p {
+  color: #9bb4ce;
+}
+.calculator-page .calc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 16px;
+}
+.calculator-page .calc-panel {
+  min-width: 0;
+  border: 1px solid #315f91;
+  background: linear-gradient(145deg, #0b1b32, #071326);
+  box-shadow: 0 5px 18px #020814;
+}
+.calculator-page .calc-caption {
+  margin: 0;
+  padding: 8px 12px;
+  border-bottom: 1px solid #2d8cf8;
+  background: linear-gradient(#16375f, #0b203b);
+  color: #eef6ff;
+  font: bold 12px/1.4 Verdana, Arial, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px #000;
+}
+.calculator-page :is(#offlinetrainingform, #offlinetrainingform_time, #imbueform, #imbueitemsform, #charm_form, #charm_form_values, #weekly_task_form, #expshareform, #staminaform, #blessform, #expcalculatorform, #leechform) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 14px;
+  background: #0a1a31;
+  text-align: left;
+}
+.calculator-page :is(#offlinetrainingform, #offlinetrainingform_time, #imbueform, #imbueitemsform, #charm_form, #charm_form_values, #weekly_task_form, #expshareform, #staminaform, #blessform, #expcalculatorform, #leechform) .calc-field > label {
+  display: block;
+  width: auto;
+  margin: 0 0 6px;
+  color: #9bb4ce;
+  font-size: 11px;
+}
+.calculator-page :is(#offlinetrainingform, #offlinetrainingform_time, #imbueform, #imbueitemsform, #charm_form, #charm_form_values, #weekly_task_form, #expshareform, #staminaform, #blessform, #expcalculatorform, #leechform) .calc-field input, .calculator-page :is(#offlinetrainingform, #offlinetrainingform_time, #imbueform, #imbueitemsform, #charm_form, #charm_form_values, #weekly_task_form, #expshareform, #staminaform, #blessform, #expcalculatorform, #leechform) .calc-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  padding: 7px 9px;
+  border: 1px solid #315f91;
+  border-radius: 0;
+  background: #071426;
+  box-shadow: inset 0 0 0 1px #071525;
+  color: #e7f2ff;
+  font: 12px/1.4 Verdana, Arial, sans-serif;
+}
+.calculator-page :is(#offlinetrainingform, #offlinetrainingform_time, #imbueform, #imbueitemsform, #charm_form, #charm_form_values, #weekly_task_form, #expshareform, #staminaform, #blessform, #expcalculatorform, #leechform) .calc-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 9px;
+  border: 1px solid #315f91;
+  background: #071426;
+  color: #e7f2ff;
+  font-size: 11px;
+  cursor: pointer;
+}
+.calculator-page :is(#offlinetrainingform, #offlinetrainingform_time, #imbueform, #imbueitemsform, #charm_form, #charm_form_values, #weekly_task_form, #expshareform, #staminaform, #blessform, #expcalculatorform, #leechform) .calc-option:has(input:checked) {
+  border-color: #6f9ae4;
+  background: #0c2848;
+}
+.calculator-page :is(#offlinetrainingform, #offlinetrainingform_time, #imbueform, #imbueitemsform, #charm_form, #charm_form_values, #weekly_task_form, #expshareform, #staminaform, #blessform, #expcalculatorform, #leechform) .calc-option input[type=checkbox] {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #2d8cf8;
+}
+.calculator-page :is(#offlinetrainingform, #offlinetrainingform_time, #imbueform, #imbueitemsform, #charm_form, #charm_form_values, #weekly_task_form, #expshareform, #staminaform, #blessform, #expcalculatorform, #leechform) .calc-submit {
+  width: 100% !important;
+  min-height: 40px;
+  margin-top: 16px;
+  padding: 9px 14px;
+  border: 1px solid #6f9ae4;
+  border-radius: 0;
+  background: linear-gradient(#23588d, #16375f);
+  box-shadow: inset 0 0 0 1px #071525;
+  color: #e7f2ff;
+  font: bold 12px/1.4 Verdana, Arial, sans-serif;
+  cursor: pointer;
+}
+.calculator-page #weekly_task_form #level {
+  width: 100%;
+  margin-right: 0;
+}
+.calculator-page #imbueitemsform, .calculator-page #charm_form_values {
+  padding-top: 0;
+}
+.calculator-page input::placeholder {
+  color: #9bb4ce;
+}
+.calculator-page .calc-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.calculator-page .calc-field {
+  min-width: 0;
+}
+.calculator-page .calc-field-wide {
+  grid-column: 1/-1;
+}
+.calculator-page .calc-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+.calculator-page .calc-options legend {
+  margin-bottom: 7px;
+  color: #9bb4ce;
+  font-size: 11px;
+}
+.calculator-page .calc-submit:hover {
+  filter: brightness(1.2);
+}
+.calculator-page button:focus-visible, .calculator-page select:focus-visible, .calculator-page input:focus-visible, .calculator-page summary:focus-visible, .calculator-page a:focus-visible {
+  outline: 2px solid #2d8cf8;
+  outline-offset: 3px;
+}
+.calculator-page .calc-result-body {
+  min-width: 0;
+  padding: 14px;
+  background: #0a1a31;
+  overflow-x: auto;
+}
+.calculator-page :is(#offlinetrainingformresults, #offlinetrainingformresults_time, #imbue_results, #charm_results, #weekly_task_results, #expresults, #staminaresults, #deathblessresults, #expcalculatorresults, #leechresults) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: #e7f2ff;
+  line-height: 1.7;
+  text-align: left;
+}
+.calculator-page :is(#offlinetrainingformresults, #offlinetrainingformresults_time, #imbue_results, #charm_results, #weekly_task_results, #expresults, #staminaresults, #deathblessresults, #expcalculatorresults, #leechresults) p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+.calculator-page :is(#offlinetrainingformresults, #offlinetrainingformresults_time, #imbue_results, #charm_results, #weekly_task_results, #expresults, #staminaresults, #deathblessresults, #expcalculatorresults, #leechresults) table {
+  display: table;
+  width: 100%;
+  margin: 14px 0;
+  padding: 0;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: 11px;
+}
+.calculator-page :is(#offlinetrainingformresults, #offlinetrainingformresults_time, #imbue_results, #charm_results, #weekly_task_results, #expresults, #staminaresults, #deathblessresults, #expcalculatorresults, #leechresults) th, .calculator-page :is(#offlinetrainingformresults, #offlinetrainingformresults_time, #imbue_results, #charm_results, #weekly_task_results, #expresults, #staminaresults, #deathblessresults, #expcalculatorresults, #leechresults) td {
+  width: auto;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #173b61;
+  text-align: left;
+  vertical-align: middle;
+  color: #e7f2ff;
+}
+.calculator-page :is(#offlinetrainingformresults, #offlinetrainingformresults_time, #imbue_results, #charm_results, #weekly_task_results, #expresults, #staminaresults, #deathblessresults, #expcalculatorresults, #leechresults) th {
+  background: #0c2848;
+  color: #9bb4ce;
+  font-weight: normal;
+}
+.calculator-page :is(#offlinetrainingformresults, #offlinetrainingformresults_time, #imbue_results, #charm_results, #weekly_task_results, #expresults, #staminaresults, #deathblessresults, #expcalculatorresults, #leechresults) tr:nth-child(even) {
+  background: #0d2038;
+}
+.calculator-page #imbue_results > p.orange {
+  margin-top: 16px;
+  padding: 8px;
+  border-bottom: 1px solid #315f91;
+  background: #0c2848;
+  color: #cbd4ff;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+.calculator-page #imbue_results > p:first-child {
+  margin-top: 0;
+}
+.calculator-page #profit_positive {
+  color: #9dd5ba;
+}
+.calculator-page #profit_negative {
+  color: #ff9a9a;
+}
+.calculator-page .orange {
+  color: #ffd28c;
+}
+.calculator-page .calc-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 28px 12px;
+  text-align: center;
+}
+.calculator-page .calc-empty strong {
+  color: #cbd4ff;
+  font-size: 12px;
+}
+.calculator-page .calc-empty p {
+  max-width: 36ch;
+  color: #9bb4ce;
+  font-size: 11px;
+}
+.calculator-page .calc-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 4px;
+  border: 1px solid #315f91;
+  background: #071326;
+}
+.calculator-page .calc-tabs button {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #9bb4ce;
+  font: bold 12px/1.4 Verdana, Arial, sans-serif;
+  cursor: pointer;
+}
+.calculator-page .calc-tabs button:hover {
+  border-color: #315f91;
+  background: #16375f;
+  color: #e7f2ff;
+}
+.calculator-page .calc-tabs button.active {
+  border-color: #64c7ff;
+  background: #23588d;
+  color: #e7f2ff;
+}
+.calculator-page .tabcontent {
+  padding: 0;
+}
+.calculator-page .calc-help {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid #173b61;
+  background: #0a1a31;
+  color: #9bb4ce;
+  font-size: 11px;
+}
+.calculator-page .calc-help summary {
+  color: #cbd4ff;
+  cursor: pointer;
+}
+.calculator-page .calc-help p {
+  margin-top: 10px;
+}
+
+@media (max-width: 1250px) {
+  .calculator-page .calc-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .calculator-page .calc-tabs button {
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+  .calculator-page :is(#offlinetrainingform, #offlinetrainingform_time, #imbueform, #imbueitemsform, #charm_form, #charm_form_values, #weekly_task_form, #expshareform, #staminaform, #blessform, #expcalculatorform, #leechform) .calc-field :is(input, select) {
+    min-height: 40px;
+  }
+}
+@media (max-width: 400px) {
+  .calculator-page .calc-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*# sourceMappingURL=main.css.map */

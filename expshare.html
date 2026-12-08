@@ -2,15 +2,15 @@
 layout: default
 title: "Tibia Exp Share Calculator - Party Level Range | TibiaPal.com"
 description: "Find out the level range for shared experience in Tibia - enter your level to see which characters you can share party experience with."
-scripts: <script src="scripts/expshare.js"></script>
+scripts: <script src="scripts/expshare.js"></script><script src="scripts/calculator-ui.js?v=20261201-1"></script>
 ---
 
-<p id="expshareparagraph">
-    Find out the level range for shared experience.
-    <form id="expshareform">
-        <!--suppress HtmlFormInputWithoutLabel -->
-        <input type="text" id="level" name="level" placeholder="Enter character level here..." autocomplete="off">
-        <input type="submit" id="expsharesubmitbutton" value="Submit" onclick="event.preventDefault(); submit_form()" />
-    </form>
-</p>
-<p id="expresults"></p>
+<section class="calculator-page calculator-expshare" aria-labelledby="calculator-title">
+<header class="calc-header"><h1 id="calculator-title">Experience share calculator</h1><p>Find the party level range for shared experience.</p></header>
+<div class="calc-layout">
+        <section class="calc-panel"><h2 class="calc-caption">Your inputs</h2><form id="expshareform" class="calc-form" onsubmit="event.preventDefault(); submit_form(); updateCalculatorResults()"><div class="calc-fields">
+<div class="calc-field calc-field-wide"><label for="level">Character level</label><input type="text" inputmode="decimal" id="level" name="level" placeholder="Enter character level here..." autocomplete="off"></div>
+</div><button type="submit" id="expsharesubmitbutton" class="calc-submit">Calculate range</button></form></section>
+        <section class="calc-panel calc-result-panel"><h2 class="calc-caption">Party level range</h2><div class="calc-result-body"><div class="calc-empty"><strong>Your results will appear here</strong><p>Enter your values and calculate to see the estimate.</p></div><div id="expresults" class="calc-results" aria-live="polite"></div></div></section>
+    </div>
+</section>

@@ -1,7 +1,7 @@
 {% assign vocations = "Druid,Knight,Paladin,Sorcerer,Monk" | split: "," %}
-<div class="equipment_tab">
+<div class="equipment_tab vocation-tabs">
     {% for vocation in vocations %}
-    <button id="{{ vocation | downcase }}" class="tablinks{% if forloop.first %} active{% endif %}" onclick="show_tab(event, '{{ vocation }}')">{{ vocation }}</button>
+    <button id="{{ vocation | downcase }}" class="tablinks{% if forloop.first %} active{% endif %}" onclick="show_tab(event, '{{ vocation }}')">{% include vocation-icon.html vocation=vocation %}{{ vocation }}</button>
     {% endfor %}
 </div>
 

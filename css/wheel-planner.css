@@ -84,7 +84,7 @@ html:not(.planner-embed) body {
 
 /* ---------- Panels & tables ---------- */
 
-/* Automatic wheel allocation. These controls also work inside the calculator. */
+/* Automatic wheel allocation. */
 #wod-wrapper .WodOptimizer {
   display: flex;
   justify-content: flex-end;
@@ -307,6 +307,7 @@ html:has(#wo-dialog[open]) { overflow: hidden; }
 #wod-wrapper .WodOptimizer .wo-stats dt { color: #9bb4ce; }
 #wod-wrapper .WodOptimizer .wo-stats dd { margin: 0; color: #e7f2ff; font-variant-numeric: tabular-nums; }
 #wod-wrapper .WodOptimizer .wo-result summary { padding: 12px 14px; color: #cbd4ff; cursor: pointer; }
+html.planner-embed-damage #wod-wrapper #wod-optimizer { display: none; }
 html.planner-embed #wod-wrapper #WheelOfDestiny { flex-direction: column; align-items: center; }
 @media (min-width: 960px) {
   html.planner-embed #wod-wrapper #wod-canvas { width: min(100%, calc(100vh - 82px), 720px) !important; }

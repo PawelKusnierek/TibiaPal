@@ -578,25 +578,25 @@
     },
     {
         "level":  "200+",
-        "place":  "Rattica -5",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "place":  "Rattica -3",
+        "raw_exp":  "3.0kk",
+        "loot":  "500k",
         "link":  "https://youtu.be/",
         "runes":  "Diamond Arrows, Ethereal"
     },
     {
-        "level":  "200+",
+        "level":  "300+",
         "place":  "Rattica -7",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "4.4kk",
+        "loot":  "1.0kk",
         "link":  "https://youtu.be/",
         "runes":  "Diamond Arrows, Ethereal"
     },
     {
         "level":  "300+",
         "place":  "Greed Dimension",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "4.9kk",
+        "loot":  "1.0kk",
         "link":  "https://youtu.be/",
         "runes":  "Diamond Arrows, Ethereal"
     },

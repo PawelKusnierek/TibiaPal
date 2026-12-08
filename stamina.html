@@ -2,16 +2,16 @@
 layout: default
 title: "Tibia Stamina Calculator - Regeneration Time | TibiaPal.com"
 description: "Find out how long it takes to regenerate your Tibia stamina from its current value to your target."
-scripts: <script src="scripts/stamina.js"></script>
+scripts: <script src="scripts/stamina.js"></script><script src="scripts/calculator-ui.js?v=20261201-1"></script>
 ---
 
-<p id="staminaaragraph">
-    Find out the time required to fully regenerate your stamina.</p>
-<form id="staminaform">
-    <label id="staminalevellabel" for="staminalevel">Current stamina:</label>
-    <input type="text" id="staminalevel" name="staminalevel" value="39:00" autocomplete="off"><br>
-    <label id="targetstaminalabel" for="targetstamina">Target stamina:</label>
-    <input type="text" id="targetstamina" name="targetstamina" value="42:00" autocomplete="off"><br><br>
-    <input type="submit" id="staminasubmitbutton" value="Submit" onclick="event.preventDefault(); submit_form()" />
-</form>
-<p id="staminaresults"></p>
+<section class="calculator-page calculator-stamina" aria-labelledby="calculator-title">
+<header class="calc-header"><h1 id="calculator-title">Stamina calculator</h1><p>Estimate the rest time needed to reach your target stamina.</p></header>
+<div class="calc-layout">
+        <section class="calc-panel"><h2 class="calc-caption">Your inputs</h2><form id="staminaform" class="calc-form" onsubmit="event.preventDefault(); submit_form(); updateCalculatorResults()"><div class="calc-fields">
+<div class="calc-field"><label id="staminalevellabel" for="staminalevel">Current stamina:</label><input type="text" id="staminalevel" name="staminalevel" value="39:00" autocomplete="off"></div>
+<div class="calc-field"><label id="targetstaminalabel" for="targetstamina">Target stamina:</label><input type="text" id="targetstamina" name="targetstamina" value="42:00" autocomplete="off"></div>
+</div><button type="submit" id="staminasubmitbutton" class="calc-submit">Calculate rest time</button></form></section>
+        <section class="calc-panel calc-result-panel"><h2 class="calc-caption">Rest time</h2><div class="calc-result-body"><div class="calc-empty"><strong>Your results will appear here</strong><p>Enter your values and calculate to see the estimate.</p></div><div id="staminaresults" class="calc-results" aria-live="polite"></div></div></section>
+    </div>
+</section>
