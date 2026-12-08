@@ -1,0 +1,270 @@
+/* Standalone page styles. */
+.gem-simulator {
+  --gs-text: #e6edf7;
+  --gs-muted: #a7b9d1;
+  --gs-line: #2f4665;
+  --gs-bg: #0c192b;
+  --gs-input: #091626;
+  --gs-gold: #efcb87;
+  container-type: inline-size;
+  padding: clamp(12px, 2vw, 24px);
+  color: var(--gs-text);
+  line-height: 1.45;
+  text-align: left;
+  text-shadow: none;
+}
+
+.gem-simulator *, .gem-simulator *::before, .gem-simulator *::after { box-sizing: border-box; }
+.gem-simulator [hidden] { display: none !important; }
+.gem-simulator h1, .gem-simulator h2, .gem-simulator h3, .gem-simulator p { margin: 0; color: inherit; }
+.gem-simulator p { display: block; }
+.gem-simulator h1 { margin-bottom: 14px; font: bold clamp(22px, 3vw, 30px)/1.2 Verdana, sans-serif; }
+.gem-simulator fieldset { min-width: 0; }
+.gem-simulator .gs-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+
+.gem-simulator input, .gem-simulator select, .gem-simulator button {
+  min-width: 0;
+  min-height: 36px;
+  border: 1px solid var(--gs-line);
+  border-radius: 5px;
+  color: var(--gs-text);
+  font: 12px/1.3 Verdana, sans-serif;
+}
+
+.gem-simulator input, .gem-simulator select { width: 100%; padding: 7px 8px; background: var(--gs-input); color-scheme: dark; }
+.gem-simulator input::placeholder { color: #8d9eb7; }
+.gem-simulator input[aria-invalid=true] { border-color: #df8d89; }
+.gem-simulator button { padding: 6px 9px; background: #192e48; cursor: pointer; }
+.gem-simulator button:hover:not(:disabled) { border-color: #98afd0; background-color: #233d5b; }
+.gem-simulator button:disabled { opacity: .48; cursor: default; }
+.gem-simulator :is(button, input, select):focus-visible { outline: 2px solid #d5bcff; outline-offset: 2px; }
+
+.gem-simulator .gs-costs {
+  display: grid;
+  grid-template-columns: minmax(132px, 1.25fr) repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 10px;
+  border: 1px solid var(--gs-line);
+  border-radius: 8px;
+  background: #101f33;
+}
+
+.gem-simulator .gs-costs label { display: grid; gap: 4px; min-width: 0; color: var(--gs-muted); font-size: 11px; }
+.gem-simulator .gs-spending { margin: 0; padding: 0 3px; }
+.gem-simulator .gs-spending dt { color: var(--gs-muted); font-size: 11px; }
+.gem-simulator .gs-spending dd {
+  margin: 1px 0 0;
+  color: var(--gs-gold);
+  font-size: clamp(17px, 3cqi, 25px);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.gem-simulator .gs-price-error { margin: -5px 0 12px; color: #ffc0ba; font-size: 11px; }
+.gem-simulator .gs-workbench {
+  display: grid;
+  grid-template-columns: minmax(145px, 1.08fr) minmax(0, 3.25fr) minmax(132px, .9fr);
+  grid-template-areas: "modify collection reveal";
+  gap: 9px;
+}
+
+.gem-simulator .gs-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--gs-line);
+  border-radius: 8px;
+  background: var(--gs-bg);
+}
+
+.gem-simulator .gs-panel-title {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--gs-line);
+  background: #152840;
+  color: #dae6f7;
+  font: bold 12px/1.35 Verdana, sans-serif;
+}
+
+.gem-simulator .gs-revelation { grid-area: reveal; align-self: start; display: flex; flex-direction: column; }
+.gem-simulator .gs-reveal-controls { display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 9px; border: 0; }
+.gem-simulator .gs-reveal-options { display: grid; grid-template-rows: repeat(3, 1fr); gap: 8px; }
+.gem-simulator .gs-lesser { --gs-tier: #85d7bf; }
+.gem-simulator .gs-regular { --gs-tier: #9ac7ff; }
+.gem-simulator .gs-greater { --gs-tier: #d3b1fa; }
+.gem-simulator .gs-reveal-option {
+  display: grid;
+  grid-template-rows: 32px auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  padding: 8px 5px;
+  border: 1px solid var(--gs-line);
+  border-radius: 6px;
+  background: #102137;
+  text-align: center;
+}
+
+.gem-simulator .gs-reveal-option h3 { color: var(--gs-tier); font: bold 11px/1.3 Verdana, sans-serif; }
+.gem-simulator .gs-reveal-button { width: 100%; border-color: #45668f; color: var(--gs-gold); font-size: 11px; }
+.gem-simulator .gs-retry { margin: 0 9px 9px; }
+.gem-simulator .gs-collection { grid-area: collection; }
+.gem-simulator .gs-collection-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(105px, .45fr); gap: 7px; padding: 9px 9px 0; }
+.gem-simulator .gs-pagination { display: grid; grid-template-columns: 35px minmax(0, 1fr) 35px; align-items: center; gap: 6px; padding: 7px 9px; }
+.gem-simulator .gs-pagination button { min-height: 30px; padding: 3px; }
+.gem-simulator #gs-page { color: var(--gs-muted); font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
+
+.gem-simulator .gs-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(88px, 1fr);
+  gap: 5px;
+  margin: 0;
+  padding: 0 9px;
+  list-style: none;
+}
+
+.gem-simulator .gs-slots li { min-width: 0; margin: 0; }
+.gem-simulator .gs-empty-slot {
+  border: 1px dashed #253b57;
+  border-radius: 5px;
+  background: #091524;
+}
+
+.gem-simulator .gs-gem-slot {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  border-color: #365171;
+  background: linear-gradient(155deg, #1a2e47, #0f2034);
+}
+
+.gem-simulator .gs-gem-slot:hover { border-color: var(--gs-tier); }
+.gem-simulator .gs-gem-slot[aria-pressed=true] {
+  border-color: var(--gs-tier);
+  background: linear-gradient(155deg, #284362, #152940);
+  box-shadow: inset 0 0 0 1px var(--gs-tier);
+}
+
+.gem-simulator .gs-gem-art {
+  display: block;
+  width: 32px;
+  height: 32px;
+  background: url(/images/wod-planner/global/common/skillwheel/icons_socketgems.png) 0 0 no-repeat;
+  image-rendering: pixelated;
+}
+
+.gem-simulator .gs-slot-icons { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; }
+.gem-simulator .gs-emblem {
+  --gs-icon-size: 24px;
+  --gs-sprite-columns: 49;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: calc(var(--gs-icon-size) + 4px);
+  height: calc(var(--gs-icon-size) + 4px);
+  border: 1px solid #62849c;
+  border-radius: 50%;
+  background: #0a1828;
+}
+
+.gem-simulator .gs-mod-icon {
+  width: var(--gs-icon-size);
+  height: var(--gs-icon-size);
+  background-image: url(/images/wod-planner/global/common/skillwheel/icons-skillwheel-basicmods.png);
+  background-position: calc(-1 * var(--mod-index) * var(--gs-icon-size)) 0;
+  background-size: calc(var(--gs-sprite-columns) * var(--gs-icon-size)) auto;
+  background-repeat: no-repeat;
+}
+
+.gem-simulator .gs-emblem-supreme { --gs-sprite-columns: 114; position: relative; border-color: #b49bd8; background: #251e3a; }
+.gem-simulator .gs-emblem-supreme .gs-mod-icon {
+  /* The 30px circular icon starts 5px down in the 35px sprite cell. */
+  --gs-icon-body: calc(var(--gs-icon-size) + 2px);
+  --gs-sprite-size: calc(var(--gs-icon-body) * 7 / 6);
+  position: absolute;
+  top: calc(-1 * var(--gs-icon-body) / 6);
+  left: 0;
+  width: var(--gs-sprite-size);
+  height: var(--gs-sprite-size);
+  background-image: url(/images/wod-planner/global/common/skillwheel/icons-skillwheel-suprememods.png);
+  background-position: calc(-1 * var(--mod-index) * var(--gs-sprite-size)) 0;
+  background-size: calc(var(--gs-sprite-columns) * var(--gs-sprite-size)) auto;
+}
+.gem-simulator .gs-emblem-upgraded { position: relative; border-color: var(--gs-gold); }
+.gem-simulator .gs-emblem-upgraded::after {
+  content: "IV";
+  position: absolute;
+  right: -2px;
+  bottom: -3px;
+  padding: 1px 2px;
+  border: 1px solid #816943;
+  border-radius: 3px;
+  background: #281e14;
+  color: var(--gs-gold);
+  font: bold 8px/1 Verdana, sans-serif;
+}
+
+.gem-simulator .gs-slot-icons .gs-emblem {
+  /* Divide the width after allowing for the frames and gaps between them. */
+  --gs-icon-size: clamp(0px, calc((100cqi + 4px) / var(--gs-mod-count) - 8px), 56px);
+}
+.gem-simulator .gs-collection-footer { display: flex; justify-content: flex-end; padding: 7px 9px; }
+.gem-simulator #gs-reset { min-height: 30px; padding: 4px 8px; font-size: 10px; }
+
+.gem-simulator .gs-modify { grid-area: modify; }
+.gem-simulator .gs-modify-body { padding: 9px; }
+.gem-simulator .gs-selected-name { margin-bottom: 9px; color: var(--gs-muted); font-size: 11px; }
+.gem-simulator .gs-crush-button { width: 100%; margin-top: 9px; border-color: #805564; color: #ffc0ba; font-size: 11px; }
+.gem-simulator .gs-modifiers { display: grid; gap: 8px; }
+.gem-simulator .gs-mod {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #344d6a;
+  border-radius: 6px;
+  background: #112238;
+  overflow-wrap: anywhere;
+}
+
+.gem-simulator .gs-supreme-mod { border-color: #665782; background: #201d35; }
+.gem-simulator .gs-mod-heading { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.gem-simulator .gs-mod-heading h3 { font: bold 11px/1.35 Verdana, sans-serif; }
+.gem-simulator .gs-mod-type, .gem-simulator .gs-reshape-odds { color: var(--gs-muted); font-size: 10px; }
+.gem-simulator .gs-mod-effect { color: #b4d2ef; font-size: 11px; }
+.gem-simulator .gs-reshape-button { width: 100%; color: var(--gs-gold); font-size: 10px; }
+.gem-simulator .gs-reshape-odds { text-align: center; }
+.gem-simulator .gs-upgrades { margin-top: 9px; }
+.gem-simulator .gs-upgrade-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 8px; padding: 9px; }
+.gem-simulator .gs-upgrade-list .gs-mod { grid-template-rows: 1fr auto; }
+.gem-simulator .gs-upgrade-effect { color: var(--gs-gold); font-size: 11px; }
+.gem-simulator .gs-upgrade-button { width: 100%; color: var(--gs-gold); font-size: 11px; }
+.gem-simulator .gs-status { margin-top: 9px; color: var(--gs-muted); font-size: 11px; }
+.gem-simulator .gs-status:empty { margin: 0; }
+
+@container (max-width: 760px) {
+  .gem-simulator .gs-costs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (max-width: 675px) {
+  .gem-simulator .gs-workbench { grid-template-columns: minmax(0, 1fr) minmax(120px, .35fr); grid-template-areas: "collection reveal" "modify modify"; }
+  .gem-simulator .gs-modifiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (max-width: 475px) {
+  .gem-simulator .gs-workbench { grid-template-columns: minmax(0, 1fr); grid-template-areas: "reveal" "collection" "modify"; }
+  .gem-simulator .gs-reveal-options { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; }
+  .gem-simulator .gs-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gem-simulator .gs-modifiers { grid-template-columns: minmax(0, 1fr); }
+  .gem-simulator input, .gem-simulator select { font-size: 16px; }
+}
+
+@container (max-width: 350px) {
+  .gem-simulator .gs-costs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gem-simulator .gs-collection-tools { grid-template-columns: minmax(0, 1fr); }
+}

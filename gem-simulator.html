@@ -1,0 +1,85 @@
+---
+layout: default
+title: "Tibia Gem Opening Simulator | TibiaPal.com"
+description: "Open and reshape Lesser, Regular and Greater gems in a free Tibia gem simulator. Roll modifiers for every vocation and track your spending."
+css: <link rel="stylesheet" href="/css/gem-simulator.css?v=20261208-13">
+scripts: <script src="/scripts/wod-assets/skillgrid.js?v=20261130-1" defer></script><script src="/scripts/wheel-optimizer-gems.js?v=20261202-4" defer></script><script src="/scripts/gem-simulator-core.js?v=20261208-12" defer></script><script src="/scripts/gem-simulator.js?v=20261208-12" defer></script>
+---
+<section class="gem-simulator" id="gem-simulator" aria-labelledby="gs-title">
+  <h1 id="gs-title">Gem Opening Simulator</h1>
+  <fieldset class="gs-costs" aria-describedby="gs-price-error">
+    <legend class="gs-sr-only">Simulated prices in gold</legend>
+    <dl class="gs-spending"><dt>Total Gold Spent</dt><dd id="gs-spent">0</dd></dl>
+    <label>Lesser gem<input type="text" id="gs-gem-price-0" autocomplete="off" spellcheck="false"></label>
+    <label>Regular gem<input type="text" id="gs-gem-price-1" autocomplete="off" spellcheck="false"></label>
+    <label>Greater gem<input type="text" id="gs-gem-price-2" autocomplete="off" spellcheck="false"></label>
+    <label>Lesser fragment<input type="text" id="gs-lesser-fragment-price" autocomplete="off" spellcheck="false"></label>
+    <label>Greater fragment<input type="text" id="gs-greater-fragment-price" autocomplete="off" spellcheck="false"></label>
+  </fieldset>
+  <p class="gs-price-error" id="gs-price-error" role="status" hidden>Enter a whole gold amount, such as 50000, 50k or 1kk.</p>
+
+  <div class="gs-workbench">
+    <section class="gs-panel gs-revelation" aria-labelledby="gs-revelation-title">
+      <h2 class="gs-panel-title" id="gs-revelation-title">Gem Revelation</h2>
+      <fieldset class="gs-reveal-controls" id="gs-controls" disabled>
+        <legend class="gs-sr-only">Open a gem</legend>
+        <label class="gs-sr-only" for="gs-vocation">Vocation</label>
+        <select id="gs-vocation">
+          <option value="knight">Knight</option><option value="paladin">Paladin</option><option value="sorcerer">Sorcerer</option><option value="druid">Druid</option><option value="monk">Monk</option>
+        </select>
+        <div class="gs-reveal-options">
+          <div class="gs-reveal-option gs-lesser">
+            <span class="gs-gem-art" id="gs-reveal-art-0" aria-hidden="true"></span>
+            <h3 id="gs-tier-0">Lesser Gem</h3>
+            <button type="button" class="gs-reveal-button" id="gs-open-0" aria-labelledby="gs-open-0 gs-tier-0" disabled>Reveal</button>
+          </div>
+          <div class="gs-reveal-option gs-regular">
+            <span class="gs-gem-art" id="gs-reveal-art-1" aria-hidden="true"></span>
+            <h3 id="gs-tier-1">Regular Gem</h3>
+            <button type="button" class="gs-reveal-button" id="gs-open-1" aria-labelledby="gs-open-1 gs-tier-1" disabled>Reveal</button>
+          </div>
+          <div class="gs-reveal-option gs-greater">
+            <span class="gs-gem-art" id="gs-reveal-art-2" aria-hidden="true"></span>
+            <h3 id="gs-tier-2">Greater Gem</h3>
+            <button type="button" class="gs-reveal-button" id="gs-open-2" aria-labelledby="gs-open-2 gs-tier-2" disabled>Reveal</button>
+          </div>
+        </div>
+      </fieldset>
+      <button type="button" class="gs-retry" id="gs-retry" hidden>Retry loading</button>
+    </section>
+
+    <section class="gs-panel gs-collection" aria-labelledby="gs-collection-title">
+      <h2 class="gs-panel-title" id="gs-collection-title">Gem Collection</h2>
+      <div class="gs-collection-tools">
+        <label class="gs-sr-only" for="gs-search">Search your collection</label>
+        <input type="search" id="gs-search" placeholder="Search gems" autocomplete="off">
+        <label class="gs-sr-only" for="gs-filter-quality">Gem quality</label>
+        <select id="gs-filter-quality"><option value="all">All qualities</option><option value="0">Lesser</option><option value="1">Regular</option><option value="2">Greater</option></select>
+      </div>
+      <div class="gs-pagination">
+        <button type="button" id="gs-previous" aria-label="Previous page" disabled>←</button>
+        <span id="gs-page" aria-live="polite">Page 1 / 1 (0 gems)</span>
+        <button type="button" id="gs-next" aria-label="Next page" disabled>→</button>
+      </div>
+      <ol class="gs-slots" id="gs-collection-list" aria-label="Revealed gems"></ol>
+      <div class="gs-collection-footer"><button type="button" id="gs-reset" disabled>Reset session</button></div>
+    </section>
+
+    <section class="gs-panel gs-modify" aria-labelledby="gs-modify-title">
+      <h2 class="gs-panel-title" id="gs-modify-title">Modify Gem</h2>
+      <div class="gs-modify-body">
+        <p class="gs-selected-name" id="gs-selected-name">Select a gem.</p>
+        <div class="gs-modifiers" id="gs-modifiers"></div>
+        <button type="button" class="gs-crush-button" id="gs-crush" hidden>Crush</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="gs-panel gs-upgrades" id="gs-upgrades" aria-labelledby="gs-upgrades-title" hidden>
+    <h2 class="gs-panel-title" id="gs-upgrades-title">Fragment Workshop</h2>
+    <div class="gs-upgrade-list" id="gs-upgrade-list"></div>
+  </section>
+
+  <p class="gs-status" id="gs-status" role="status" aria-live="polite">Loading gem data…</p>
+  <noscript><p>Enable JavaScript to open gems in the simulator.</p></noscript>
+</section>
