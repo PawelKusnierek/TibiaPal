@@ -17,15 +17,22 @@ for (const vocation of simulator.VOCATIONS) {
     try {
       for (let quality = 0; quality < 3; quality++) {
         const vessel = vessels.find(vessel => vessel.vesselLevel === quality);
-        for (const gem of simulator.batch(catalog, quality, 30, seeded())) {
+        const random = seeded();
+        for (let i = 0; i < 30; i++) {
+          const gem = simulator.roll(catalog, quality, random);
           assert.equal(gem.vocation, vocation);
           assert.equal(gem.mods.length, quality + 1);
           assert.equal(gem.image, catalog.images[quality]);
           for (const [index, mod] of gem.mods.entries()) {
             const option = catalog.options[mod.kind].find(option => option.id === mod.id);
             assert.ok(option, `incompatible ${mod.kind}: ${mod.id}`);
-            if (mod.kind === "supreme") assert.equal(mod.effect, option.effects[0]);
-            else assert.ok(mod.effect.includes(String(option.effects[0].values[0])));
+            if (mod.kind === "supreme") {
+              assert.equal(mod.effect, option.effects[0]);
+              assert.equal(mod.gradeFourEffect, option.effects[3]);
+            } else {
+              assert.ok(mod.effect.includes(String(option.effects[0].values[0])));
+              assert.ok(mod.gradeFourEffect.includes(String(option.effects[0].values[3])));
+            }
             planner.onModChange(index + 1, mod.id, vessel.id);
           }
           const assigned = read(planner.getVesselParameters());
@@ -68,102 +75,186 @@ test("each slot is rolled independently, so valid duplicate basic modifiers rema
   assert.equal(gem.mods[0].id, gem.mods[1].id);
 });
 
-test("invalid vocations, tiers, batch sizes and random draws fail instead of creating partial gems", async () => {
+test("invalid vocations, tiers and random draws fail instead of creating partial gems", async () => {
   const engine = await ready;
   assert.throws(() => simulator.catalog(engine, strings, "unknown"), /vocation/);
   const catalog = simulator.catalog(engine, strings, "knight");
   for (const quality of [-1, 3, 1.5, "2"]) assert.throws(() => simulator.roll(catalog, quality), /Lesser/);
-  for (const count of [0, -1, 101, 2.5, Infinity, "10"]) assert.throws(() => simulator.batch(catalog, 2, count), /1 and 100/);
   for (const value of [-.01, 1, NaN, Infinity]) assert.throws(() => simulator.roll(catalog, 0, () => value), /could not be rolled/);
-  assert.equal(simulator.batch(catalog, 2, 100).length, 100);
-});
-
-test("collection signatures distinguish vocations and gem tiers while recognizing repeat rolls", async () => {
-  const engine = await ready;
-  const knight = simulator.catalog(engine, strings, "knight"), druid = simulator.catalog(engine, strings, "druid");
-  assert.equal(simulator.signature(simulator.roll(knight, 2, () => 0)), simulator.signature(simulator.roll(knight, 2, () => 0)));
-  assert.notEqual(simulator.signature(simulator.roll(knight, 0, () => 0)), simulator.signature(simulator.roll(knight, 1, () => 0)));
-  assert.notEqual(simulator.signature(simulator.roll(knight, 0, () => 0)), simulator.signature(simulator.roll(druid, 0, () => 0)));
 });
 
 function fixture({ vocation = "knight", quality = 2, first = 31, second = 0, supreme = 5 } = {}) {
-  const basic = (kind, id) => ({ kind, id, name: id === 31 ? "Hit Points" : id === 0 ? "Physical Resistance" : "Fire Resistance", effect: id === 31 ? "+300" : "+1%", mastery: false });
-  return { vocation, quality, image: quality, mods: [basic("basic1", first), ...(quality >= 1 ? [basic("basic2", second)] : []), ...(quality === 2 ? [{ kind: "supreme", id: supreme, name: supreme === 5 ? "Revelation Mastery Gift of Life" : "Revelation Mastery Twin Bursts", effect: "+150 points", mastery: true }] : [])] };
+  const basic = (kind, id) => ({
+    kind, id,
+    name: id === 31 ? "Hit Points" : id === 0 ? "Physical Resistance" : "Fire Resistance",
+    effect: id === 31 ? "+300" : "+1%",
+    gradeFourEffect: id === 31 ? "+450" : "+1.5%",
+    mastery: false,
+  });
+  const mods = [basic("basic1", first)];
+  if (quality >= 1) mods.push(basic("basic2", second));
+  if (quality === 2) mods.push({
+    kind: "supreme", id: supreme,
+    name: supreme === 5 ? "Revelation Mastery Gift of Life" : "Revelation Mastery Twin Bursts",
+    effect: "+150 points", gradeFourEffect: "+225 points", mastery: true,
+  });
+  return { vocation, quality, image: quality, mods };
 }
 
-test("session accounting retains whole-session combination counts and first hits beyond the recent-history limit", () => {
+test("the collection keeps identical gems in individual slots and charges for each opening", () => {
   const session = simulator.createSession();
   session.add(fixture());
   for (let i = 0; i < 600; i++) session.add(fixture({ supreme: 75 }));
-  const target = { vocation: "knight", quality: 2, mods: { supreme: 5 } };
   assert.equal(session.total, 601);
-  assert.equal(session.recent.length, 500);
-  assert.equal(session.entries.size, 2);
-  assert.equal(session.counts[2], 601);
-  const stats = simulator.targetStats(session, target);
-  assert.deepEqual(stats, { count: 1, firstOpening: 1, lastOpening: 1 });
-  assert.equal(stats.firstOpening * simulator.GOLD_PER_OPENING, 6000000);
-  assert.equal(session.total * simulator.GOLD_PER_OPENING, 3606000000);
-  assert.equal(simulator.collection(session, { view: "gems", search: "Twin Bursts" }).rows[0].count, 600);
+  assert.equal(session.totalSpent, 4207000000);
+  const twins = simulator.collection(session, { search: "Twin Bursts" });
+  assert.equal(twins.length, 600);
+  assert.equal(twins[0].id, 2);
+  assert.equal(twins.at(-1).id, 601);
 });
 
-test("duplicate basic modifiers count as one matching gem and two modifier rolls", () => {
-  const session = simulator.createSession();
-  session.add(fixture({ second: 31 })); session.add(fixture({ second: 31 }));
-  const result = simulator.collection(session, { search: "HP" });
-  assert.equal(result.rows.length, 1);
-  assert.equal(result.rows[0].name, "Hit Points");
-  assert.equal(result.rows[0].count, 2);
-  assert.equal(result.rows[0].occurrences, 4);
-});
-
-test("search, vocation, tier and modifier-type filters use full-session counts", () => {
+test("search matches vocation and modifiers, and quality filters keep opening order", () => {
   const session = simulator.createSession();
   for (let i = 0; i < 3; i++) session.add(fixture());
   session.add(fixture({ quality: 0 })); session.add(fixture({ vocation: "druid", supreme: 75 }));
-  const filtered = simulator.collection(session, { vocation: "knight", quality: "2", kind: "mastery", search: "GIFT life" });
-  assert.equal(filtered.scopeTotal, 3);
-  assert.equal(filtered.rows.length, 1);
-  assert.equal(filtered.rows[0].count, 3);
-  assert.equal(simulator.collection(session, { vocation: "knight", search: "health" }).rows[0].count, 4);
-  assert.equal(simulator.collection(session, { view: "gems", search: "druid Twin" }).rows[0].count, 1);
-  assert.equal(simulator.collection(session, { view: "recent", search: "Lesser" }).rows.length, 1);
-  assert.equal(simulator.collection(session, { kind: "basic", search: "Gift" }).rows.length, 0);
+  assert.deepEqual(simulator.collection(session, { quality: "2", search: "GIFT life" }).map(gem => gem.id), [1, 2, 3]);
+  assert.equal(simulator.collection(session, { search: "knight health" }).length, 4);
+  assert.equal(simulator.collection(session, { search: "druid Twin" })[0].id, 5);
+  assert.equal(simulator.collection(session, { quality: "0" })[0].id, 4);
+  assert.equal(simulator.collection(session, { quality: "0", search: "Gift" }).length, 0);
 });
 
-test("target matching respects the selected vocation, quality and modifier positions", () => {
-  const target = { vocation: "knight", quality: 2, mods: { basic1: 31, basic2: null, supreme: 5 } };
-  assert.equal(simulator.matchesTarget(fixture(), target), true);
-  assert.equal(simulator.matchesTarget(fixture({ vocation: "druid" }), target), false);
-  assert.equal(simulator.matchesTarget(fixture({ quality: 1 }), target), false);
-  assert.equal(simulator.matchesTarget(fixture({ first: 3, second: 31 }), target), false);
-  assert.equal(simulator.matchesTarget(fixture({ supreme: 75 }), target), false);
-  assert.equal(simulator.matchesTarget(fixture({ second: 3 }), target), true);
-});
-
-test("unselected targets cannot start a hunt, while modifier ID zero is a valid target", () => {
-  const blank = { vocation: "knight", quality: 2, mods: { basic1: null, basic2: null, supreme: null } };
-  assert.equal(simulator.hasTarget(blank), false);
-  assert.equal(simulator.matchesTarget(fixture(), blank), false);
-  const dodge = { ...blank, mods: { supreme: 0 } };
-  assert.equal(simulator.hasTarget(dodge), true);
-  assert.equal(simulator.matchesTarget(fixture({ supreme: 0 }), dodge), true);
-});
-
-test("first-hit gold includes previous nonmatching gems and the winning opening", () => {
-  const session = simulator.createSession();
-  session.add(fixture({ quality: 0 }));
-  session.add(fixture({ vocation: "druid" }));
-  session.add(fixture({ first: 3 }));
-  session.add(fixture()); session.add(fixture());
-  const stats = simulator.targetStats(session, { vocation: "knight", quality: 2, mods: { basic1: 31, supreme: 5 } });
-  assert.deepEqual(stats, { count: 2, firstOpening: 4, lastOpening: 5 });
-  assert.equal(stats.firstOpening * simulator.GOLD_PER_OPENING, 24000000);
-});
-
-test("reset clears all totals, stored combinations and target accounting", () => {
+test("reset clears spending and the collection", () => {
   const session = simulator.createSession(); session.add(fixture()); session.reset();
-  assert.equal(session.total, 0); assert.equal(session.entries.size, 0); assert.equal(session.recent.length, 0);
-  assert.deepEqual(session.counts, [0, 0, 0]);
-  assert.deepEqual(simulator.targetStats(session, { vocation: "knight", quality: 2, mods: { supreme: 5 } }), { count: 0, firstOpening: null, lastOpening: null });
+  assert.equal(session.total, 0); assert.equal(session.gems.size, 0);
+  assert.equal(session.totalSpent, 0);
+});
+
+test("reshape can reach every alternate native modifier and only changes the selected slot", async () => {
+  const catalog = simulator.catalog(await ready, strings, "druid");
+  const gem = simulator.roll(catalog, 2, () => 0);
+  for (const [slot, current] of gem.mods.entries()) {
+    const options = simulator.reshapeOptions(catalog, current);
+    assert.equal(options.length, catalog.options[current.kind].length - 1);
+    for (const [index, option] of options.entries()) {
+      const session = simulator.createSession();
+      const { id } = session.add(gem);
+      const reshaped = session.reshape(id, catalog, slot, 0, () => (index + .5) / options.length);
+      assert.notEqual(reshaped.mods[slot].id, current.id);
+      assert.equal(reshaped.mods[slot].id, option.id);
+      assert.equal(reshaped.mods[slot].kind, current.kind);
+      assert.deepEqual(reshaped.mods.filter((_, i) => i !== slot), gem.mods.filter((_, i) => i !== slot));
+    }
+  }
+});
+
+test("reshape updates the selected gem in place when identical gems are present", async () => {
+  const catalog = simulator.catalog(await ready, strings, "knight");
+  const gem = simulator.roll(catalog, 2, () => 0);
+  const session = simulator.createSession();
+  const first = session.add(gem);
+  const second = session.add(gem);
+  const alternate = session.reshape(first.id, catalog, 0, 50000, () => 0);
+  assert.equal(alternate.id, first.id);
+  assert.notEqual(alternate.mods[0].id, first.mods[0].id);
+  assert.deepEqual(simulator.collection(session), [alternate, second]);
+  assert.equal(session.totalSpent, 14175000);
+
+  session.reshape(first.id, catalog, 0, 55000, () => 0);
+  assert.deepEqual(simulator.collection(session), [first, second]);
+  assert.equal(session.total, 2);
+  assert.equal(session.totalSpent, 14355000);
+});
+
+test("reshape charges the selected slot fee and leaves the collection intact on failure", async () => {
+  const catalog = simulator.catalog(await ready, strings, "knight");
+  const gem = simulator.roll(catalog, 2, () => 0);
+  const session = simulator.createSession();
+  const stored = session.add(gem);
+  assert.equal(simulator.reshapeCost(0, 50000), 175000);
+  assert.equal(simulator.reshapeCost(1, 50000), 1100000);
+  assert.equal(simulator.reshapeCost(2, 500000), 5500000);
+  assert.throws(() => session.reshape(stored.id, catalog, 2, -1), /price/);
+  assert.throws(() => session.reshape(stored.id, catalog, 3, 50000), /Choose a modifier/);
+  assert.throws(() => session.reshape(stored.id, catalog, 1, 50000, () => 1), /could not be rolled/);
+  const noAlternatives = { ...catalog, options: { ...catalog.options, basic1: catalog.options.basic1.slice(0, 1) } };
+  assert.throws(() => session.reshape(stored.id, noAlternatives, 0, 50000), /no alternative/);
+  assert.deepEqual(simulator.collection(session), [stored]);
+  assert.equal(session.totalSpent, 7000000);
+});
+
+test("upgrading a shared basic modifier charges once across slots, vocations and new gems", () => {
+  const session = simulator.createSession();
+  const first = session.add(fixture());
+  const second = session.add(fixture({ vocation: "druid", second: 31, supreme: 31 }));
+  assert.equal(simulator.upgradeCost(first.mods[0], 50000), 39500000);
+  assert.equal(session.upgrade(first.id, 0, 50000), true);
+  assert.equal(session.modifierEffect(first.mods[0]), "+450");
+  assert.equal(session.modifierEffect(second.mods[1]), "+450");
+  assert.equal(session.isUpgraded(second.mods[2]), false);
+  assert.equal(session.upgrade(second.id, 1, 90000), false);
+  assert.equal(session.totalSpent, 53500000);
+  assert.deepEqual(simulator.collection(session, { search: "hit points 450" }), [first, second]);
+
+  const revealed = session.add(fixture({ quality: 0 }));
+  assert.equal(session.modifierEffect(revealed.mods[0]), "+450");
+  session.reset();
+  assert.equal(session.isUpgraded(revealed.mods[0]), false);
+  assert.equal(session.totalSpent, 0);
+});
+
+test("a reshaped modifier inherits its upgrade even after leaving the collection", async () => {
+  const catalog = simulator.catalog(await ready, strings, "knight");
+  const session = simulator.createSession();
+  const original = session.add(simulator.roll(catalog, 0, () => 0));
+  session.upgrade(original.id, 0, 50000);
+  const different = session.reshape(original.id, catalog, 0, 50000, () => 0);
+  assert.equal(session.isUpgraded(different.mods[0]), false);
+  const restored = session.reshape(original.id, catalog, 0, 50000, () => 0);
+  assert.equal(restored.mods[0].id, original.mods[0].id);
+  assert.equal(session.modifierEffect(restored.mods[0]), original.mods[0].gradeFourEffect);
+});
+
+test("supreme upgrades use greater fragments and reject invalid costs without changing grades", () => {
+  const session = simulator.createSession();
+  const gem = session.add(fixture());
+  const supreme = gem.mods[2];
+  assert.equal(simulator.upgradeCost(supreme, 500000), 117500000);
+  assert.throws(() => session.upgrade(gem.id, 2, -1), /upgrade cost/);
+  assert.throws(() => session.upgrade(gem.id, 2, Number.MAX_SAFE_INTEGER), /upgrade cost/);
+  assert.equal(session.isUpgraded(supreme), false);
+  assert.equal(session.totalSpent, 7000000);
+  assert.equal(session.upgrade(gem.id, 2, 600000), true);
+  assert.equal(session.modifierEffect(supreme), "+225 points");
+  assert.equal(session.isUpgraded(gem.mods[0]), false);
+  assert.equal(session.totalSpent, 129500000);
+});
+
+test("crushing credits each revealed tier's expected fragment value", () => {
+  const session = simulator.createSession();
+  const lesser = session.add(fixture({ quality: 0 }));
+  const regular = session.add(fixture({ quality: 1 }));
+  const greater = session.add(fixture());
+  assert.equal(session.crush(lesser.id, 50000), 150000);
+  assert.equal(session.crush(regular.id, 50000), 300000);
+  assert.equal(session.crush(greater.id, 500000), 1500000);
+  assert.equal(session.total, 0);
+  assert.equal(session.totalSpent, 6475000);
+  assert.equal(session.hasActivity, true);
+});
+
+test("crushing leaves other gems and upgrades intact and keeps later IDs unique", () => {
+  const session = simulator.createSession();
+  const first = session.add(fixture());
+  const second = session.add(fixture());
+  session.upgrade(first.id, 0, 50000);
+  assert.throws(() => session.crush(first.id, -1), /fragment value/);
+  assert.equal(session.totalSpent, 53500000);
+  assert.equal(session.crush(first.id, 600000), 1800000);
+  assert.throws(() => session.crush(first.id, 500000), /Choose a gem/);
+  const third = session.add(fixture());
+  assert.deepEqual(simulator.collection(session).map(gem => gem.id), [second.id, 3]);
+  assert.equal(session.isUpgraded(second.mods[0]), true);
+  assert.equal(session.isUpgraded(third.mods[0]), true);
+  assert.equal(session.totalSpent, 58700000);
 });

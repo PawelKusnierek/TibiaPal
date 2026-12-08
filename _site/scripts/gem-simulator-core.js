@@ -1,4 +1,4 @@
-/* Gem reveal simulation. Modifier pools come from the native wheel engine. */
+/* Gem reveal, reshape, upgrade and crush simulation. Modifier pools come from the native wheel engine. */
 (function (root, factory) {
   const tools = typeof module === "object" && module.exports ? require("./wheel-optimizer-gems.js") : root.TibiaPalWheelOptimizerGems;
   const api = factory(tools);
@@ -8,6 +8,24 @@
   "use strict";
   const VOCATIONS = ["knight", "paladin", "sorcerer", "druid", "monk"];
   const QUALITIES = ["Lesser", "Regular", "Greater"];
+  const DEFAULT_GEM_PRICES = [200000, 100000, 1000000];
+  const OPENING_FEES = [125000, 1000000, 6000000];
+  const DEFAULT_FRAGMENT_PRICES = { lesser: 50000, greater: 500000 };
+  const RESHAPE_FEES = [
+    { gold: 125000, fragment: "lesser", count: 1 },
+    { gold: 1000000, fragment: "lesser", count: 2 },
+    { gold: 5000000, fragment: "greater", count: 1 },
+  ];
+  const UPGRADE_FEES = {
+    basic: { gold: 37000000, fragment: "lesser", count: 50 },
+    supreme: { gold: 92500000, fragment: "greater", count: 50 },
+  };
+  // Midpoints of the published dismantling ranges for revealed gems.
+  const CRUSH_YIELDS = [
+    { fragment: "lesser", count: 3 },
+    { fragment: "lesser", count: 6 },
+    { fragment: "greater", count: 3 },
+  ];
   const clean = value => String(value ?? "").split("|")[0].trim();
   function read(vector, map = value => value) {
     try { return Array.from({ length: vector.size() }, (_, i) => map(vector.get(i))); }
@@ -44,97 +62,112 @@
     return options[Math.floor(value * options.length)];
   }
   function describe(kind, option) {
-    return {
-      kind, id: option.id, name: option.name, mastery: Boolean(option.mastery),
-      effect: kind === "supreme" ? option.effects[0] : option.effects.map(effect => {
-        const value = effect.values[0];
+    function effectAt(grade) {
+      if (kind === "supreme") return option.effects[grade];
+      return option.effects.map(effect => {
+        const value = effect.values[grade];
         return `${value > 0 ? "+" : ""}${value}${effect.format.includes("Percent") ? "%" : ""}${option.effects.length > 1 ? " " + effect.name : ""}`;
-      }).join(" / "),
-    };
+      }).join(" / ");
+    }
+    return { kind, id: option.id, name: option.name, mastery: Boolean(option.mastery), effect: effectAt(0), gradeFourEffect: effectAt(3) };
   }
   function roll(catalog, quality, random = Math.random) {
     if (!Number.isInteger(quality) || quality < 0 || quality > 2) throw new Error("Choose Lesser, Regular, or Greater gems.");
     const kinds = ["basic1", ...(quality >= 1 ? ["basic2"] : []), ...(quality === 2 ? ["supreme"] : [])];
     return { vocation: catalog.vocation, quality, image: catalog.images[quality], mods: kinds.map(kind => describe(kind, pick(catalog.options[kind], random))) };
   }
-  function batch(catalog, quality, count = 1, random = Math.random) {
-    if (!Number.isInteger(count) || count < 1 || count > 100) throw new Error("Open between 1 and 100 gems at a time.");
-    return Array.from({ length: count }, () => roll(catalog, quality, random));
+  function openingCost(quality, price) {
+    if (!Number.isSafeInteger(price) || price < 0) return null;
+    const cost = price + OPENING_FEES[quality];
+    return Number.isSafeInteger(cost) ? cost : null;
   }
-  function signature(gem) {
-    return [gem.vocation, gem.quality, ...gem.mods.map(mod => `${mod.kind}:${mod.id}`)].join("/");
+  function valueWithFragments(terms, price) {
+    if (!terms || !Number.isSafeInteger(price) || price < 0) return null;
+    const value = (terms.gold ?? 0) + terms.count * price;
+    return Number.isSafeInteger(value) ? value : null;
   }
-  const GOLD_PER_OPENING = 6000000;
-  const kinds = quality => ["basic1", ...(quality >= 1 ? ["basic2"] : []), ...(quality === 2 ? ["supreme"] : [])];
+  const reshapeCost = (slot, price) => valueWithFragments(RESHAPE_FEES[slot], price);
+  const modifierFamily = mod => mod.kind === "supreme" ? "supreme" : "basic";
+  const modifierKey = mod => `${modifierFamily(mod)}:${mod.id}`;
+  const upgradeFee = mod => UPGRADE_FEES[modifierFamily(mod)];
+  const upgradeCost = (mod, price) => valueWithFragments(upgradeFee(mod), price);
+  const crushValue = (quality, price) => valueWithFragments(CRUSH_YIELDS[quality], price);
+  function reshapeOptions(catalog, mod) {
+    return catalog.options[mod.kind].filter(option => option.id !== mod.id);
+  }
   function createSession() {
-    const entries = new Map(), recent = [], counts = [0, 0, 0];
-    let total = 0;
+    const gems = new Map();
+    const upgraded = new Set();
+    const isUpgraded = mod => upgraded.has(modifierKey(mod));
+    let nextGemId = 1;
+    let totalSpent = 0;
     return {
-      entries, recent, counts, get total() { return total; },
-      add(raw) {
-        const gem = { ...raw, number: ++total };
-        counts[gem.quality]++;
-        const key = signature(gem);
-        const entry = entries.get(key) ?? { key, gem, count: 0, firstOpening: total, lastOpening: total };
-        entry.count++; entry.lastOpening = total; entries.set(key, entry);
-        recent.unshift(gem); if (recent.length > 500) recent.pop();
+      gems,
+      get total() { return gems.size; },
+      get hasActivity() { return nextGemId > 1; },
+      get totalSpent() { return totalSpent; },
+      isUpgraded,
+      modifierEffect(mod) { return isUpgraded(mod) ? mod.gradeFourEffect : mod.effect; },
+      add(roll, price = DEFAULT_GEM_PRICES[roll.quality]) {
+        const cost = openingCost(roll.quality, price);
+        if (cost === null || !Number.isSafeInteger(totalSpent + cost)) throw new Error("The gem price is out of range.");
+        const gem = { ...roll, id: nextGemId++ };
+        gems.set(gem.id, gem);
+        totalSpent += cost;
         return gem;
       },
-      reset() { total = 0; counts.fill(0); entries.clear(); recent.length = 0; },
+      reshape(id, catalog, slot, price, random = Math.random) {
+        const gem = gems.get(id);
+        const mod = gem?.mods[slot];
+        if (!mod || catalog.vocation !== gem.vocation) throw new Error("Choose a modifier on a gem in your collection.");
+        const cost = reshapeCost(slot, price);
+        if (cost === null || !Number.isSafeInteger(totalSpent + cost)) throw new Error("The fragment price is out of range.");
+        const options = reshapeOptions(catalog, mod);
+        if (!options.length) throw new Error("This slot has no alternative modifiers.");
+        const mods = [...gem.mods];
+        mods[slot] = describe(mod.kind, pick(options, random));
+        const reshaped = { ...gem, mods };
+        gems.set(id, reshaped);
+        totalSpent += cost;
+        return reshaped;
+      },
+      upgrade(id, slot, price) {
+        const mod = gems.get(id)?.mods[slot];
+        if (!mod) throw new Error("Choose a modifier on a gem in your collection.");
+        if (isUpgraded(mod)) return false;
+        const cost = upgradeCost(mod, price);
+        if (cost === null || !Number.isSafeInteger(totalSpent + cost)) throw new Error("The upgrade cost is out of range.");
+        upgraded.add(modifierKey(mod));
+        totalSpent += cost;
+        return true;
+      },
+      crush(id, price) {
+        const gem = gems.get(id);
+        if (!gem) throw new Error("Choose a gem in your collection to crush.");
+        const credit = crushValue(gem.quality, price);
+        if (credit === null || !Number.isSafeInteger(totalSpent - credit)) throw new Error("The fragment value is out of range.");
+        gems.delete(id);
+        totalSpent -= credit;
+        return credit;
+      },
+      reset() { gems.clear(); upgraded.clear(); nextGemId = 1; totalSpent = 0; },
     };
   }
   function searchText(value) {
     return String(value).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/\b(hp|health)\b/g, "hit points").replace(/\bcap\b/g, "capacity").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   }
-  function matchesSearch(text, query = "") {
-    const haystack = searchText(text);
-    return searchText(query).split(/\s+/).every(word => haystack.includes(word));
+  function collection(session, { quality = "all", search = "" } = {}) {
+    const words = searchText(search).split(/\s+/).filter(Boolean);
+    return [...session.gems.values()].filter(gem => {
+      if (quality !== "all" && gem.quality !== Number(quality)) return false;
+      if (!words.length) return true;
+      const effects = gem.mods.map(mod => `${mod.name} ${session.modifierEffect(mod)}`).join(" ");
+      const text = searchText(`${QUALITIES[gem.quality]} gem ${gem.vocation} ${effects}`);
+      return words.every(word => text.includes(word));
+    });
   }
-  function hasTarget(target) {
-    return Boolean(target && kinds(target.quality).some(kind => Number.isInteger(target.mods[kind])));
-  }
-  function matchesTarget(gem, target) {
-    return hasTarget(target) && gem.vocation === target.vocation && gem.quality === target.quality
-      && kinds(target.quality).every(kind => !Number.isInteger(target.mods[kind]) || gem.mods.some(mod => mod.kind === kind && mod.id === target.mods[kind]));
-  }
-  function targetStats(session, target) {
-    let count = 0, firstOpening = null, lastOpening = null;
-    for (const entry of session.entries.values()) if (matchesTarget(entry.gem, target)) {
-      count += entry.count;
-      firstOpening = Math.min(firstOpening ?? Infinity, entry.firstOpening);
-      lastOpening = Math.max(lastOpening ?? 0, entry.lastOpening);
-    }
-    return { count, firstOpening, lastOpening };
-  }
-  function collection(session, { view = "perks", vocation = "all", quality = "all", kind = "all", search = "", sort = "count" } = {}) {
-    const inScope = gem => (vocation === "all" || gem.vocation === vocation) && (quality === "all" || gem.quality === Number(quality));
-    const modKind = mod => kind === "all" || (kind === "basic" && mod.kind !== "supreme") || (kind === "supreme" && mod.kind === "supreme") || (kind === "mastery" && mod.mastery);
-    const gemText = gem => `${QUALITIES[gem.quality]} gem ${gem.vocation} ${gem.mods.map(mod => mod.name + " " + mod.effect).join(" ")}`;
-    const scoped = [...session.entries.values()].filter(entry => inScope(entry.gem));
-    const scopeTotal = scoped.reduce((sum, entry) => sum + entry.count, 0);
-    let rows;
-    if (view === "perks") {
-      const groups = new Map();
-      for (const entry of scoped) {
-        const seen = new Set();
-        for (const mod of entry.gem.mods.filter(modKind)) {
-          const family = mod.kind === "supreme" ? "supreme" : "basic", key = `${family}:${mod.id}`;
-          const row = groups.get(key) ?? { key, name: mod.name, kind: family, mastery: mod.mastery, effects: new Set(), count: 0, occurrences: 0, firstOpening: entry.firstOpening, lastOpening: entry.lastOpening };
-          if (!seen.has(key)) row.count += entry.count;
-          row.occurrences += entry.count;
-          row.effects.add(mod.effect); seen.add(key);
-          row.firstOpening = Math.min(row.firstOpening, entry.firstOpening); row.lastOpening = Math.max(row.lastOpening, entry.lastOpening);
-          groups.set(key, row);
-        }
-      }
-      rows = [...groups.values()].map(row => ({ ...row, effects: [...row.effects] })).filter(row => matchesSearch(row.name + " " + row.effects.join(" "), search));
-    } else {
-      rows = (view === "recent" ? session.recent.filter(inScope).map(gem => ({ key: String(gem.number), gem, count: 1, firstOpening: gem.number, lastOpening: gem.number })) : scoped)
-        .filter(entry => entry.gem.mods.some(modKind) && matchesSearch(gemText(entry.gem), search))
-        .map(entry => ({ ...entry, name: `${QUALITIES[entry.gem.quality]} ${entry.gem.vocation}` }));
-    }
-    rows.sort((a, b) => view === "recent" || sort === "recent" ? b.lastOpening - a.lastOpening : sort === "name" ? a.name.localeCompare(b.name) : b.count - a.count || a.name.localeCompare(b.name));
-    return { rows, scopeTotal };
-  }
-  return { VOCATIONS, QUALITIES, GOLD_PER_OPENING, catalog, roll, batch, signature, createSession, matchesSearch, hasTarget, matchesTarget, targetStats, collection };
+  return {
+    VOCATIONS, QUALITIES, DEFAULT_GEM_PRICES, OPENING_FEES, DEFAULT_FRAGMENT_PRICES, RESHAPE_FEES, CRUSH_YIELDS,
+    catalog, roll, openingCost, reshapeCost, reshapeOptions, upgradeFee, upgradeCost, crushValue, createSession, collection,
+  };
 });
