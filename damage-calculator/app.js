@@ -2629,7 +2629,7 @@ function wheelPlannerUrl(build) {
 
 function initializePlannerFrames(build) {
   setPlannerFrameSrc(document.querySelector("#wheelPlannerFrame"), wheelPlannerUrl(build));
-  setPlannerFrameSrc(document.querySelector("#proficiencyPlannerFrame"), plannerUrl("/weapon-proficiency.html", { embed: "damage", v: "20261127-2", vocation: build.state.stats.vocation, build: build.state.proficiencyPlanner.token }));
+  setPlannerFrameSrc(document.querySelector("#proficiencyPlannerFrame"), plannerUrl("/weapon-proficiency.html", { embed: "damage", v: "20261215-1", vocation: build.state.stats.vocation, build: build.state.proficiencyPlanner.token }));
 }
 
 // Silently resolves a build's wheel code / proficiency token into perks via the hidden
@@ -2642,7 +2642,7 @@ function hydratePlannerPerks(build) {
     requestHydration("wheel", build.key, wheelPlannerUrl(build));
   }
   if (build.state.proficiencyPlanner.token && !build.state.proficiencyPlanner.effects.length) {
-    requestHydration("proficiency", build.key, plannerUrl("/weapon-proficiency.html", { embed: "damage", v: "20261127-2", vocation: build.state.stats.vocation, build: build.state.proficiencyPlanner.token }));
+    requestHydration("proficiency", build.key, plannerUrl("/weapon-proficiency.html", { embed: "damage", v: "20261215-1", vocation: build.state.stats.vocation, build: build.state.proficiencyPlanner.token }));
   }
 }
 

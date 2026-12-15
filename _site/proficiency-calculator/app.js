@@ -243,9 +243,16 @@ function skillArtworkFrame(skillId) {
   return ({ 8: 0, 10: 1, 9: 2, 11: 3, 1: 4, 6: 5, 7: 6, 13: 8 })[skillId] ?? 4;
 }
 
+function profileVocations(profile) {
+  if (profile.Vocations) return profile.Vocations;
+  const type = profile.WeaponType ?? weaponType(profile.Name);
+  return [({ Sword: "Knight", Axe: "Knight", Club: "Knight", Bow: "Paladin", Crossbow: "Paladin", Throw: "Paladin", Other: "Paladin", Fist: "Monk", Wand: "Sorcerer", Rod: "Druid" })[type] ?? "Knight"];
+}
+
 function vocation(profile) {
-  const type = profile?.WeaponType ?? weaponType(profile.Name);
-  return ({ Sword: "Knight", Axe: "Knight", Club: "Knight", Bow: "Paladin", Crossbow: "Paladin", Throw: "Paladin", Other: "Paladin", Fist: "Monk", Wand: "Sorcerer", Rod: "Druid" })[type] ?? "Knight";
+  const vocations = profileVocations(profile);
+  const active = isPlannerEmbed ? vocations.find((name) => name.toLowerCase() === plannerVocation) : undefined;
+  return active ?? vocations[0];
 }
 
 function matchesPlannerVocation(profile) {
@@ -256,6 +263,7 @@ function matchesPlannerVocation(profile) {
 function applyPlannerVocation(value) {
   const next = String(value ?? "").toLowerCase();
   if (!isPlannerEmbed || !supportedVocations.has(next)) return;
+  const vocationChanged = next !== plannerVocation;
   plannerVocation = next;
   if (!state.profiles.length) return;
   state.family = "all";
@@ -265,7 +273,15 @@ function applyPlannerVocation(value) {
   buildFamilies();
   $("#familyDropdownToggle").textContent = "Weapons: All";
   filterProfiles();
-  if (!matchesPlannerVocation(state.current)) selectProfile(state.filtered[0]);
+  const current = state.current;
+  if (!matchesPlannerVocation(current)) {
+    selectProfile(state.filtered[0]);
+  } else if (vocationChanged && current.Vocations?.length > 1) {
+    const id = current.ProficiencyId;
+    state.picker = null;
+    $("#reshapeBackdrop").hidden = true;
+    selectProfile(buildFromParts(id, state.selected[id], state.modified[id]));
+  }
 }
 
 function spellDetails(spellId, profile) {
@@ -292,9 +308,10 @@ function spellDetails(spellId, profile) {
 }
 
 function shapingPool(profile) {
+  const vocations = isPlannerEmbed && plannerVocation ? [vocation(profile)] : profileVocations(profile);
   const records = [
     ...(state.shapingGroups["Todas as Vocações"] ?? []),
-    ...(state.shapingGroups[vocation(profile)] ?? []),
+    ...vocations.flatMap((name) => state.shapingGroups[name] ?? []),
   ];
   return records.map(shapingRecordToPerk);
 }
@@ -1068,7 +1085,7 @@ $("#clearShapedPerkButton").addEventListener("click", () => {
 
 try {
   const [data, shaping] = await Promise.all([
-    fetch("../data/proficiency/weapon-proficiencies.json?v=20261127-2"),
+    fetch("../data/proficiency/weapon-proficiencies.json?v=20261215-1"),
     fetch("../data/proficiency/perk-shaping-options.json?v=20260723-1"),
   ]).then(async (responses) => {
     const failed = responses.find((response) => !response.ok);
@@ -1084,6 +1101,7 @@ try {
     Source: weapon.source,
     Version: weapon.version,
     WeaponType: weapon.weaponType,
+    Vocations: weapon.vocations,
     Handedness: weapon.handedness,
     weapon: weapon.weapon,
     Levels: weapon.levels.map((level) => ({

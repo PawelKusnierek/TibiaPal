@@ -824,6 +824,22 @@
         "link":  "https://youtu.be/"
     },
     {
+        "level":  "400+",
+        "place":  "Iksupan Last Stand",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "weapon_type":  "Energy",
+        "link":  "https://youtu.be/"
+    },
+    {
+        "level":  "400+",
+        "place":  "Iksupan Occupied Sanctuary",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "weapon_type":  "Energy",
+        "link":  "https://youtu.be/"
+    },
+    {
         "level":  "300+",
         "place":  "Oramond Catacombs",
         "raw_exp":  "4.3kk",

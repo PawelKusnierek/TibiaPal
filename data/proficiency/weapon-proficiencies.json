@@ -29086,6 +29086,7 @@
     },
     {
       "name": "dream blossom staff",
+      "vocations": ["Druid", "Sorcerer"],
       "profileName": "Caster 1H Dream Blossom Staff",
       "proficiencyId": 222,
       "version": 3,
@@ -37087,6 +37088,7 @@
     },
     {
       "name": "deepling ceremonial dagger",
+      "vocations": ["Druid", "Sorcerer"],
       "profileName": "Caster 1H Deepling Ceremonial Dagger",
       "proficiencyId": 221,
       "version": 3,
@@ -37266,6 +37268,7 @@
     },
     {
       "name": "deepling fork",
+      "vocations": ["Druid", "Sorcerer"],
       "profileName": "Caster 1H Deepling Fork",
       "proficiencyId": 220,
       "version": 6,
@@ -38861,6 +38864,7 @@
     },
     {
       "name": "energized limb",
+      "vocations": ["Druid", "Sorcerer"],
       "profileName": "Caster 1H Energized Limb",
       "proficiencyId": 217,
       "version": 2,
