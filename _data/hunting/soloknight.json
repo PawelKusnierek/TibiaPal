@@ -800,18 +800,18 @@
         "link":  "https://youtu.be/"
     },
     {
-        "level":  "400+",
+        "level":  "350+",
         "place":  "Oskayaat Weretigers",
-        "raw_exp":  "-",
-        "loot":  "-",
-        "weapon_type":  "Earth",
+        "raw_exp":  "4.5kk",
+        "loot":  "1.2kk",
+        "weapon_type":  "Earth, Fire",
         "link":  "https://youtu.be/"
     },
     {
-        "level":  "400+",
+        "level":  "350+",
         "place":  "Oskayaat Werecrocodiles",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "3.9kk",
+        "loot":  "1.0kk",
         "weapon_type":  "Ice",
         "link":  "https://youtu.be/"
     },
@@ -832,10 +832,10 @@
         "link":  "https://youtu.be/"
     },
     {
-        "level":  "400+",
+        "level":  "350+",
         "place":  "Iksupan Occupied Sanctuary",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "5.5kk",
+        "loot":  "800k",
         "weapon_type":  "Energy",
         "link":  "https://youtu.be/"
     },
