@@ -7076,12 +7076,6 @@ button.proficiency-weapon-toggle.active-expanded-div:after {
   font: inherit;
 }
 
-#ep-storage {
-  margin-left: auto;
-  color: #9bb4ce;
-  font-size: 11px;
-}
-
 .equipment-priority .ep-views {
   margin: 0;
   border: 0;
@@ -7152,10 +7146,6 @@ button.proficiency-weapon-toggle.active-expanded-div:after {
   color: #9bb4ce;
   margin-top: 3px;
   font-size: 11px;
-}
-
-.equipment-priority .ep-note {
-  margin-top: 5px;
 }
 
 .ep-check {

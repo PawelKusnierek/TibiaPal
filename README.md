@@ -22,13 +22,17 @@ Edit [`_data/equipment_priority.json`](_data/equipment_priority.json) under the 
 - **Promote a lower-level item** by moving it to a higher group. The `"1100"` group holds the first purchases across levels. For example, Alicorn Headguard still unlocks at 400. To put Sanguine Greaves second at 500, move it above Soulbleeder in `"1100"`. Keep each name in just one group.
 - **Recommend complementary items** by including their names in `alsoBuy` as well as `order`. This lets Pendulet stay on the shopping list alongside Sleep Shawl and Flamingo Amulet of Precision. Checking one leaves the others available.
 - **Limit a second purchase by level** with `alsoBuyUntil`. A value of 399 keeps the extra helmet on Buy next through level 399. At 400 it moves to Alternatives unless already owned.
+- **Limit a ranking by level** with `rankUntil`. After the specified level, the item uses its required level as its rank again. This lets inexpensive early purchases come first without blocking later upgrades.
+- **Move purchases to the top at a level** with `rankFrom`. The named items keep their relative order from `order` and come first from that level onward.
+- **Move purchases around another item** with `buyBefore` or `buyAfter` for a level range. These change the displayed order without changing slot selection.
+- **Group purchases by level** with `buyGroups`. Groups accept item names, types, `Weapon`, `Elemental Weapon` and `Rending Weapon`. `last` places named items at the end in the given order.
+- **Set Knight starter weapons** with `earlyWeapons` by skill. The highest eligible level comes first. Tied choices follow list order and move to Alternatives once one is owned. `earlyWeaponUntil` sets the handoff to the normal rankings. Use `earlyWeaponAlternatives` for other starter options.
 - **Delay the Flamingo amulet** with `flamingoAfter`. Use `"physical"` to prioritize gear with physical protection or list the equipment types that should come first.
 - **Remove a purchase** by moving its name from `order` to `skip`. Remove any matching entry in `alsoBuy` or `alsoBuyUntil`. This hides it from the tool and leaves it in the reference.
-- **Explain a choice** by editing the item's text in `notes`. Notes are optional.
 
 The first eligible item of each type goes into Buy next. Knight and Monk weapons compete within each damage type. Other eligible choices go into Alternatives. Checking a top pick keeps its slot covered. Knight weapons for all three skills share one order and the skill filter selects the relevant ones.
 
-The tool omits Amber weapons and Orange Plasma gear. The Monk `minItemLevel` excludes gear below level 100. The `rending` map pairs base Inferniarch names with Rending sprites from the proficiency planner. Use the full Rending name in the ranking, notes and skip list.
+The tool omits Amber weapons and Orange Plasma gear. The Monk `minItemLevel` excludes gear below level 100 except for names in `includeBelowMin`. The `rending` map pairs base Inferniarch names with Rending sprites from the proficiency planner. Use the full Rending name in the ranking and skip list.
 
 Add new equipment to [`_data/equipment.json`](_data/equipment.json), which also generates the reference tables. Copy a similar row and keep it in level order. The name is also the saved checklist key. The wiki slug defaults to the name with underscores and the image defaults to the slug plus `.gif`. Use `wiki` and `image` for exceptions.
 

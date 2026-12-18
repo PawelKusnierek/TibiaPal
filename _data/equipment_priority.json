@@ -2,6 +2,9 @@
   "paladin": {
     "order": {
       "1100": [
+        "Zaoan Helmet",
+        "Prismatic Legs",
+        "Guardian Boots",
         "Moonsilver Bow",
         "Sanguine Bow",
         "Alicorn Headguard",
@@ -15,12 +18,15 @@
       "1000": [
         "Stellar Moonsilver Bow"
       ],
+      "600": [
+        "Falcon Greaves"
+      ],
       "500": [
-        "Sanguine Greaves",
-        "Soulshell",
         "Gnome Armor",
-        "Falcon Greaves",
         "Soulstalkers",
+        "Soulshell",
+        "Sanguine Greaves",
+        "Corrupted Moonsilver Scorchsteps",
         "Alicorn Ring",
         "Alicorn Quiver",
         "Crypt Spine"
@@ -36,7 +42,6 @@
       ],
       "200": [
         "Prismatic Armor",
-        "Prismatic Legs",
         "Dark Whispers",
         "Candy-Coated Quiver"
       ],
@@ -59,17 +64,39 @@
       ]
     },
     "alsoBuy": [
+      "Flamingo Amulet of Precision",
       "Sleep Shawl",
       "Pendulet",
-      "Gnome Armor"
+      "Gnome Armor",
+      "Soulshell"
     ],
     "alsoBuyUntil": {
       "Lion Spangenhelm": 399
     },
+    "rankUntil": {
+      "Zaoan Helmet": 229,
+      "Prismatic Legs": 224,
+      "Guardian Boots": 219,
+      "Falcon Greaves": 499,
+      "Soulstalkers": 699
+    },
+    "rankFrom": {
+      "Sleep Shawl": 400,
+      "Pendulet": 400
+    },
+    "buyBefore": [
+      {
+        "from": 300,
+        "until": 399,
+        "target": "Falcon Greaves",
+        "items": ["Winged Boots", "Lion Spangenhelm"]
+      }
+    ],
     "flamingoAfter": [
       "Helmet",
       "Armor",
-      "Legs"
+      "Legs",
+      "Ring"
     ],
     "skip": [
       "Living Vine Bow",
@@ -83,32 +110,35 @@
     "rending": {
       "Inferniarch Bow": "/images/proficiency/weapons/498.png",
       "Inferniarch Arbalest": "/images/proficiency/weapons/64.png"
-    },
-    "notes": {
-      "Alicorn Headguard": "Physical and elemental protection make this useful almost everywhere. Buy it before Sanguine Greaves.",
-      "Bow of Destruction": "Its proficiency perks make this a keeper. Skip the intermediate bows and save for Soulbleeder.",
-      "Soulbleeder": "A long-term hunting bow. If level 600 is close, keep your current bow and save for Sanguine Bow.",
-      "Crypt Spine": "An alternative to Soulbleeder if you find a better deal or need ice protection.",
-      "Sanguine Bow": "A big damage upgrade for regular hunts. Buying early gives you more time to build proficiency.",
-      "Soulstalkers": "Move these up if physical hits account for most of your damage taken.",
-      "Sanguine Greaves": "Especially useful against energy damage. Falcon Greaves can cover this slot while you save.",
-      "Alicorn Ring": "Broad elemental coverage for mixed damage. Budget for recharges.",
-      "Alicorn Quiver": "Leave this until your bow and main defensive slots are covered.",
-      "Soulshell": "Prioritize this for fire hunts. Keep Ghost Chestplate for other imbuements.",
-      "Sleep Shawl": "Use for earth and physical damage. Switch to Pendulet for energy hunts.",
-      "Ghost Chestplate": "A versatile base for protective imbuements. A second one can cover a different hunt.",
-      "Falcon Greaves": "Good for physical and ice damage. Keep Fabulous Legs if the price gap is large.",
-      "Lion Spangenhelm": "Use for earth protection alongside Falcon Coif until Alicorn Headguard at 400.",
-      "Stag Shinguards": "Useful against energy damage while you save for Soulstalkers.",
-      "Prismatic Armor": "A reliable source of physical protection while you save for Ghost Chestplate.",
-      "Rift Bow": "A practical starting bow until Bow of Destruction at 200.",
-      "Pendulet": "Keep this for energy hunts alongside Sleep Shawl for earth and Flamingo for fire.",
-      "Flamingo Amulet of Precision": "A long-term pick for fire and physical protection. Keep your other amulets for different hunts.",
-      "Gnome Armor": "Keep for energy hunts even after buying Soulshell for fire.",
-      "Falcon Coif": "Use for fire hunts and keep Lion Spangenhelm for earth damage until 400."
     }
   },
   "knight": {
+    "earlyWeapons": {
+      "Sword": [
+        "Spike Sword", "Ratana", "Crimson Sword", "Cowtana", "Epee", "Djinn Blade",
+        "Assassin Dagger", "Pharaoh Sword", "Relic Sword", "Zaoan Sword", "Mystic Blade",
+        "Crystalline Sword", "Nightmare Blade", "Havoc Blade", "Magic Sword", "Emerald Sword"
+      ],
+      "Club": [
+        "Morning Star", "Life Preserver", "Furry Club", "Diamond Sceptre", "Sapphire Hammer",
+        "Shadow Sceptre", "Deepling Squelcher", "Metal Bat", "Cranial Basher", "Onyx Flail",
+        "Jade Hammer", "Heavy Mace", "Blessed Sceptre", "Demonbone", "Snake God's Sceptre",
+        "Thunder Hammer", "Ornate Mace"
+      ],
+      "Axe": [
+        "Orcish Axe", "Dwarven Axe", "Knight Axe", "Beastslayer Axe", "Noble Axe", "Fire Axe",
+        "Warrior's Axe", "Vile Axe", "Heroic Axe", "Hive Scythe", "Rift Lance", "Royal Axe",
+        "Mythril Axe", "Impaler"
+      ]
+    },
+    "earlyWeaponUntil": {
+      "Sword": 199,
+      "Club": 199,
+      "Axe": 179
+    },
+    "earlyWeaponAlternatives": [
+      "Berserker", "Twiceslicer", "Jungle Flail", "Throwing Axe"
+    ],
     "order": {
       "1100": [
         "Moonsilver Claymore",
@@ -153,6 +183,9 @@
         "Summerblade",
         "Rending Inferniarch Flail",
         "Mortal Mace",
+        "Slayer of Destruction",
+        "Chopper of Destruction",
+        "Hammer of Destruction",
         "Flamingo Amulet of Valor",
         "Turtle Amulet"
       ],
@@ -177,13 +210,11 @@
         "Frostflower Boots"
       ],
       "250": [
-        "Slayer of Destruction",
-        "Chopper of Destruction",
-        "Hammer of Destruction",
         "Ornate Chestplate",
         "Terra Helmet",
         "Gnome Shield",
-        "Depth Calcei"
+        "Depth Calcei",
+        "Zaoan Helmet"
       ],
       "150": [
         "Prismatic Armor",
@@ -191,8 +222,24 @@
       ]
     },
     "alsoBuy": [
-      "Turtle Amulet",
-      "Lion Longsword"
+      "Turtle Amulet"
+    ],
+    "rankUntil": {
+      "Zaoan Helmet": 229
+    },
+    "buyBefore": [
+      {
+        "from": 300,
+        "until": 399,
+        "target": "Falcon Coif",
+        "items": ["Lion Plate", "Falcon Greaves"]
+      }
+    ],
+    "buyGroups": [
+      {"from": 200, "last": ["Ornate Chestplate", "Turtle Amulet"]},
+      {"from": 230, "until": 299, "groups": [["Weapon"], ["Terra Helmet"]]},
+      {"from": 300, "until": 399, "groups": [["Elemental Weapon"], ["Rending Weapon"], ["Weapon"]]},
+      {"from": 400, "groups": [["Elemental Weapon"], ["Rending Weapon"], ["Weapon"], ["Armor"], ["Helmet"], ["Boots"], ["Ring"], ["Shield"]], "last": ["Soulbastion"]}
     ],
     "alsoBuyUntil": {
       "Falcon Coif": 399
@@ -202,7 +249,7 @@
       "Armor",
       "Legs"
     ],
-    "skip": [],
+    "skip": ["Eldritch Greataxe"],
     "rending": {
       "Inferniarch Battleaxe": "/images/proficiency/weapons/61.png",
       "Inferniarch Blade": "/images/proficiency/weapons/62.png",
@@ -210,38 +257,6 @@
       "Inferniarch Greataxe": "/images/proficiency/weapons/58.png",
       "Inferniarch Slayer": "/images/proficiency/weapons/59.png",
       "Inferniarch Warhammer": "/images/proficiency/weapons/57.png"
-    },
-    "notes": {
-      "Soulshredder": "A major ice upgrade for solo hunting. Build proficiency here if ice is your main element.",
-      "Souleater": "Start with this for ice hunts. Keep Falcon Battleaxe for energy damage.",
-      "Soulmaimer": "A strong two-handed energy upgrade. Add Soulcrusher when you need ice.",
-      "Sanguine Razor": "A long-term energy weapon. Buy Soulshredder first if you mostly hunt with ice.",
-      "Sanguine Battleaxe": "Prioritize this for death damage. Keep Souleater for ice hunts.",
-      "Sanguine Bludgeon": "A major earth upgrade. Start with Soulmaimer if you hunt energy-weak creatures.",
-      "Spiritthorn Helmet": "Useful across weapon swaps. Prioritize after the weapon for your main hunt.",
-      "Spiritthorn Armor": "A lasting physical protection upgrade for full boxes, regardless of weapon.",
-      "Spiritthorn Ring": "Useful against mixed damage. Factor in the cost of recharging it.",
-      "Soulbastion": "Move this up for death damage if you regularly use a one-handed weapon.",
-      "Sanguine Legs": "Falcon Greaves can last while you build out your weapon choices.",
-      "Naga Sword": "A versatile ice sword on the way to Soulshredder.",
-      "Resizer": "Strong ice damage for its level. This can last until Soulcrusher.",
-      "Falcon Battleaxe": "A two-handed energy option that stays useful well beyond level 400.",
-      "Tagralt Blade": "Good value for earth damage. Use Lion Longsword when you need a shield.",
-      "Cobra Hood": "A versatile imbuement base while you save for Spiritthorn Helmet.",
-      "Lion Plate": "A useful offensive upgrade. Consider Falcon Plate for tougher boxes.",
-      "Falcon Greaves": "Broad physical protection. Stick with Fabulous Legs if you still need weapons.",
-      "Fabulous Legs": "A long-lived upgrade from Ornate Legs if Falcon Greaves are out of reach.",
-      "Ornate Chestplate": "A dependable physical armor until Lion Plate.",
-      "Depth Calcei": "Keep these while saving for bigger upgrades to weapons and armor.",
-      "Lion Longsword": "Use for earth damage with a shield. Tagralt Blade covers two-handed hunts.",
-      "Turtle Amulet": "Keep this for ice hunts and swap to Flamingo for fire.",
-      "Flamingo Amulet of Valor": "A long-term pick for fire and physical protection. Keep your other amulets for different hunts.",
-      "Falcon Coif": "Keep alongside Cobra Hood for fire hunts until Spiritthorn Helmet at 400.",
-      "Rending Inferniarch Slayer": "Prioritize this two-handed energy upgrade over Gnome Sword at 300.",
-      "Rending Inferniarch Warhammer": "A two-handed ice upgrade from Resizer.",
-      "Rending Inferniarch Greataxe": "A two-handed fire upgrade from Phantasmal Axe.",
-      "Eldritch Claymore": "Use this two-handed fire sword when you can give up the shield.",
-      "Eldritch Warmace": "A two-handed fire upgrade from Cobra Club."
     }
   },
   "druid": {
@@ -265,6 +280,10 @@
         "Arboreal Crown",
         "Arboreal Ring",
         "Crypt Jaw"
+      ],
+      "400": [
+        "Dwarven Armor",
+        "Dwarven Legs"
       ],
       "350": [
         "Gnome Helmet",
@@ -293,22 +312,6 @@
     "skip": [],
     "rending": {
       "Inferniarch Rod": "/images/proficiency/weapons/66.png"
-    },
-    "notes": {
-      "Cobra Rod": "Built-in life leech makes this a safe, economical choice through 400 and beyond.",
-      "Arboreal Tome": "Magic level and physical protection benefit a wide range of hunts.",
-      "Soulhexer": "A damage and mana sustain upgrade. Keep Cobra Rod if you are saving for Sanguine Rod.",
-      "Crypt Jaw": "Compare the price with Soulhexer. Most players only need one before level 600.",
-      "Sanguine Rod": "A long-term damage upgrade. Start building proficiency as soon as you can.",
-      "Sanguine Galoshes": "Physical and fire protection make these useful across many hunts.",
-      "Midnight Tunic": "A versatile physical armor. Switch to Soulshroud for heavy death damage.",
-      "Mutant Bone Kilt": "Adds physical protection. Keep Gnome Legs when you need energy protection.",
-      "Arboreal Crown": "Best suited to ice and physical damage. Gnome Helmet still works for energy hunts.",
-      "Arboreal Ring": "Useful for mixed elements once your main gear is covered. Allow for recharges.",
-      "Gnome Helmet": "An energy protection staple with room for imbuements.",
-      "Lion Spellbook": "A reliable source of magic level and physical protection before Arboreal Tome.",
-      "Theurgic Amulet": "Useful in hunts with both physical and earth damage.",
-      "Flamingo Amulet of Nature": "A long-term pick for fire and physical protection. Keep your other amulets for different hunts."
     }
   },
   "sorcerer": {
@@ -332,6 +335,10 @@
         "Dawnfire Pantaloons",
         "Arcanomancer Sigil",
         "Crypt Bile"
+      ],
+      "400": [
+        "Dwarven Armor",
+        "Dwarven Legs"
       ],
       "350": [
         "Gnome Helmet",
@@ -360,21 +367,6 @@
     "skip": [],
     "rending": {
       "Inferniarch Wand": "/images/proficiency/weapons/65.png"
-    },
-    "notes": {
-      "Lion Wand": "Built-in life leech makes this a safe choice for solo hunts while saving for Soultainter.",
-      "Soultainter": "A strong damage upgrade, especially for death spells. Save for Sanguine Coil if 600 is close.",
-      "Soulmantle": "A versatile physical armor with room for life leech and a protective imbuement.",
-      "Sanguine Coil": "Prioritize the wand for damage and start working on proficiency early.",
-      "Sanguine Boots": "Useful across physical and ice hunts. Move these up if you already have a good wand.",
-      "Arcanomancer Regalia": "Physical and earth protection make this a useful everyday helmet.",
-      "Arcanomancer Folio": "A magic level upgrade with fire and physical protection.",
-      "Dawnfire Pantaloons": "A good everyday choice for physical protection. Consider Soulshanks for death damage.",
-      "Arcanomancer Sigil": "Covers several elements, but each recharge adds to hunting costs.",
-      "Gnome Helmet": "A solid choice for energy hunts even after you upgrade other slots.",
-      "Lion Spellbook": "Useful magic level and physical protection before Arcanomancer Folio.",
-      "Toga Mortis": "Move this up for death hunts. Use a matching elemental armor elsewhere.",
-      "Flamingo Amulet of Destruction": "A long-term pick for fire and physical protection. Keep your other amulets for different hunts."
     }
   },
   "monk": {
@@ -407,6 +399,13 @@
         "Iks Footwraps",
         "Nunchaku of Destruction"
       ],
+      "400": [
+        "Pair of Iron Fists",
+        "Drachaku",
+        "Coned Hat of Enlightenment",
+        "Dwarven Armor",
+        "Dwarven Legs"
+      ],
       "250": [
         "Eldritch Moon Spade",
         "Gnomish Cuirass",
@@ -415,38 +414,36 @@
         "Rat Claws"
       ],
       "150": [
-        "Jungle Survivor Legs",
-        "Jade Conical Hat"
+        "Jungle Survivor Legs"
       ]
     },
     "minItemLevel": 100,
+    "includeBelowMin": [
+      "Dwarven Armor", "Dwarven Legs", "Coned Hat of Enlightenment", "Pair of Iron Fists", "Drachaku"
+    ],
+    "rankUntil": {
+      "Dwarven Armor": 149,
+      "Dwarven Legs": 299,
+      "Coned Hat of Enlightenment": 179,
+      "Pair of Iron Fists": 199,
+      "Drachaku": 249
+    },
     "alsoBuy": [
       "Merudri Brooch"
     ],
-    "skip": [],
+    "buyBefore": [
+      {"from": 150, "until": 299, "target": "Dwarven Legs", "items": ["Gnomish Cuirass", "Gnomish Footwraps"]}
+    ],
+    "buyAfter": [
+      {"from": 450, "target": "Ethereal Coned Hat", "items": ["Crypt Strike"]}
+    ],
+    "buyGroups": [
+      {"from": 250, "until": 269, "groups": [["Eldritch Moon Spade"], ["Cobra Bo"], ["Dark Vision Bandana"]]},
+      {"from": 270, "until": 399, "groups": [["Lion Claws"], ["Cobra Bo"], ["Mutant Hide Trousers"], ["Demon Mengu"], ["Dark Vision Bandana"], ["Enchanted Swan Amulet of Balance"]]}
+    ],
+    "skip": ["Merudri Scale Mail", "Jade Conical Hat"],
     "rending": {
       "Inferniarch Claws": "/images/proficiency/weapons/63.png"
-    },
-    "notes": {
-      "Soulkamas": "A major energy damage upgrade. If the price is out of reach, keep Lion Claws and buy the hat first.",
-      "Sanguine Claws": "A long-term earth weapon. Keep Soulkamas for energy hunts.",
-      "Sanguine Trousers": "Keep Mutant Hide Trousers for earth damage and use these for energy hunts.",
-      "Ethereal Coned Hat": "Use for fire hunts and keep Demon Mengu for death damage.",
-      "Crypt Strike": "Good for bosses and physical damage. Buy your main elemental weapon first.",
-      "Ethereal Ring": "Broad protection for mixed damage. Budget for recharges.",
-      "Soulgarb": "Move this up for ice hunts. Naga Tanko can cover fire hunts.",
-      "Soulsoles": "A late upgrade unless you regularly need ice protection.",
-      "Lion Claws": "A strong energy option until Soulkamas. Skip a second energy weapon for now.",
-      "Cobra Bo": "A lasting earth option alongside Lion Claws. Save for Sanguine Claws.",
-      "Naga Tanko": "A fire protection alternative to Stoic Iks Robe.",
-      "Dark Vision Bandana": "Use until Demon Mengu at 300, then keep for energy hunts.",
-      "Jade Legs": "A useful ice option until Mutant Hide Trousers at 300.",
-      "Gnomish Cuirass": "A practical choice for physical damage. Switch to Robe of Enlightenment for ice hunts.",
-      "Gnomish Footwraps": "Physical and earth protection can carry you through several level ranges.",
-      "Mutant Hide Trousers": "Prioritize these at 300 for physical and earth protection. Keep Jade Legs for ice hunts.",
-      "Demon Mengu": "Upgrade from Dark Vision Bandana at 300 for physical and death protection.",
-      "Enchanted Swan Amulet of Balance": "Use this for ice damage and keep Merudri Brooch for fire hunts.",
-      "Stoic Iks Robe": "The everyday choice for physical and energy protection. Use Naga Tanko for fire hunts."
     }
   }
 }

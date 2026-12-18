@@ -16,16 +16,27 @@ test("each manual adjustment uses an exact, unambiguous reference name", () => {
   for (const [vocation, items] of Object.entries(catalog)) {
     const known = new Set(names(items));
     assert.equal(known.size, items.length, vocation);
-    const { order, skip, notes, alsoBuy } = priorities[vocation];
-    for (const name of [...alsoBuy, ...Object.keys(priorities[vocation].alsoBuyUntil ?? {})]) {
+    const { order, skip, alsoBuy } = priorities[vocation];
+    for (const name of [...alsoBuy, ...Object.keys(priorities[vocation].alsoBuyUntil ?? {}),
+      ...Object.keys(priorities[vocation].rankUntil ?? {}), ...Object.keys(priorities[vocation].rankFrom ?? {})]) {
       assert.ok(Object.values(order).flat().includes(name), name);
     }
     const ranked = [...Object.values(order).flat(), ...skip];
     assert.equal(new Set(ranked).size, ranked.length, "Duplicate or skipped ranking in " + vocation);
     for (const band of Object.keys(order)) assert.match(band, /^\d+$/);
-    for (const name of [...ranked, ...Object.keys(notes)]) {
+    for (const name of ranked) {
       assert.ok(known.has(name), vocation + " has an unknown item: " + name);
     }
+    for (const [skill, weapons] of Object.entries(priorities[vocation].earlyWeapons ?? {})) {
+      assert.equal(new Set(weapons).size, weapons.length);
+      for (const name of weapons) {
+        const item = items.find(item => item.name === name);
+        assert.ok(item, name);
+        assert.equal(item.type, skill + " Weapon");
+        assert.ok(Number.isInteger(item.attack) && item.attack > 0, name);
+      }
+    }
+    for (const name of priorities[vocation].earlyWeaponAlternatives ?? []) assert.ok(known.has(name), name);
   }
 });
 
@@ -40,7 +51,8 @@ test("every level boundary respects requirements and Knight skill across all thr
           (vocation !== "knight" || !item.element || item.type.startsWith(skill)));
         assert.deepEqual(names([...buy, ...alternatives, ...owned]).sort(), names(expected).sort());
         const primary = buy.filter(item => !priorities[vocation].alsoBuy.includes(item.name)
-          && !(level <= priorities[vocation].alsoBuyUntil?.[item.name]));
+          && !(level <= priorities[vocation].alsoBuyUntil?.[item.name])
+          && !(priorities[vocation].earlyWeapons?.[skill] ?? []).includes(item.name));
         assert.equal(new Set(primary.map(item => item.element || item.type)).size, primary.length);
       }
     }
@@ -55,14 +67,14 @@ test("level is the fallback order and manual ranking never unlocks an item early
   assert.equal(list("paladin", 199).buy.some(item => item.name === "Bow of Destruction"), false);
   for (const level of [200, 250, 300, 350, 399]) {
     const { buy, alternatives } = list("paladin", level);
-    assert.equal(buy[0].name, "Bow of Destruction");
+    assert.equal(buy.find(item => item.type === "Bow").name, "Bow of Destruction");
     assert.deepEqual(names([...buy, ...alternatives].filter(item => item.type === "Bow")).sort(),
       ["Bow of Destruction", "Jungle Bow", "Rift Bow"]);
   }
-  assert.equal(list("paladin", 400).buy[0].name, "Alicorn Headguard");
-  assert.equal(list("paladin", 500).buy[0].name, "Alicorn Headguard");
+  assert.equal(list("paladin", 400).buy[0].name, "Sleep Shawl");
+  assert.equal(list("paladin", 500).buy[0].name, "Sleep Shawl");
   assert.ok(names(list("paladin", 500).buy).includes("Sanguine Greaves"));
-  assert.equal(list("paladin", 600).buy[0].name, "Sanguine Bow");
+  assert.equal(list("paladin", 600).buy.find(item => item.type === "Bow").name, "Sanguine Bow");
 });
 
 test("first purchases reflect weapon choice and vocation", () => {
@@ -72,30 +84,129 @@ test("first purchases reflect weapon choice and vocation", () => {
   assert.equal(list("sorcerer", 250).buy[0].name, "Lion Wand");
   assert.equal(list("druid", 250).buy[0].name, "Cobra Rod");
   assert.equal(list("monk", 299).buy[0].name, "Lion Claws");
-  assert.deepEqual(names(list("monk", 300).buy).slice(0, 2), ["Mutant Hide Trousers", "Demon Mengu"]);
+  assert.deepEqual(names(list("monk", 300).buy).slice(0, 5),
+    ["Lion Claws", "Cobra Bo", "Mutant Hide Trousers", "Demon Mengu", "Enchanted Swan Amulet of Balance"]);
   assert.equal(list("monk", 400).buy[0].name, "Soulkamas");
 });
 
-test("complementary amulets stay high and can be checked independently", () => {
+test("complementary amulets can be checked independently", () => {
   for (const [vocation, items] of Object.entries(catalog)) {
     const amulets = items.filter(item => item.type === "Amulet" && item.protection !== "None");
     for (const level of [270, 300, 400, 600, 1000]) {
       const { buy } = list(vocation, level);
       for (const item of amulets) {
         assert.ok(buy.includes(item), item.name);
-        if (item.name.startsWith("Flamingo")) {
+        if (vocation === "knight" && item.name === "Turtle Amulet") {
+          if (level < 400) assert.equal(buy.at(-1), item);
+          else assert.equal(buy.at(-1).name, "Soulbastion");
+        } else if (item.name.startsWith("Flamingo")) {
           const later = buy.slice(buy.indexOf(item) + 1);
           const mage = ["druid", "sorcerer"].includes(vocation);
           assert.ok(!later.some(other => mage ? other.protection.includes("Physical")
             : ["Helmet", "Armor", "Legs"].includes(other.type)));
         } else assert.ok(buy.slice(0, buy.indexOf(item)).every(other =>
           other.type.includes("Weapon") || ["Amulet", "Bow", "Wand", "Rod"].includes(other.type)
-          || other.name === "Alicorn Headguard" || vocation === "monk" && ["Helmet", "Legs"].includes(other.type)));
+          || other.name === "Alicorn Headguard"
+          || vocation === "paladin" && ["Zaoan Helmet", "Prismatic Legs"].includes(other.name)
+          || vocation === "monk" && ["Helmet", "Legs"].includes(other.type)));
         const remaining = list(vocation, level, "Sword", [item.name]).buy;
         assert.deepEqual(remaining, buy.filter(other => other !== item));
       }
     }
   }
+});
+
+test("budget mage armor and legs remain the defaults through level 299", () => {
+  for (const vocation of ["druid", "sorcerer"]) {
+    for (const level of [1, 150, 200, 250, 299]) {
+      const { buy, alternatives } = list(vocation, level);
+      for (const name of ["Dwarven Armor", "Dwarven Legs"]) {
+        assert.ok(names(buy).includes(name), `${vocation} ${level}: ${name}`);
+        assert.ok(!names(alternatives).includes(name));
+      }
+    }
+  }
+  assert.ok(names(list("druid", 300).buy).includes("Midnight Tunic"));
+  assert.ok(names(list("druid", 300).buy).includes("Mutant Bone Kilt"));
+  assert.ok(names(list("sorcerer", 300).buy).includes("Dwarven Armor"));
+  assert.ok(names(list("sorcerer", 300).buy).includes("Dawnfire Pantaloons"));
+  assert.ok(names(list("sorcerer", 400).buy).includes("Soulmantle"));
+});
+
+test("Paladin budget gear comes first until later upgrades take over", () => {
+  for (const level of [150, 180, 200, 224]) {
+    const { buy, alternatives } = list("paladin", level);
+    assert.deepEqual(names(buy).slice(0, 2), ["Zaoan Helmet", "Prismatic Legs"]);
+    if (level >= 180) assert.ok(names(alternatives).includes("Dark Whispers"));
+    const owned = list("paladin", level, "Sword", ["Zaoan Helmet", "Prismatic Legs"]);
+    assert.deepEqual(names(owned.buy), names(buy).slice(2));
+  }
+  for (const level of [225, 229]) {
+    const { buy, alternatives } = list("paladin", level);
+    assert.ok(names(buy).includes("Fabulous Legs"));
+    assert.ok(names(alternatives).includes("Prismatic Legs"));
+  }
+  for (const level of [230, 299]) {
+    const { buy, alternatives } = list("paladin", level);
+    assert.ok(names(buy).includes("Fabulous Legs"));
+    assert.ok(names(buy).includes("Lion Spangenhelm"));
+    assert.ok(names(alternatives).includes("Zaoan Helmet"));
+    assert.ok(names(alternatives).includes("Dark Whispers"));
+  }
+  assert.ok(names(list("paladin", 300).buy).includes("Falcon Greaves"));
+  assert.ok(names(list("paladin", 300).alternatives).includes("Prismatic Legs"));
+  assert.equal(list("paladin", 400).buy[0].name, "Sleep Shawl");
+});
+
+test("Paladin boots and level 400 purchases follow the requested order", () => {
+  for (const level of [70, 120, 150, 219]) {
+    assert.equal(list("paladin", level).buy.find(item => item.type === "Boots").name, "Guardian Boots");
+  }
+  for (const level of [200, 219]) {
+    const buy = names(list("paladin", level).buy);
+    assert.ok(buy.indexOf("Guardian Boots") < buy.indexOf("Bow of Destruction"));
+  }
+  for (const level of [220, 270, 349]) {
+    const { buy, alternatives } = list("paladin", level);
+    assert.equal(buy.find(item => item.type === "Boots").name, "Winged Boots");
+    assert.ok(names(alternatives).includes("Guardian Boots"));
+  }
+  assert.equal(list("paladin", 350).buy.find(item => item.type === "Boots").name, "Stag Shinguards");
+  for (const level of [400, 500, 600]) {
+    const buy = names(list("paladin", level).buy);
+    assert.deepEqual(buy.slice(0, 2), ["Sleep Shawl", "Pendulet"]);
+    assert.ok(buy.indexOf("Soulstalkers") < buy.indexOf("Soulshell"));
+    if (level === 400) assert.ok(buy.indexOf("Falcon Greaves") < buy.indexOf("Soulstalkers"));
+    assert.ok(buy.includes("Flamingo Amulet of Precision"));
+  }
+});
+
+test("Paladin defensive upgrades retain their purchase order at each unlock", () => {
+  for (const level of [400, 499, 500, 699, 700, 800, 1000]) {
+    const buy = names(list("paladin", level).buy);
+    const before = (first, second) => {
+      assert.ok(buy.includes(first) && buy.includes(second), `${level}: ${first}, ${second}`);
+      assert.ok(buy.indexOf(first) < buy.indexOf(second), `${level}: ${first} before ${second}`);
+    };
+    before("Gnome Armor", "Soulshell");
+    before("Alicorn Ring", "Flamingo Amulet of Precision");
+    if (level < 500) before("Falcon Greaves", "Soulshell");
+    if (level < 700) before("Soulstalkers", "Soulshell");
+    if (level >= 500) before("Soulshell", "Sanguine Greaves");
+    if (level >= 700) before("Soulshell", "Corrupted Moonsilver Scorchsteps");
+  }
+  assert.ok(names(list("paladin", 400, "Sword", ["Gnome Armor"]).buy).includes("Soulshell"));
+});
+
+test("Paladin cheap boots and helmet precede Falcon Greaves from level 300", () => {
+  for (const level of [300, 301, 349]) {
+    const buy = names(list("paladin", level).buy);
+    for (const name of ["Winged Boots", "Lion Spangenhelm", "Falcon Greaves"]) assert.ok(buy.includes(name));
+    assert.ok(buy.indexOf("Winged Boots") < buy.indexOf("Falcon Greaves"));
+    assert.ok(buy.indexOf("Lion Spangenhelm") < buy.indexOf("Falcon Greaves"));
+  }
+  const at400 = names(list("paladin", 400).buy);
+  assert.ok(at400.indexOf("Falcon Greaves") < at400.indexOf("Soulshell"));
 });
 
 test("paired helmets retire at 400 while Gnome Armor remains useful with Soulshell", () => {
@@ -112,12 +223,73 @@ test("paired helmets retire at 400 while Gnome Armor remains useful with Soulshe
   assert.ok(names(list("paladin", 500, "Sword", ["Soulshell"]).buy).includes("Gnome Armor"));
 });
 
-test("the shopping catalog excludes Amber, Orange Plasma and low-level Monk gear", () => {
+test("the shopping catalog excludes Amber, Orange Plasma and unselected low-level Monk gear", () => {
   assert.ok(!Object.values(catalog).flat().some(item => /^(Amber )|Orange Plasma/.test(item.name)));
-  assert.equal(list("monk", 99).buy.length, 0);
+  assert.deepEqual(names(list("monk", 1).buy), ["Dwarven Armor", "Dwarven Legs"]);
+  assert.ok(!names(catalog.monk).includes("Pair of Monk Fists"));
+  assert.ok(!names([...list("monk", 100).buy, ...list("monk", 100).alternatives]).includes("Merudri Scale Mail"));
   assert.ok(list("monk", 100).buy.length);
   assert.ok(names(list("monk", 300).buy).includes("Stoic Iks Robe"));
   assert.ok(names(list("monk", 300).alternatives).includes("Naga Tanko"));
+});
+
+test("Monk defaults unlock at their requirements and give way to upgrades", () => {
+  for (const [name, level, last] of [
+    ["Dwarven Armor", 0, 149], ["Dwarven Legs", 0, 299],
+    ["Coned Hat of Enlightenment", 70, 179], ["Pair of Iron Fists", 80, 199], ["Drachaku", 90, 249]
+  ]) {
+    if (level > 0) {
+      const before = list("monk", level - 1);
+      assert.ok(!names([...before.buy, ...before.alternatives]).includes(name));
+    }
+    for (const current of [Math.max(1, level), last]) {
+      assert.ok(names(list("monk", current).buy).includes(name), `${name} at ${current}`);
+    }
+    const upgraded = list("monk", last + 1);
+    assert.ok(!names(upgraded.buy).includes(name));
+    assert.ok(names(upgraded.alternatives).includes(name));
+  }
+});
+
+test("Monk purchases follow the requested order", () => {
+  const buyAt = level => names(list("monk", level).buy);
+  const before = (buy, first, second) => {
+    assert.ok(buy.includes(first) && buy.includes(second), `${first} and ${second}`);
+    assert.ok(buy.indexOf(first) < buy.indexOf(second), `${first} before ${second}`);
+  };
+  for (const level of [110, 150, 180, 200, 300]) {
+    const { buy, alternatives, owned } = list("monk", level, "Sword", ["Jade Conical Hat"]);
+    assert.ok(!names([...buy, ...alternatives, ...owned]).includes("Jade Conical Hat"));
+  }
+  for (const level of [150, 180, 200, 249]) {
+    const buy = buyAt(level);
+    before(buy, "Gnomish Cuirass", "Dwarven Legs");
+    before(buy, "Gnomish Footwraps", "Dwarven Legs");
+  }
+  for (const level of [250, 270, 300, 399]) {
+    const { buy: items, alternatives } = list("monk", level);
+    const buy = names(items);
+    assert.equal(buy[0], level < 270 ? "Eldritch Moon Spade" : "Lion Claws");
+    if (level < 270) before(buy, "Eldritch Moon Spade", "Cobra Bo");
+    else {
+      assert.ok(!buy.includes("Eldritch Moon Spade"));
+      assert.ok(names(alternatives).includes("Eldritch Moon Spade"));
+      before(buy, "Lion Claws", "Cobra Bo");
+    }
+    if (level === 270) before(buy, "Dark Vision Bandana", "Enchanted Swan Amulet of Balance");
+    if (level >= 300) assert.deepEqual(buy.slice(1, 4), ["Cobra Bo", "Mutant Hide Trousers", "Demon Mengu"]);
+  }
+  assert.equal(buyAt(269)[0], "Eldritch Moon Spade");
+  for (const level of [450, 500, 600]) {
+    const buy = buyAt(level);
+    assert.equal(buy[buy.indexOf("Ethereal Coned Hat") + 1], "Crypt Strike");
+  }
+  for (const level of [150, 180, 249, 270, 300, 450, 500]) {
+    const buy = list("monk", level).buy;
+    for (const item of buy) {
+      assert.deepEqual(list("monk", level, "Sword", [item.name]).buy, buy.filter(other => other !== item));
+    }
+  }
 });
 
 test("only Rending variants appear and Knights prioritize two-handed elemental weapons", () => {
@@ -149,7 +321,97 @@ test("Knight elemental weapons come before amulets and armor, even at 600", () =
     }
   }
   const swords = names(list("knight", 600).buy);
-  for (const item of ["Tagralt Blade", "Lion Longsword"]) assert.ok(swords.slice(0, 7).includes(item));
+  assert.ok(swords.includes("Tagralt Blade"));
+  assert.ok(names(list("knight", 600).alternatives).includes("Lion Longsword"));
+});
+
+test("Knight equipment follows the requested level priorities", () => {
+  for (const skill of ["Sword", "Club", "Axe"]) {
+    for (const level of [1, 199, 200, 229]) {
+      assert.ok(names(list("knight", level, skill).buy).includes("Zaoan Helmet"));
+    }
+    for (const level of [200, 229, 230, 269]) {
+      const buy = names(list("knight", level, skill).buy);
+      assert.deepEqual(buy.slice(-2), ["Ornate Chestplate", "Turtle Amulet"]);
+    }
+    const at230 = list("knight", 230, skill);
+    const terra = at230.buy.findIndex(item => item.name === "Terra Helmet");
+    assert.ok(terra > 0);
+    assert.ok(at230.buy.slice(0, terra).every(item => item.type.endsWith(" Weapon")));
+    assert.ok(names(at230.alternatives).includes("Zaoan Helmet"));
+    for (const level of [300, 399, 400, 600]) {
+      const { buy } = list("knight", level, skill);
+      const elemental = buy.filter(item => item.element && item.element !== "Physical");
+      const firstRending = elemental.findIndex(item => item.name.startsWith("Rending "));
+      if (firstRending >= 0) assert.ok(elemental.slice(firstRending).every(item => item.name.startsWith("Rending ")));
+      if (level < 400) {
+        assert.ok(names(buy).indexOf("Lion Plate") < names(buy).indexOf("Falcon Coif"));
+        assert.ok(names(buy).indexOf("Falcon Greaves") < names(buy).indexOf("Falcon Coif"));
+      }
+      if (level === 400) {
+        const order = ["Spiritthorn Armor", "Spiritthorn Helmet", "Pair of Soulwalkers", "Spiritthorn Ring", "Soulbastion"];
+        const positions = order.map(name => names(buy).indexOf(name));
+        assert.ok(positions.every(index => index >= 0));
+        assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+        assert.ok(buy.filter(item => item.type.endsWith(" Weapon")).every(item => buy.indexOf(item) < positions[0]));
+        assert.equal(buy.at(-1).name, "Soulbastion");
+      }
+    }
+  }
+  const owned = list("knight", 300, "Sword", ["Tagralt Blade"]);
+  assert.ok(names(owned.alternatives).includes("Lion Longsword"));
+});
+
+test("Knight physical weapons stay on Destruction until the Crypt upgrade", () => {
+  for (const [skill, destruction, crypt] of [
+    ["Sword", "Slayer of Destruction", "Crypt Slicer"],
+    ["Axe", "Chopper of Destruction", "Crypt Splitter"],
+    ["Club", "Hammer of Destruction", "Crypt Breaker"]
+  ]) {
+    for (const level of [200, 250, 270, 300, 400, 449, 450, 600, 1000]) {
+      const { buy, alternatives, owned } = list("knight", level, skill);
+      assert.deepEqual(names(buy.filter(item => item.element === "Physical")), [level < 450 ? destruction : crypt]);
+      assert.ok(!names([...buy, ...alternatives, ...owned]).includes("Eldritch Greataxe"));
+      if (level >= 400) assert.equal(buy.at(-1).name, "Soulbastion");
+    }
+  }
+});
+
+test("Knight starter weapons lead the list at each unlock and retire at the handoff", () => {
+  const progressions = {
+    Sword: [[1, "Spike Sword"], [15, "Ratana"], [20, "Crimson Sword"], [25, "Cowtana"],
+      [30, "Epee"], [35, "Djinn Blade"], [40, "Assassin Dagger"], [45, "Pharaoh Sword"],
+      [50, "Relic Sword"], [55, "Zaoan Sword"], [60, "Mystic Blade"], [62, "Crystalline Sword"],
+      [70, "Nightmare Blade"], [80, "Magic Sword"], [100, "Emerald Sword"]],
+    Club: [[1, "Morning Star"], [15, "Life Preserver"], [20, "Furry Club"], [25, "Diamond Sceptre"],
+      [30, "Sapphire Hammer"], [35, "Shadow Sceptre"], [48, "Deepling Squelcher"], [55, "Metal Bat"],
+      [60, "Cranial Basher"], [65, "Onyx Flail"], [70, "Jade Hammer"], [75, "Blessed Sceptre"],
+      [80, "Demonbone"], [82, "Snake God's Sceptre"], [85, "Thunder Hammer"], [90, "Ornate Mace"]],
+    Axe: [[1, "Orcish Axe"], [20, "Dwarven Axe"], [25, "Knight Axe"], [30, "Beastslayer Axe"],
+      [35, "Noble Axe"], [40, "Warrior's Axe"], [55, "Vile Axe"], [60, "Heroic Axe"],
+      [70, "Hive Scythe"], [75, "Royal Axe"], [80, "Mythril Axe"], [85, "Impaler"]]
+  };
+  for (const [skill, steps] of Object.entries(progressions)) {
+    for (const [level, name] of steps) {
+      assert.equal(list("knight", level, skill).buy[0].name, name, `${skill} ${level}`);
+      assert.ok(names(list("knight", level, skill, [name]).owned).includes(name));
+    }
+    const until = priorities.knight.earlyWeaponUntil[skill];
+    const last = steps.at(-1)[1];
+    assert.equal(list("knight", until, skill).buy[0].name, last);
+    assert.ok(names(list("knight", until + 1, skill).alternatives).includes(last));
+  }
+  assert.ok(names(list("knight", 180, "Axe").buy).includes("Phantasmal Axe"));
+  assert.ok(names(list("knight", 200, "Sword").buy).includes("Winterblade"));
+  assert.ok(names(list("knight", 220, "Club").buy).includes("Cobra Club"));
+  for (const [skill, level, first, second] of [["Sword", 70, "Nightmare Blade", "Havoc Blade"],
+    ["Club", 70, "Jade Hammer", "Heavy Mace"], ["Axe", 35, "Noble Axe", "Fire Axe"],
+    ["Axe", 70, "Hive Scythe", "Rift Lance"]]) {
+    assert.deepEqual(names(list("knight", level, skill).buy).slice(0, 2), [first, second]);
+    const owned = list("knight", level, skill, [second]);
+    assert.ok(names(owned.alternatives).includes(first));
+    assert.ok(!names(owned.buy).includes(first));
+  }
 });
 
 test("Monk level 300 priorities still give way to later upgrades", () => {
