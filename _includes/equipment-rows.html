@@ -1,0 +1,11 @@
+{% for item in include.items %}
+        {%- assign wiki = item.wiki | default: item.name | replace: ' ', '_' -%}
+        {%- assign sprite = wiki | append: '.gif' %}
+        <tr>
+            <td>{{ item.level }}</td>
+            <td><img src="images/equipment/{{ item.image | default: sprite | escape }}" height="32" width="32" alt=""></td>
+            <td><a href="https://tibia.fandom.com/wiki/{{ wiki | escape }}" target="_blank" rel="noopener">{{ item.name | escape }}</a>{% if item.element %} ({{ item.element }}){% endif %}</td>
+            <td>{{ item.type }}</td>
+            <td>{{ item.protection }}</td>
+        </tr>
+{%- endfor -%}

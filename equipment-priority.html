@@ -1,0 +1,58 @@
+---
+layout: default
+title: "Equipment Priority | TibiaPal.com"
+description: "Plan your next Tibia equipment purchases by vocation, level and Knight weapon skill. Check off the gear you own and compare alternatives for different hunts."
+main_css_version: '20261217-1'
+scripts: <script defer src="/scripts/equipment-priority.js?v=20261217-3"></script>
+---
+
+<div class="calculator-page equipment-priority">
+    <header class="calc-header">
+        <h1>Equipment Priority</h1>
+        <p>Choose your vocation and level to see what to buy first. Tick the gear you own to hide it.</p>
+    </header>
+
+    <div class="calc-tabs ep-vocations" role="group" aria-label="Vocation">
+        {%- for vocation in site.data.equipment -%}
+        {% assign key = vocation[0] %}
+        <button type="button" value="{{ key }}" aria-pressed="false">
+            {% include vocation-icon.html vocation=key %}{{ key | capitalize }}
+        </button>
+        {%- endfor %}
+    </div>
+
+    <div class="ep-settings">
+        <label>Level
+            <input id="ep-level" type="number" inputmode="numeric" min="1" step="1" required>
+        </label>
+        <label id="ep-skill-field" hidden>Weapon skill
+            <select id="ep-skill">
+                <option>Sword</option>
+                <option>Club</option>
+                <option>Axe</option>
+            </select>
+        </label>
+        <span id="ep-storage" role="status">Saved on this device</span>
+    </div>
+
+    <section class="calc-panel" aria-label="Equipment list">
+        <div class="calc-tabs ep-views" role="group" aria-label="Show equipment">
+            <button type="button" value="buy">Buy next <span></span></button>
+            <button type="button" value="alternatives">Alternatives <span></span></button>
+            <button type="button" value="owned">Owned <span></span></button>
+        </div>
+        <p id="ep-summary" role="status"></p>
+        <ol id="ep-items"></ol>
+        <noscript>Enable JavaScript to build your shopping list.</noscript>
+    </section>
+
+    <details class="calc-help">
+        <summary>How are purchases ranked?</summary>
+        <p>These are general hunting recommendations from the <a id="ep-reference" href="/equipment">Vocation Equipment Reference</a>. Higher-level gear usually comes first. Some lower-level items rank higher for their versatility, proficiency perks or cost. Check prices on your world before buying.</p>
+        <p>Buy next usually shows one pick per slot. You can also collect amulets for different protections and weapons for different damage types. Sword Knights have separate earth options for hunting with and without a shield. Alternatives include cheaper options and gear for specific hunts.</p>
+        <p>Checking an item moves it to Owned. Uncheck it there to bring it back. Each vocation has its own checklist. Changing your level or weapon skill only filters what you see.</p>
+    </details>
+</div>
+
+<script type="application/json" id="ep-catalog">{{ site.data.equipment | jsonify }}</script>
+<script type="application/json" id="ep-priority">{{ site.data.equipment_priority | jsonify }}</script>
