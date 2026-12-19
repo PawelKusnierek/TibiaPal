@@ -3,7 +3,7 @@
 
   function priorityItems(items, rules) {
     return items.filter(item => (item.level >= (rules.minItemLevel ?? 0) || rules.includeBelowMin?.includes(item.name)) &&
-      !item.name.startsWith("Amber ") && !item.name.includes("Orange Plasma"))
+      !item.name.startsWith("Amber "))
       .map(item => {
         const sprite = rules.rending?.[item.name];
         return sprite ? { ...item, name: "Rending " + item.name, sprite } : item;
@@ -212,6 +212,7 @@
     link.rel = "noopener";
     const details = [item.level ? "Level " + item.level : "Any level", item.type];
     if (item.skillBonus) details.push(item.skill + " Fighting +" + item.skillBonus);
+    if (item.bonus) details.push(item.bonus);
     if (item.attack !== undefined) details.push("Attack " + item.attack +
       (item.elementalAttack ? " + " + item.elementalAttack + " " + item.element : ""));
     if (item.defense !== undefined) details.push("Defense " + item.defense);

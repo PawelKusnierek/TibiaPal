@@ -1,5 +1,6 @@
 {
   "paladin": {
+    "alternativesOnly": ["Ring of Blue Plasma", "Collar of Blue Plasma"],
     "order": {
       "1100": [
         "Zaoan Helmet",
@@ -142,7 +143,8 @@
       "Axe": 179
     },
     "alternativesOnly": [
-      "Berserker", "Twiceslicer", "Jungle Flail", "Throwing Axe", "Shield of Corruption"
+      "Berserker", "Twiceslicer", "Jungle Flail", "Throwing Axe", "Shield of Corruption",
+      "Sword Ring", "Axe Ring", "Club Ring", "Ring of Red Plasma", "Collar of Red Plasma"
     ],
     "order": {
       "1100": [
@@ -280,6 +282,7 @@
     }
   },
   "druid": {
+    "alternativesOnly": ["Ring of Green Plasma", "Collar of Green Plasma"],
     "preferPhysical": true,
     "order": {
       "1100": [
@@ -336,6 +339,7 @@
     }
   },
   "sorcerer": {
+    "alternativesOnly": ["Ring of Green Plasma", "Collar of Green Plasma"],
     "preferPhysical": true,
     "order": {
       "1100": [
@@ -392,6 +396,7 @@
     }
   },
   "monk": {
+    "alternativesOnly": ["Ring of Orange Plasma", "Collar of Orange Plasma"],
     "order": {
       "1100": [
         "Moonsilver Katar",

@@ -37,7 +37,7 @@ The first eligible item of each type goes into Buy next. Knight and Monk weapons
 
 Each top pick's Alternatives button shows the remaining eligible items for its slot in priority order. Multiple top picks share the same alternatives. For example, both Alicorn Headguard and Moonsilver Trail Hood list Falcon Coif and Lion Spangenhelm first. Move those two names within `order` to change their relative order in both popups. Marking a top pick as owned keeps its slot covered and its popup available from Owned. Checking an alternative leaves the recommended purchase in place.
 
-The tool omits Amber weapons and Orange Plasma gear. The Monk `minItemLevel` excludes gear below level 100 except for names in `includeBelowMin`. The `rending` map pairs base Inferniarch names with Rending sprites from the proficiency planner. Use the full Rending name in the ranking and skip list.
+Plasma rings and collars appear only as alternatives. Knights also see the skill ring matching their selected weapon. The tool omits Amber weapons. The Monk `minItemLevel` excludes gear below level 100 except for names in `includeBelowMin`. The `rending` map pairs base Inferniarch names with Rending sprites from the proficiency planner. Use the full Rending name in the ranking and skip list.
 
 Add new equipment to [`_data/equipment.json`](_data/equipment.json), which also generates the reference tables. Copy a similar row and keep it in level order. The name is also the saved checklist key. The wiki slug defaults to the name with underscores and the image defaults to the slug plus `.gif`. Use `wiki` and `image` for exceptions.
 

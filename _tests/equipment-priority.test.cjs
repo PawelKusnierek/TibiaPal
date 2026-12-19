@@ -47,11 +47,14 @@ test("each eligible item is a top pick or reachable from one, regardless of owne
     for (const skill of vocation === "knight" ? ["Sword", "Axe", "Club"] : ["Sword"]) {
       for (const level of levels) {
         const { buy, alternatives, alternativesFor } = list(vocation, level, skill);
-        const expected = items.filter(item => item.level <= level &&
+        const available = items.filter(item => item.level <= level &&
           !priorities[vocation].skip.includes(item.name) &&
           level < (priorities[vocation].skipFrom?.[item.name] ?? Infinity) &&
-          (item.name !== "Shield of Corruption" || (skill === "Sword" && level >= 130)) &&
+          (!item.skill || item.skill === skill) &&
           (vocation !== "knight" || !item.element || item.type.startsWith(skill)));
+        const expected = available.filter(item => available.some(other =>
+          other.type === item.type && other.element === item.element &&
+          !priorities[vocation].alternativesOnly.includes(other.name)));
         const allOwned = list(vocation, level, skill, names(items));
         assert.deepEqual(allOwned.buy, []);
         assert.deepEqual(names(allOwned.owned).sort(), names(expected).sort());
@@ -121,9 +124,37 @@ test("first purchases reflect weapon choice and vocation", () => {
   assert.equal(list("monk", 400).buy[0].name, "Soulkamas");
 });
 
+test("plasma accessories and the selected Knight skill ring stay in their matching popups", () => {
+  for (const [vocation, color, ring, firstAmulet] of [
+    ["knight", "Red", "Spiritthorn Ring", 200],
+    ["paladin", "Blue", "Alicorn Ring", 180],
+    ["monk", "Orange", "Ethereal Ring", 220],
+    ["druid", "Green", "Arboreal Ring", 220],
+    ["sorcerer", "Green", "Arcanomancer Sigil", 220]
+  ]) {
+    const collar = "Collar of " + color + " Plasma";
+    for (const skill of vocation === "knight" ? ["Sword", "Axe", "Club"] : ["Sword"]) {
+      const rings = ["Ring of " + color + " Plasma"];
+      if (vocation === "knight") rings.push(skill + " Ring");
+      for (const level of [150, firstAmulet - 1, firstAmulet, 270, 399, 400, 1000]) {
+        const { buy, alternativesFor } = list(vocation, level, skill);
+        const amulets = buy.filter(i => i.type === "Amulet");
+        assert.equal(amulets.length > 0, level >= firstAmulet);
+        for (const item of amulets) assert.deepEqual(names(alternativesFor(item)), [collar], item.name);
+        const picks = buy.filter(i => i.type === "Ring");
+        assert.deepEqual(names(picks), level >= 400 ? [ring] : []);
+        if (picks.length) assert.deepEqual(names(alternativesFor(picks[0])).sort(), [...rings].sort());
+        const checked = list(vocation, level, skill, [collar, ...rings]);
+        assert.deepEqual(checked.buy, buy);
+        assert.equal(checked.owned.length, Number(level >= firstAmulet) + (level >= 400 ? rings.length : 0));
+      }
+    }
+  }
+});
+
 test("complementary amulets can be checked independently", () => {
   for (const [vocation, items] of Object.entries(catalog)) {
-    const amulets = items.filter(item => item.type === "Amulet" && item.protection !== "None");
+    const amulets = items.filter(item => item.type === "Amulet" && !priorities[vocation].alternativesOnly.includes(item.name));
     for (const level of [270, 300, 400, 600, 1000]) {
       const { buy } = list(vocation, level);
       for (const item of amulets) {
@@ -285,8 +316,8 @@ test("paired helmets retire at 400 while Gnome Armor remains useful with Soulshe
   assert.ok(names(list("paladin", 500, "Sword", ["Soulshell"]).buy).includes("Gnome Armor"));
 });
 
-test("the shopping catalog excludes Amber, Orange Plasma and unselected low-level Monk gear", () => {
-  assert.ok(!Object.values(catalog).flat().some(item => /^(Amber )|Orange Plasma/.test(item.name)));
+test("the shopping catalog excludes Amber and unselected low-level Monk gear", () => {
+  assert.ok(!Object.values(catalog).flat().some(item => item.name.startsWith("Amber ")));
   assert.deepEqual(names(list("monk", 1).buy), ["Dwarven Armor", "Dwarven Legs"]);
   assert.ok(!names(catalog.monk).includes("Pair of Monk Fists"));
   assert.ok(!names([...list("monk", 100).buy, ...list("monk", 100).alternatives]).includes("Merudri Scale Mail"));
