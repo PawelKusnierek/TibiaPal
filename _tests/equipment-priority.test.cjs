@@ -19,7 +19,7 @@ test("each manual adjustment uses an exact, unambiguous reference name", () => {
     const { order, skip, alsoBuy } = priorities[vocation];
     for (const name of [...alsoBuy, ...Object.keys(priorities[vocation].alsoBuyUntil ?? {}),
       ...Object.keys(priorities[vocation].rankUntil ?? {}), ...Object.keys(priorities[vocation].rankFrom ?? {}),
-      ...Object.keys(priorities[vocation].alternativeFrom ?? {}), ...Object.keys(priorities[vocation].skipFrom ?? {})]) {
+      ...Object.keys(priorities[vocation].skipFrom ?? {})]) {
       assert.ok(Object.values(order).flat().includes(name), name);
     }
     const ranked = [...Object.values(order).flat(), ...skip];
@@ -37,27 +37,57 @@ test("each manual adjustment uses an exact, unambiguous reference name", () => {
         assert.ok(Number.isInteger(item.attack) && item.attack > 0, name);
       }
     }
-    for (const name of priorities[vocation].earlyWeaponAlternatives ?? []) assert.ok(known.has(name), name);
+    for (const name of priorities[vocation].alternativesOnly ?? []) assert.ok(known.has(name), name);
   }
 });
 
-test("every level boundary respects requirements and Knight skill across all three views", () => {
+test("each eligible item is a top pick or reachable from one, regardless of ownership", () => {
   for (const [vocation, items] of Object.entries(catalog)) {
-    const levels = new Set(items.flatMap(item => [item.level, item.level - 1]));
+    const levels = new Set(items.flatMap(item => [item.level - 1, item.level, item.level + 1]));
     for (const skill of vocation === "knight" ? ["Sword", "Axe", "Club"] : ["Sword"]) {
       for (const level of levels) {
-        const { buy, alternatives, owned } = list(vocation, level, skill, names(items.slice(0, 3)));
+        const { buy, alternatives, alternativesFor } = list(vocation, level, skill);
         const expected = items.filter(item => item.level <= level &&
           !priorities[vocation].skip.includes(item.name) &&
           level < (priorities[vocation].skipFrom?.[item.name] ?? Infinity) &&
+          (item.name !== "Shield of Corruption" || (skill === "Sword" && level >= 130)) &&
           (vocation !== "knight" || !item.element || item.type.startsWith(skill)));
-        assert.deepEqual(names([...buy, ...alternatives, ...owned]).sort(), names(expected).sort());
+        const allOwned = list(vocation, level, skill, names(items));
+        assert.deepEqual(allOwned.buy, []);
+        assert.deepEqual(names(allOwned.owned).sort(), names(expected).sort());
+        assert.deepEqual(names([...buy, ...alternatives]).sort(), names(expected).sort());
+        assert.deepEqual(new Set(buy.flatMap(alternativesFor)), new Set(alternatives));
+        for (const pick of buy) {
+          const choices = alternatives.filter(i => i.type === pick.type && i.element === pick.element);
+          assert.deepEqual(alternativesFor(pick), choices);
+          assert.deepEqual(allOwned.alternativesFor(pick), choices);
+          if (["sorcerer", "druid"].includes(vocation) && choices.some(i => i.protection.includes("Physical"))) {
+            assert.ok(pick.protection.includes("Physical"), pick.name);
+          }
+        }
+        const elements = items => items.filter(i => i.element).map(i => i.element);
+        assert.deepEqual(elements(buy).sort(), [...new Set(elements(expected))].sort(),
+          `${vocation} ${level} ${skill} needs one weapon per damage type`);
         const primary = buy.filter(item => !priorities[vocation].alsoBuy.includes(item.name)
-          && !(level <= priorities[vocation].alsoBuyUntil?.[item.name])
-          && !(priorities[vocation].earlyWeapons?.[skill] ?? []).includes(item.name));
+          && !(level <= priorities[vocation].alsoBuyUntil?.[item.name]));
         assert.equal(new Set(primary.map(item => item.element || item.type)).size, primary.length);
       }
     }
+  }
+});
+
+test("mage defaults favor physical protection and offer all eligible legs for the hunt", () => {
+  const { buy, alternativesFor } = list("sorcerer", 400, "Sword", ["Dwarven Legs"]);
+  const legs = buy.find(item => item.type === "Legs");
+  assert.equal(legs.name, "Dawnfire Pantaloons");
+  assert.deepEqual(names(alternativesFor(legs)).sort(),
+    ["Dwarven Legs", "Gill Legs", "Gnome Legs", "Soulful Legs", "Soulshanks", "Stoic Iks Faulds"]);
+  assert.ok(names(list("druid", 300).buy).includes("Demonfang Mask"));
+  for (const [vocation, name] of [["druid", "Mutant Bone Kilt"], ["sorcerer", "Dawnfire Pantaloons"]]) {
+    const endgame = list(vocation, 1000);
+    const pick = endgame.buy.find(item => item.type === "Legs");
+    assert.equal(pick.name, name);
+    assert.ok(endgame.alternativesFor(pick).some(item => item.name.startsWith("Corrupted Moonsilver")));
   }
 });
 
@@ -167,10 +197,14 @@ test("Paladin can buy both endgame helmets independently from level 800", () => 
   const beforeUnlock = list("paladin", 799);
   assert.ok(!names([...beforeUnlock.buy, ...beforeUnlock.alternatives]).includes(helmets[1]));
   for (const level of [800, 1000]) {
-    const buy = names(list("paladin", level).buy);
+    const picks = list("paladin", level);
+    const buy = names(picks.buy);
     assert.ok(buy.includes(helmets[0]) && buy.includes(helmets[1]));
     assert.equal(buy.indexOf(helmets[1]), buy.indexOf(helmets[0]) + 1);
     for (const helmet of helmets) {
+      const options = names(picks.alternativesFor(picks.buy.find(item => item.name === helmet)));
+      assert.deepEqual(options.slice(0, 2), ["Falcon Coif", "Lion Spangenhelm"]);
+      assert.ok(!options.some(name => helmets.includes(name)));
       assert.deepEqual(names(list("paladin", level, "Sword", [helmet]).buy), buy.filter(name => name !== helmet));
     }
     assert.deepEqual(names(list("paladin", level, "Sword", helmets).buy), buy.filter(name => !helmets.includes(name)));
@@ -343,7 +377,7 @@ test("Monk purchases follow the requested order", () => {
     if (level >= 500) before(buy, "Sanguine Trousers", "Stag Robe");
     if (level === 600) {
       assert.equal(buy[1], "Sanguine Trousers");
-      assert.ok(names(list("monk", level).alternatives).includes("Soulkamas"));
+      assert.ok(buy.includes("Soulkamas"));
     }
   }
   for (const level of [150, 180, 249, 270, 300, 400, 450, 500, 600, 1000]) {
@@ -472,7 +506,7 @@ test("Knight physical weapons stay on Destruction until the Crypt upgrade", () =
   }
 });
 
-test("Knight starter weapons lead weapon choices at each unlock and retire at the handoff", () => {
+test("Knight starters retire separately for each damage type and ties use the manual order", () => {
   const progressions = {
     Sword: [[1, "Spike Sword"], [15, "Ratana"], [20, "Crimson Sword"], [25, "Cowtana"],
       [30, "Epee"], [35, "Djinn Blade"], [40, "Assassin Dagger"], [45, "Pharaoh Sword"],
@@ -494,18 +528,23 @@ test("Knight starter weapons lead weapon choices at each unlock and retire at th
     const until = priorities.knight.earlyWeaponUntil[skill];
     const last = steps.at(-1)[1];
     assert.equal(list("knight", until, skill).buy.find(item => item.type === skill + " Weapon").name, last);
-    assert.ok(names(list("knight", until + 1, skill).alternatives).includes(last));
+    assert.ok(names(list("knight", 199, skill).buy).includes(last));
+    assert.ok(names(list("knight", 200, skill).alternatives).includes(last));
   }
   assert.ok(names(list("knight", 180, "Axe").buy).includes("Phantasmal Axe"));
   assert.ok(names(list("knight", 200, "Sword").buy).includes("Winterblade"));
   assert.ok(names(list("knight", 220, "Club").buy).includes("Cobra Club"));
+  for (const level of [35, 40, 179]) {
+    assert.ok(names(list("knight", level, "Axe").buy).includes("Fire Axe"));
+  }
   for (const [skill, level, first, second] of [["Sword", 70, "Nightmare Blade", "Havoc Blade"],
-    ["Club", 70, "Jade Hammer", "Heavy Mace"], ["Axe", 35, "Noble Axe", "Fire Axe"],
+    ["Club", 70, "Jade Hammer", "Heavy Mace"],
     ["Axe", 70, "Hive Scythe", "Rift Lance"]]) {
-    assert.deepEqual(names(list("knight", level, skill).buy.filter(item => item.type === skill + " Weapon")).slice(0, 2), [first, second]);
-    const owned = list("knight", level, skill, [second]);
-    assert.ok(names(owned.alternatives).includes(first));
-    assert.ok(!names(owned.buy).includes(first));
+    const picks = list("knight", level, skill, [second]);
+    const weapon = picks.buy.find(item => item.element === "Physical");
+    assert.equal(weapon.name, first);
+    assert.equal(picks.alternativesFor(weapon)[0].name, second);
+    assert.ok(!names(list("knight", level, skill, [first]).buy).includes(second));
   }
 });
 
@@ -523,6 +562,23 @@ test("Knight budget armor leads purchases until its replacement", () => {
     const at230 = list("knight", 230, skill);
     assert.ok(names(at230.buy).includes("Terra Helmet"));
     assert.ok(names(at230.alternatives).includes("Zaoan Helmet"));
+  }
+});
+
+test("Shield of Corruption is only an alternative for Sword Knight shields", () => {
+  const name = "Shield of Corruption";
+  for (const level of [80, 129, 130, 200, 250, 300, 400, 1000]) {
+    const picks = list("knight", level, "Sword");
+    assert.ok(!names(picks.buy).includes(name));
+    const shields = picks.buy.filter(item => item.type === "Shield");
+    assert.equal(shields.length > 0, level >= 130);
+    for (const shield of shields) {
+      assert.ok(names(picks.alternativesFor(shield)).includes(name), shield.name);
+    }
+    for (const skill of ["Club", "Axe"]) {
+      const { buy, alternatives, owned } = list("knight", level, skill, [name]);
+      assert.ok(!names([...buy, ...alternatives, ...owned]).includes(name));
+    }
   }
 });
 
@@ -592,7 +648,7 @@ test("saved choices survive a round trip, including owned alternatives and gear 
   const { owned, buy, alternatives } = list("knight", 400, "Club", restored.owned.knight);
   assert.deepEqual(names(owned), restored.owned.knight);
   assert.ok(!buy.some(item => item.type === "Armor" || item.element === "Energy"));
-  assert.ok(!names(alternatives).includes("Lion Plate"));
+  assert.ok(names(alternatives).includes("Lion Plate"));
   assert.deepEqual(names(list("knight", 300, "Sword", restored.owned.knight).owned), ["Lion Plate"]);
   assert.deepEqual(names(list("knight", 400, "Sword", restored.owned.knight).owned), ["Spiritthorn Armor", "Lion Plate"]);
   assert.ok(names(list("knight", 400, "Club", ["Lion Plate"]).buy).includes("Spiritthorn Armor"));

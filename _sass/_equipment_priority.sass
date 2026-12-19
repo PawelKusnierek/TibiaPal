@@ -46,7 +46,7 @@
     padding: 10px 12px
     color: #b7cde5
 
-#ep-items
+#ep-items, #ep-options, .ep-starters
     list-style: none
     padding: 0
     margin: 0
@@ -94,6 +94,73 @@
     margin-top: 3px
     font-size: 11px
 
+.ep-protection
+    color: #9dd5ba
+
+.ep-compare, #ep-close, #ep-protection
+    padding: 6px 9px
+    min-height: 34px
+    border: 1px solid #315f91
+    border-radius: 4px
+    background: #102b49
+    font: bold 11px/1.4 Verdana, Arial, sans-serif
+    color: #a6d9ff
+    cursor: pointer
+
+.ep-compare:hover, #ep-close:hover, #ep-protection:hover
+    border-color: #64c7ff
+    background: #23588d
+    color: white
+
+body:has(#ep-dialog[open])
+    overflow: hidden
+
+#ep-dialog
+    width: min(560px, 94vw)
+    max-height: 85dvh
+    padding: 0
+    border: 1px solid #315f91
+    background: #071326
+    color: inherit
+    font: inherit
+    text-align: left
+
+#ep-dialog[open]
+    display: flex
+    flex-direction: column
+
+#ep-dialog::backdrop
+    background: rgba(2, 8, 20, 0.8)
+
+.ep-dialog-header
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 6px
+    padding: 8px 12px
+    background: #10243b
+
+#ep-dialog-title
+    margin: 0 auto 0 0
+    font-size: 15px
+
+#ep-pick
+    background: #10243b
+    border-bottom: 2px solid #fbc85f
+
+#ep-options
+    overflow-y: auto
+    overscroll-behavior: contain
+
+#ep-options .ep-row
+    padding-block: 6px
+
+.ep-more summary
+    padding: 12px
+    color: #a6d9ff
+    cursor: pointer
+    border-top: 1px solid #315f91
+
 .ep-check
     display: flex
     align-items: center
@@ -132,6 +199,29 @@
     .ep-row
         gap: 6px
         padding: 10px 6px
+
+    #ep-items .ep-row
+        display: grid
+        grid-template-columns: 32px minmax(0, 1fr) 44px
+
+    #ep-items[data-view=buy] .ep-row
+        grid-template-columns: 16px 32px minmax(0, 1fr) 44px
+
+    .ep-compare
+        grid-column: -3
+        grid-row: 2
+        justify-self: start
+
+    #ep-items .ep-check
+        grid-column: -2
+        grid-row: 1
+
+    .ep-dialog-header
+        padding: 6px
+
+    #ep-protection
+        min-width: 0
+        max-width: 42%
 
     .ep-rank
         min-width: 16px

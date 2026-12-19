@@ -116,6 +116,7 @@
     {"level": 80,"name": "Mythril Axe","type": "Axe Weapon","protection": "None","element": "Physical","attack": 48},
     {"level": 80,"name": "Demonbone","type": "Club Weapon","protection": "None","element": "Physical","attack": 48},
     {"level": 80,"name": "Magic Sword","type": "Sword Weapon","protection": "None","element": "Physical","attack": 48},
+    {"level": 80, "name": "Shield of Corruption", "type": "Shield", "protection": "None", "skill": "Sword", "skillBonus": 3, "image": "Shield_of_Corruption.png"},
     {"level": 82,"name": "Snake God's Sceptre","type": "Club Weapon","protection": "None","element": "Physical","attack": 48},
     {"level": 85,"name": "Impaler","type": "Axe Weapon","protection": "None","element": "Physical","attack": 49},
     {"level": 85,"name": "Thunder Hammer","type": "Club Weapon","protection": "None","element": "Physical","attack": 49},

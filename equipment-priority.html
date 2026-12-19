@@ -2,14 +2,14 @@
 layout: default
 title: "Equipment Priority | TibiaPal.com"
 description: "Plan your next Tibia equipment purchases by vocation, level and Knight weapon skill. Check off the gear you own and compare alternatives for different hunts."
-main_css_version: '20261217-1'
-scripts: <script defer src="/scripts/equipment-priority.js?v=20261219-2"></script>
+main_css_version: '20261219-1'
+scripts: <script defer src="/scripts/equipment-priority.js?v=20261219-4"></script>
 ---
 
 <div class="calculator-page equipment-priority">
     <header class="calc-header">
         <h1>Equipment Priority</h1>
-        <p>Purchase priority list based on number of factors, e.g. price, impact, availability. Do not treat as gospel but as a rough starting point. Feel free to adjust to personal circumstances. Tick the gear you own to hide it.</p>
+        <p>Buy next ranks gear for your level by impact, price and availability. Use Alternatives to compare cheaper options and protections for your hunt. Tick Owned to hide a purchase.</p>
     </header>
 
     <div class="calc-tabs ep-vocations" role="group" aria-label="Vocation">
@@ -37,13 +37,22 @@ scripts: <script defer src="/scripts/equipment-priority.js?v=20261219-2"></scrip
     <section class="calc-panel" aria-label="Equipment list">
         <div class="calc-tabs ep-views" role="group" aria-label="Show equipment">
             <button type="button" value="buy">Buy next <span></span></button>
-            <button type="button" value="alternatives">Alternatives <span></span></button>
             <button type="button" value="owned">Owned <span></span></button>
         </div>
         <p id="ep-summary" role="status"></p>
         <ol id="ep-items"></ol>
         <noscript>Enable JavaScript to build your shopping list.</noscript>
     </section>
+
+    <dialog id="ep-dialog" aria-labelledby="ep-dialog-title" aria-describedby="ep-pick">
+        <div class="ep-dialog-header">
+            <h2 id="ep-dialog-title">Alternatives</h2>
+            <select id="ep-protection" aria-label="Filter by protection" hidden></select>
+            <button type="button" id="ep-close" autofocus>Close</button>
+        </div>
+        <div id="ep-pick" class="ep-row"></div>
+        <ul id="ep-options"></ul>
+    </dialog>
 
 </div>
 

@@ -10,6 +10,8 @@
       });
   }
 
+  const slot = item => item.element ? item.type + ":" + item.element : item.type;
+
   function plan(items, rules, level, skill, owned) {
     const earlyRanks = new Map((rules.earlyWeapons?.[skill] ?? []).map((name, index) => [name, index]));
     const earlyActive = level <= (rules.earlyWeaponUntil?.[skill] ?? -1);
@@ -26,6 +28,7 @@
     const eligible = items.filter(item =>
       item.level <= level && !rules.skip.includes(item.name) &&
       level < (rules.skipFrom?.[item.name] ?? Infinity) &&
+      (!item.skill || item.skill === skill) &&
       (!item.type.endsWith(" Weapon") || item.type === skill + " Weapon")
     );
     eligible.sort((a, b) => {
@@ -43,45 +46,30 @@
         || b.level - a.level;
     });
 
-    const lists = { buy: [], alternatives: [], owned: [] };
+    // Choose recommendations before applying ownership. A shared slot can have
+    // several top picks, but none of them should be another pick's alternative.
+    const physicalSlots = new Set(rules.preferPhysical
+      ? eligible.filter(item => item.protection.includes("Physical")).map(slot) : []);
     const covered = new Set();
-    const earlyLevel = earlyActive ? eligible.find(item => earlyRanks.has(item.name))?.level : undefined;
-    const ownsEarlyChoice = earlyLevel !== undefined && eligible.some(item =>
-      earlyRanks.has(item.name) && item.level === earlyLevel && owned.includes(item.name));
+    const best = new Set();
+    const alternatives = [];
     for (const item of eligible) {
-      if (earlyRanks.has(item.name)) {
-        const primary = earlyActive && item.level === earlyLevel;
-        if (owned.includes(item.name)) {
-          lists.owned.push(item);
-          if (primary) lists.buy.push(item);
-        }
-        else if (primary && !ownsEarlyChoice) lists.buy.push(item);
-        else lists.alternatives.push(item);
-        if (primary) covered.add(item.element || item.type);
-        continue;
-      }
-      if (rules.earlyWeaponAlternatives?.includes(item.name)) {
-        if (owned.includes(item.name)) lists.owned.push(item);
-        else lists.alternatives.push(item);
-        continue;
-      }
-      // Claim the slot even when owned, so checking an upgrade never promotes a downgrade.
-      const slot = item.element || item.type;
-      if (level >= (rules.alternativeFrom?.[item.name] ?? Infinity)) {
-        if (owned.includes(item.name)) lists.owned.push(item);
-        else lists.alternatives.push(item);
-        covered.add(slot);
-        continue;
-      }
+      const key = slot(item);
       const extra = rules.alsoBuy?.includes(item.name) || level <= (rules.alsoBuyUntil?.[item.name] ?? -1);
-      if (owned.includes(item.name)) {
-        lists.owned.push(item);
-        if (!covered.has(slot) || extra) lists.buy.push(item);
-      }
-      else if (covered.has(slot) && !extra) lists.alternatives.push(item);
-      else lists.buy.push(item);
-      covered.add(slot);
+      const preferred = !rules.alternativesOnly?.includes(item.name) &&
+        (!physicalSlots.has(key) || item.protection.includes("Physical"));
+      if (extra || (preferred && !covered.has(key))) {
+        best.add(item);
+        covered.add(key);
+      } else alternatives.push(item);
     }
+    // An alternative can unlock before the first recommendation for its slot.
+    const lists = {
+      buy: [...best],
+      owned: eligible.filter(item => owned.includes(item.name) && covered.has(slot(item))),
+      alternatives: alternatives.filter(item => covered.has(slot(item))),
+      alternativesFor: item => best.has(item) ? alternatives.filter(other => slot(other) === slot(item)) : []
+    };
     // Reorder purchases without changing which item wins its slot.
     for (const rule of rules.buyBefore ?? []) {
       if (level < rule.from || level > rule.until) continue;
@@ -171,6 +159,9 @@
   const level = byId("level");
   const skill = byId("skill");
   const items = byId("items");
+  const dialog = byId("dialog");
+  const options = byId("options");
+  const protection = byId("protection");
   const vocations = document.querySelectorAll(".ep-vocations button");
   const views = document.querySelectorAll(".ep-views button");
   let saved;
@@ -207,8 +198,7 @@
     return node;
   }
 
-  function row(item, index) {
-    const li = element("li", "ep-row");
+  function showItem(container, item) {
     const wiki = item.wiki || item.name.replaceAll(" ", "_");
     const sprite = element("img", "ep-icon");
     sprite.src = item.sprite || "/images/equipment/" + (item.image || wiki + ".gif");
@@ -220,33 +210,101 @@
     link.href = "https://tibia.fandom.com/wiki/" + wiki;
     link.target = "_blank";
     link.rel = "noopener";
-    const details = ["Level " + item.level, item.type];
+    const details = [item.level ? "Level " + item.level : "Any level", item.type];
+    if (item.skillBonus) details.push(item.skill + " Fighting +" + item.skillBonus);
     if (item.attack !== undefined) details.push("Attack " + item.attack +
       (item.elementalAttack ? " + " + item.elementalAttack + " " + item.element : ""));
     if (item.defense !== undefined) details.push("Defense " + item.defense);
     if (item.imbuements !== undefined) details.push(item.imbuements + " imbuement slot" + (item.imbuements === 1 ? "" : "s"));
     if (item.hands === 2) details.push("Two-handed");
     if (item.element) details.push(item.element + " damage");
-    if (item.protection !== "None") details.push("Protection · " + item.protection);
-    info.append(link, element("div", "ep-meta", details.join(" · ")));
+    const meta = element("div", "ep-meta", details.join(" · "));
+    if (item.protection !== "None") {
+      meta.append(" · ", element("span", "ep-protection", item.protection + " protection"));
+    }
+    info.append(link, meta);
+    container.append(sprite, info);
+  }
+
+  function ownership(item, onChange) {
     const label = element("label", "ep-check");
     const check = document.createElement("input");
     check.type = "checkbox";
-    check.checked = view === "owned";
+    check.checked = state.owned[state.vocation].includes(item.name);
     check.setAttribute("aria-label", "Own " + item.name);
     check.addEventListener("change", () => {
       const owned = state.owned[state.vocation];
       if (check.checked) owned.push(item.name);
       else state.owned[state.vocation] = owned.filter(name => name !== item.name);
       save();
+      onChange();
+    });
+    label.append(check, element("span", "", "Owned"));
+    return label;
+  }
+
+  function openAlternatives(item, choices) {
+    let changed = false;
+    const pick = byId("pick");
+    pick.replaceChildren();
+    showItem(pick, item);
+    options.replaceChildren();
+    const starters = element("ul", "ep-starters");
+    const protections = new Set();
+    for (const choice of choices) {
+      const li = element("li", "ep-row");
+      showItem(li, choice);
+      li.append(ownership(choice, () => { changed = true; }));
+      if (choice.protection !== "None") {
+        li.dataset.protection = choice.protection;
+        for (const type of choice.protection.split(", ")) protections.add(type);
+      }
+      const starter = item.type.endsWith(" Weapon") && item.element === "Physical" &&
+        item.level >= 200 && choice.level < 200;
+      (starter ? starters : options).append(li);
+    }
+    if (starters.children.length) {
+      const more = element("details", "ep-more");
+      more.append(element("summary", "", "Starter weapons (" + starters.children.length + ")"), starters);
+      const li = element("li", "");
+      li.append(more);
+      options.append(li);
+    }
+    protection.hidden = !!item.element || choices.length < 5 || protections.size < 2;
+    if (!protection.hidden) {
+      const filters = [...protections].sort().map(type => new Option(type, type));
+      protection.replaceChildren(new Option("All protections", ""), ...filters);
+    }
+    // Keep the list and scroll position stable while checking several alternatives.
+    dialog.onclose = () => {
+      if (!changed) return;
+      render();
+      const trigger = Array.from(items.querySelectorAll(".ep-compare")).find(button => button.value === item.name);
+      trigger?.focus({ preventScroll: true });
+    };
+    dialog.showModal();
+    options.scrollTop = 0;
+  }
+
+  function row(item, index, choices) {
+    const li = element("li", "ep-row");
+    if (view === "buy") li.append(element("span", "ep-rank", String(index + 1)));
+    showItem(li, item);
+    if (choices.length) {
+      const button = element("button", "ep-compare", "Alternatives (" + choices.length + ")");
+      button.type = "button";
+      button.value = item.name;
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-label", "Alternatives for " + item.name + " (" + choices.length + ")");
+      button.addEventListener("click", () => openAlternatives(item, choices));
+      li.append(button);
+    }
+    li.append(ownership(item, () => {
       render();
       const next = items.children[Math.min(index, items.children.length - 1)];
       const target = next ? next.querySelector("input") : document.querySelector(".ep-views .active");
       target.focus({ preventScroll: true });
-    });
-    label.append(check, element("span", "", "Owned"));
-    if (view === "buy") li.append(element("span", "ep-rank", String(index + 1)));
-    li.append(sprite, info, label);
+    }));
     return li;
   }
 
@@ -269,15 +327,23 @@
       summary = "Recommendations for this vocation start at level " + first + ".";
     } else if (view === "owned") {
       if (!lists.owned.length) summary = "You haven’t marked any of this gear as owned yet.";
-    } else if (view === "alternatives") {
-      if (!lists.alternatives.length) summary = "No other options at this level.";
     } else if (!lists.buy.length) summary = "You own every recommended item at this level.";
     byId("summary").textContent = summary;
     byId("summary").hidden = !summary;
     items.dataset.view = view;
-    items.replaceChildren(...lists[view].map(row));
+    items.replaceChildren(...lists[view].map((item, index) => row(item, index, lists.alternativesFor(item))));
   }
 
+  protection.addEventListener("change", () => {
+    for (const row of options.children) {
+      row.hidden = !!protection.value && !row.dataset.protection?.includes(protection.value);
+    }
+    options.scrollTop = 0;
+  });
+  byId("close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
   for (const button of vocations) {
     button.addEventListener("click", () => {
       state.vocation = button.value;

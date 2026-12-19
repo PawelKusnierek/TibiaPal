@@ -101,6 +101,7 @@
       "Ring"
     ],
     "skip": [
+      "Earthsoul Tabard", "Firesoul Tabard", "Frostsoul Tabard", "Thundersoul Tabard",
       "Living Vine Bow",
       "Umbral Master Bow",
       "Bow of Cataclysm",
@@ -138,8 +139,8 @@
       "Club": 199,
       "Axe": 179
     },
-    "earlyWeaponAlternatives": [
-      "Berserker", "Twiceslicer", "Jungle Flail", "Throwing Axe"
+    "alternativesOnly": [
+      "Berserker", "Twiceslicer", "Jungle Flail", "Throwing Axe", "Shield of Corruption"
     ],
     "order": {
       "1100": [
@@ -264,6 +265,9 @@
       "Legs"
     ],
     "skip": [
+      "Earthheart Cuirass", "Fireheart Cuirass", "Frostheart Cuirass", "Thunderheart Cuirass",
+      "Earthheart Hauberk", "Fireheart Hauberk", "Frostheart Hauberk", "Thunderheart Hauberk",
+      "Earthheart Platemail", "Fireheart Platemail", "Frostheart Platemail", "Thunderheart Platemail",
       "Eldritch Greataxe", "Inferniarch Battleaxe", "Inferniarch Greataxe"
     ],
     "rending": {
@@ -274,6 +278,7 @@
     }
   },
   "druid": {
+    "preferPhysical": true,
     "order": {
       "1100": [
         "Moonsilver Sceptre",
@@ -329,6 +334,7 @@
     }
   },
   "sorcerer": {
+    "preferPhysical": true,
     "order": {
       "1100": [
         "Moonsilver Channeler",
@@ -454,7 +460,6 @@
     },
     "rankFrom": {"Rat Claws": 150},
     "skipFrom": {"Coned Hat of Enlightenment": 180},
-    "alternativeFrom": {"Soulkamas": 600},
     "alsoBuy": [
       "Merudri Brooch"
     ],
@@ -466,7 +471,10 @@
       {"from": 400, "until": 449, "groups": [["Weapon"], ["Merudri Brooch"], ["Ethereal Coned Hat"], ["Armor"], ["Mutant Hide Trousers"], ["Ethereal Ring"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]},
       {"from": 450, "groups": [["Sanguine Claws"], ["Sanguine Trousers"], ["Crypt Strike"], ["Weapon"], ["Merudri Brooch"], ["Ethereal Coned Hat"], ["Armor"], ["Mutant Hide Trousers"], ["Ethereal Ring"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]}
     ],
-    "skip": ["Merudri Scale Mail", "Jade Conical Hat"],
+    "skip": [
+      "Energy Robe", "Ice Robe", "Leaf Robe", "Magma Robe",
+      "Merudri Scale Mail", "Jade Conical Hat"
+    ],
     "rending": {
       "Inferniarch Claws": "/images/proficiency/weapons/63.png"
     }

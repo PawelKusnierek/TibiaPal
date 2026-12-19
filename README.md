@@ -21,18 +21,21 @@ Edit [`_data/equipment_priority.json`](_data/equipment_priority.json) under the 
 - **Move a purchase** by moving its exact name within `order`. Higher numbered groups come first. Inside each group the first name wins. An item without an override uses its required level and follows any explicitly ranked items in that group.
 - **Promote a lower-level item** by moving it to a higher group. The `"1100"` group holds the first purchases across levels. For example, Alicorn Headguard still unlocks at 400. To put Sanguine Greaves second at 500, move it above Soulbleeder in `"1100"`. Keep each name in just one group.
 - **Recommend complementary items** by including their names in `alsoBuy` as well as `order`. This lets Pendulet stay on the shopping list alongside Sleep Shawl and Flamingo Amulet of Precision. Checking one leaves the others available.
-- **Limit a second purchase by level** with `alsoBuyUntil`. A value of 399 keeps the extra helmet on Buy next through level 399. At 400 it moves to Alternatives unless already owned.
+- **Limit a second purchase by level** with `alsoBuyUntil`. A value of 399 keeps the extra helmet on Buy next through level 399. At 400 it appears in the new helmet's alternatives.
 - **Limit a ranking by level** with `rankUntil`. After the specified level, the item uses its required level as its rank again. This lets inexpensive early purchases come first without blocking later upgrades.
 - **Move purchases to the top at a level** with `rankFrom`. The named items keep their relative order from `order` and come first from that level onward.
-- **Move an item to Alternatives at a level** with `alternativeFrom`. The item still occupies its slot so a weaker item does not become a recommendation.
+- **Prefer physical protection** with `preferPhysical`. Druids and Sorcerers use the highest-ranked item with physical protection in each slot. When none is available, the usual ranking applies.
 - **Hide an item from a level onward** with `skipFrom`.
 - **Move purchases around another item** with `buyBefore` or `buyAfter` for a level range. These change the displayed order without changing slot selection.
 - **Group purchases by level** with `buyGroups`. Groups accept item names, types, `Weapon`, `Elemental Weapon` and `Rending Weapon`. `last` places named items at the end in the given order.
-- **Set Knight starter weapons** with `earlyWeapons` by skill. The highest eligible level comes first. Tied choices follow list order and move to Alternatives once one is owned. `earlyWeaponUntil` sets the handoff to the normal rankings. Use `earlyWeaponAlternatives` for other starter options.
+- **Set Knight starter weapons** with `earlyWeapons` by skill. The highest eligible level comes first for each damage type. List order breaks ties. `earlyWeaponUntil` sets the handoff to the normal rankings.
+- **Keep an item in popups only** with `alternativesOnly`. It appears once a recommendation for its slot unlocks. For example, Shield of Corruption has `"skill": "Sword"` in the equipment catalog, so it appears only under Sword Knight shields.
 - **Delay the Flamingo amulet** with `flamingoAfter`. Use `"physical"` to prioritize gear with physical protection or list the equipment types that should come first.
 - **Remove a purchase** by moving its name from `order` to `skip`. Remove any matching entry in `alsoBuy` or `alsoBuyUntil`. This hides it from the tool and leaves it in the reference.
 
-The first eligible item of each type goes into Buy next. Knight and Monk weapons compete within each damage type. Other eligible choices go into Alternatives. Checking a top pick keeps its slot covered. Knight weapons for all three skills share one order and the skill filter selects the relevant ones.
+The first eligible item of each type goes into Buy next. Knight and Monk weapons compete within each damage type. Knight weapons for all three skills share one order and the skill filter selects the relevant ones.
+
+Each top pick's Alternatives button shows the remaining eligible items for its slot in priority order. Multiple top picks share the same alternatives. For example, both Alicorn Headguard and Moonsilver Trail Hood list Falcon Coif and Lion Spangenhelm first. Move those two names within `order` to change their relative order in both popups. Marking a top pick as owned keeps its slot covered and its popup available from Owned. Checking an alternative leaves the recommended purchase in place.
 
 The tool omits Amber weapons and Orange Plasma gear. The Monk `minItemLevel` excludes gear below level 100 except for names in `includeBelowMin`. The `rending` map pairs base Inferniarch names with Rending sprites from the proficiency planner. Use the full Rending name in the ranking and skip list.
 
