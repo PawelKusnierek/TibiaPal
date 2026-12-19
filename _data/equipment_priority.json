@@ -290,7 +290,7 @@
         "Sanguine Rod",
         "Soulhexer",
         "Cobra Rod",
-        "Rod of Destruction",
+        "Dream Blossom Staff",
         "Flamingo Amulet of Nature",
         "Theurgic Amulet"
       ],
@@ -326,11 +326,22 @@
         "Gill Legs",
         "Verdant Ratbook",
         "Gill Coat",
+        "Pair of Dreamwalkers",
         "Nightmare Boots"
+      ],
+      "80": [
+        "Wooden Spellbook"
+      ],
+      "0": [
+        "Spike Sword",
+        "Demon Shield"
       ]
     },
     "alsoBuy": [
       "Theurgic Amulet"
+    ],
+    "buyAfter": [
+      {"from": 400, "target": "Arboreal Ring", "items": ["Flamingo Amulet of Nature"]}
     ],
     "flamingoAfter": "physical",
     "skip": [],
@@ -347,7 +358,7 @@
         "Sanguine Coil",
         "Soultainter",
         "Lion Wand",
-        "Wand of Destruction",
+        "Dream Blossom Staff",
         "Flamingo Amulet of Destruction",
         "Theurgic Amulet"
       ],
@@ -383,11 +394,22 @@
         "Gill Legs",
         "Arcane Ratbook",
         "Gill Coat",
+        "Pair of Dreamwalkers",
         "Nightmare Boots"
+      ],
+      "80": [
+        "Wooden Spellbook"
+      ],
+      "0": [
+        "Spike Sword",
+        "Demon Shield"
       ]
     },
     "alsoBuy": [
       "Theurgic Amulet"
+    ],
+    "buyAfter": [
+      {"from": 400, "target": "Arcanomancer Sigil", "items": ["Flamingo Amulet of Destruction"]}
     ],
     "flamingoAfter": "physical",
     "skip": [],

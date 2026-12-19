@@ -10,7 +10,7 @@
       });
   }
 
-  const slot = item => item.element ? item.type + ":" + item.element : item.type;
+  const slot = item => item.slot ?? (item.element ? item.type + ":" + item.element : item.type);
 
   function plan(items, rules, level, skill, owned) {
     const earlyRanks = new Map((rules.earlyWeapons?.[skill] ?? []).map((name, index) => [name, index]));

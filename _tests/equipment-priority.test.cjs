@@ -10,6 +10,7 @@ function list(vocation, level, skill = "Sword", owned = []) {
   return plan(catalog[vocation], priorities[vocation], level, skill, owned);
 }
 const names = items => items.map(item => item.name);
+const slot = item => item.slot ?? (item.element ? item.type + ":" + item.element : item.type);
 
 test("each manual adjustment uses an exact, unambiguous reference name", () => {
   assert.deepEqual(Object.keys(priorities).sort(), Object.keys(catalog).sort());
@@ -53,7 +54,7 @@ test("each eligible item is a top pick or reachable from one, regardless of owne
           (!item.skill || item.skill === skill) &&
           (vocation !== "knight" || !item.element || item.type.startsWith(skill)));
         const expected = available.filter(item => available.some(other =>
-          other.type === item.type && other.element === item.element &&
+          slot(other) === slot(item) &&
           !priorities[vocation].alternativesOnly.includes(other.name)));
         const allOwned = list(vocation, level, skill, names(items));
         assert.deepEqual(allOwned.buy, []);
@@ -61,7 +62,7 @@ test("each eligible item is a top pick or reachable from one, regardless of owne
         assert.deepEqual(names([...buy, ...alternatives]).sort(), names(expected).sort());
         assert.deepEqual(new Set(buy.flatMap(alternativesFor)), new Set(alternatives));
         for (const pick of buy) {
-          const choices = alternatives.filter(i => i.type === pick.type && i.element === pick.element);
+          const choices = alternatives.filter(i => slot(i) === slot(pick));
           assert.deepEqual(alternativesFor(pick), choices);
           assert.deepEqual(allOwned.alternativesFor(pick), choices);
           if (["sorcerer", "druid"].includes(vocation) && choices.some(i => i.protection.includes("Physical"))) {
@@ -91,6 +92,56 @@ test("mage defaults favor physical protection and offer all eligible legs for th
     const pick = endgame.buy.find(item => item.type === "Legs");
     assert.equal(pick.name, name);
     assert.ok(endgame.alternativesFor(pick).some(item => item.name.startsWith("Corrupted Moonsilver")));
+  }
+});
+
+test("mage weapons and off-hands progress from the starter pair through endgame", () => {
+  for (const [vocation, cobra, soul, sanguine, moonsilver, destruction] of [
+    ["druid", "Cobra Rod", "Soulhexer", "Sanguine Rod", "Moonsilver Sceptre", "Rod of Destruction"],
+    ["sorcerer", "Lion Wand", "Soultainter", "Sanguine Coil", "Moonsilver Channeler", "Wand of Destruction"]
+  ]) {
+    const weaponSlot = vocation === "druid" ? "Rod" : "Wand";
+    for (const [level, expected] of [
+      [1, "Spike Sword"], [79, "Spike Sword"], [80, "Dream Blossom Staff"],
+      [150, "Dream Blossom Staff"], [200, "Dream Blossom Staff"], [219, "Dream Blossom Staff"],
+      [220, cobra], [270, cobra], [399, cobra], [400, soul], [599, soul],
+      [600, sanguine], [999, sanguine], [1000, moonsilver], [1100, moonsilver]
+    ]) {
+      const { buy, alternativesFor } = list(vocation, level);
+      const weapon = buy.find(item => slot(item) === weaponSlot);
+      assert.equal(weapon?.name, expected, `${vocation} ${level}`);
+      assert.equal(buy.filter(item => slot(item) === weaponSlot).length, 1);
+      if (level >= 200) assert.ok(names(alternativesFor(weapon)).includes(destruction));
+      if (level < 150) {
+        const offhand = buy.find(item => slot(item) === "Spellbook");
+        assert.equal(offhand?.name, level < 80 ? "Demon Shield" : "Wooden Spellbook");
+        if (level >= 80) assert.ok(names(alternativesFor(offhand)).includes("Demon Shield"));
+      }
+    }
+    const owned = list(vocation, 80, "Sword", ["Dream Blossom Staff", "Wooden Spellbook"]);
+    assert.deepEqual(names(owned.owned).sort(), ["Dream Blossom Staff", "Wooden Spellbook"]);
+    assert.ok(!names(owned.buy).includes("Spike Sword"));
+  }
+});
+
+test("mage Dreamwalkers beat Nightmare Boots and level 400 rings precede Flamingo", () => {
+  for (const [vocation, ring, flamingo] of [
+    ["druid", "Arboreal Ring", "Flamingo Amulet of Nature"],
+    ["sorcerer", "Arcanomancer Sigil", "Flamingo Amulet of Destruction"]
+  ]) {
+    assert.equal(list(vocation, 179).buy.find(item => item.type === "Boots").name, "Nightmare Boots");
+    for (const level of [180, 199, 220]) {
+      const { buy, alternativesFor } = list(vocation, level);
+      const boots = buy.find(item => item.type === "Boots");
+      assert.equal(boots.name, "Pair of Dreamwalkers");
+      assert.ok(names(alternativesFor(boots)).includes("Nightmare Boots"));
+    }
+    for (const level of [400, 450, 600, 1000]) {
+      const buy = names(list(vocation, level).buy);
+      assert.ok(buy.includes(ring) && buy.includes(flamingo));
+      assert.ok(buy.indexOf(ring) < buy.indexOf(flamingo), `${vocation} ${level}`);
+      assert.deepEqual(names(list(vocation, level, "Sword", [ring]).buy), buy.filter(name => name !== ring));
+    }
   }
 });
 

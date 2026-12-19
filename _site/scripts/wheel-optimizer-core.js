@@ -273,12 +273,16 @@
       ...partialSlices.map(([weight, variable]) => [weight * consolidationWeight, variable]),
       ...overflowTerms,
     ];
-    phases.push({ name: "points used", terms: spendingWithTieBreaks(1) });
     if (objective === "damage") {
+      // Spend the available points before comparing secondary stats. Keep
+      // slice consolidation and Revelation overflow as the final tie-breaks
+      // so they cannot discard a free secondary bonus.
+      phases.push({ name: "points used", terms: spending });
       for (const goal of ["mitigation", "mana", "capacity"]) {
         phases.push({ name: goal, terms: sliceTerms(goal) });
       }
-    }
+      phases.push({ name: "slice arrangement", terms: spendingWithTieBreaks(1) });
+    } else phases.push({ name: "points used", terms: spendingWithTieBreaks(1) });
     const pointTotal = expression(spending);
     const lp = (terms, pins = [], limit = budget) => `Maximize\n obj: ${expression(terms)}\nSubject To\n${[`${pointTotal} <= ${limit}`, ...rows, ...pins].map((row, i) => ` c${i}: ${row}`).join("\n")}\nBounds\n ${bounds.join("\n ")}\nGenerals\n ${generals.join(" ")}\nBinaries\n ${binaries.join(" ")}\nEnd`;
     return { catalog, lp, phases, expression, spendingWithTieBreaks, budget, byId, bonuses, revelation, goals, gemChoice };

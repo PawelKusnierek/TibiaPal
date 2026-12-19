@@ -33,7 +33,7 @@ Edit [`_data/equipment_priority.json`](_data/equipment_priority.json) under the 
 - **Delay the Flamingo amulet** with `flamingoAfter`. Use `"physical"` to prioritize gear with physical protection or list the equipment types that should come first.
 - **Remove a purchase** by moving its name from `order` to `skip`. Remove any matching entry in `alsoBuy` or `alsoBuyUntil`. This hides it from the tool and leaves it in the reference.
 
-The first eligible item of each type goes into Buy next. Knight and Monk weapons compete within each damage type. Knight weapons for all three skills share one order and the skill filter selects the relevant ones.
+The first eligible item of each slot goes into Buy next. By default the slot is the item type, or the type and damage element for weapons. Set `slot` in the equipment catalog when different item types compete for the same slot. For example, the mage Spike Sword competes with rods or wands, and Demon Shield competes with spellbooks. Knight and Monk weapons compete within each damage type. Knight weapons for all three skills share one order and the skill filter selects the relevant ones.
 
 Each top pick's Alternatives button shows the remaining eligible items for its slot in priority order. Multiple top picks share the same alternatives. For example, both Alicorn Headguard and Moonsilver Trail Hood list Falcon Coif and Lion Spangenhelm first. Move those two names within `order` to change their relative order in both popups. Marking a top pick as owned keeps its slot covered and its popup available from Owned. Checking an alternative leaves the recommended purchase in place.
 

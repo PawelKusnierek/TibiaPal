@@ -271,6 +271,38 @@ test("the final tie-break moves equivalent points toward an uncapped Revelation 
   assert.equal(result.domains.find(domain => domain.name === "Executioner's Throw").progress, 1000);
 });
 
+test("the Druid's spare 50 points favor Strong Ice Wave's HP and mana over Mass Healing's HP", async () => {
+  const [engine, highs] = await ready;
+  const code = "D1Y2AAAyNvbzDFAKS8jYxAbLDAtBQgIf__vzwDEHmDGd7_YQAA";
+  const planner = new engine.SkillwheelPlanner(engine.EActiveVocation.Druid);
+  try {
+    assert.equal(planner.updateByCode(code), 1);
+    const tiles = read(planner.getSkillParameters());
+    const originalStats = read(planner.getSmallPerksSummary());
+    const originalDamage = planner.getGridDamageAndHealingBonus() + planner.getVesselsDamageAndHealingBonus();
+    assert.equal(tiles.find(tile => tile.id.value === 7).currentSkillPoints, 50);
+    assert.equal(tiles.find(tile => tile.id.value === 30).currentSkillPoints, 0);
+    assert.equal(tiles.find(tile => tile.id.value === 30).unlocked, true);
+    // Keep the rest of the reported wheel fixed to isolate the two choices.
+    const locks = tiles.filter(tile => ![7, 30].includes(tile.id.value))
+      .map(tile => ` lock${tile.id.value}: p${tile.id.value} = ${tile.currentSkillPoints}`)
+      .concat(" lockpair: p7 + p30 = 50").join("\n");
+    const result = core.solve(engine, { solve(lp, options) {
+      return highs.solve(lp.replace("\nBounds\n", `\n${locks}\nBounds\n`), options);
+    } }, strings, { vocation: "druid", code, budget: 825, grades: { "basic:31": 3, "basic:0": 3, "supreme:75": 3 } });
+    assert.equal(result.feasible, true);
+    assert.equal(result.optimal, true);
+    assert.equal(result.damageHealing, originalDamage);
+    assert.equal(planner.updateByCode(result.code), 1);
+    const optimized = read(planner.getSkillParameters());
+    assert.equal(optimized.find(tile => tile.id.value === 7).currentSkillPoints, 0);
+    assert.equal(optimized.find(tile => tile.id.value === 30).currentSkillPoints, 50);
+    const stats = read(planner.getSmallPerksSummary());
+    assert.equal(stats.find(perk => perk.id === 0).value, originalStats.find(perk => perk.id === 0).value);
+    assert.equal(stats.find(perk => perk.id === 1).value, originalStats.find(perk => perk.id === 1).value + 300);
+  } finally { planner.delete(); }
+});
+
 test("the 730-point paladin wheel puts the spare Avatar points into mitigation", async () => {
   const [engine, highs] = await ready;
   const result = core.solve(engine, highs, strings, {

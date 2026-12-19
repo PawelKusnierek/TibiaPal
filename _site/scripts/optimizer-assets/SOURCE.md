@@ -31,7 +31,9 @@ targets return the closest valid progress and are explicitly marked unmet.
 Optional perk counts follow lexicographically. Unless explicitly enabled,
 unselected Revelation stages are minimized and excluded from the damage goal
 when any targets are selected. The selected main goal follows, then health as
-a damage-goal tie-breaker, then remaining point use.
+a damage-goal tie-breaker. For damage optimization, the solver maximizes
+points spent, then mitigation, mana, and capacity. Slice consolidation and
+progress beyond the final Revelation stage break remaining ties.
 The damage objective is the wheel's selected Revelation and vessel
 damage/healing bonus. Rotation-specific damage is calculated by the Damage
 Calculator.

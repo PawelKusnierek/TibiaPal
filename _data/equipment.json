@@ -2,6 +2,10 @@
   "druid": [
     {"level": 0, "name": "Dwarven Armor", "type": "Armor", "protection": "Physical"},
     {"level": 0, "name": "Dwarven Legs", "type": "Legs", "protection": "Physical"},
+    {"level": 0, "name": "Spike Sword", "type": "Sword", "slot": "Rod", "protection": "None", "attack": 24},
+    {"level": 0, "name": "Demon Shield", "type": "Shield", "slot": "Spellbook", "protection": "None"},
+    {"level": 80, "name": "Dream Blossom Staff", "type": "Rod", "protection": "None", "bonus": "Magic Level +1", "imbuements": 2, "image": "Dream_Blossom_Staff.png"},
+    {"level": 80, "name": "Wooden Spellbook", "type": "Spellbook", "protection": "Earth", "bonus": "Magic Level +2", "imbuements": 1},
     {"level": 100, "name": "Ring of Green Plasma", "type": "Ring", "protection": "None", "bonus": "Magic Level +2, regeneration", "image": "Ring_of_Green_Plasma.png"},
     {"level": 140, "name": "Nightmare Boots", "type": "Boots", "protection": "Energy", "wiki": "Pair_of_Nightmare_Boots"},
     {"level": 150, "name": "Collar of Green Plasma", "type": "Amulet", "protection": "None", "bonus": "Magic Level +3, regeneration", "image": "Collar_of_Green_Plasma.png"},
@@ -340,6 +344,10 @@
   "sorcerer": [
     {"level": 0, "name": "Dwarven Armor", "type": "Armor", "protection": "Physical"},
     {"level": 0, "name": "Dwarven Legs", "type": "Legs", "protection": "Physical"},
+    {"level": 0, "name": "Spike Sword", "type": "Sword", "slot": "Wand", "protection": "None", "attack": 24},
+    {"level": 0, "name": "Demon Shield", "type": "Shield", "slot": "Spellbook", "protection": "None"},
+    {"level": 80, "name": "Dream Blossom Staff", "type": "Wand", "protection": "None", "bonus": "Magic Level +1", "imbuements": 2, "image": "Dream_Blossom_Staff.png"},
+    {"level": 80, "name": "Wooden Spellbook", "type": "Spellbook", "protection": "Earth", "bonus": "Magic Level +2", "imbuements": 1},
     {"level": 100, "name": "Ring of Green Plasma", "type": "Ring", "protection": "None", "bonus": "Magic Level +2, regeneration", "image": "Ring_of_Green_Plasma.png"},
     {"level": 140, "name": "Nightmare Boots", "type": "Boots", "protection": "Energy", "wiki": "Pair_of_Nightmare_Boots"},
     {"level": 150, "name": "Collar of Green Plasma", "type": "Amulet", "protection": "None", "bonus": "Magic Level +3, regeneration", "image": "Collar_of_Green_Plasma.png"},
