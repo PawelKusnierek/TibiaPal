@@ -24,7 +24,7 @@ Edit [`_data/equipment_priority.json`](_data/equipment_priority.json) under the 
 - **Limit a second purchase by level** with `alsoBuyUntil`. A value of 399 keeps the extra helmet on Buy next through level 399. At 400 it appears in the new helmet's alternatives.
 - **Limit a ranking by level** with `rankUntil`. After the specified level, the item uses its required level as its rank again. This lets inexpensive early purchases come first without blocking later upgrades.
 - **Move purchases to the top at a level** with `rankFrom`. The named items keep their relative order from `order` and come first from that level onward.
-- **Prefer physical protection** with `preferPhysical`. Druids and Sorcerers use the highest-ranked item with physical protection in each slot. When none is available, the usual ranking applies.
+- **Prefer physical protection** with `preferPhysical`. Druids and Sorcerers use the highest-ranked item with physical protection in each slot. When none is available, the usual ranking applies. List slot names in `preferPhysicalExcept` to use the normal ranking for those slots.
 - **Hide an item from a level onward** with `skipFrom`.
 - **Move purchases around another item** with `buyBefore` or `buyAfter` for a level range. These change the displayed order without changing slot selection.
 - **Group purchases by level** with `buyGroups`. Groups accept item names, types, `Weapon`, `Elemental Weapon` and `Rending Weapon`. `last` places named items at the end in the given order.

@@ -350,6 +350,7 @@
   "sorcerer": {
     "alternativesOnly": ["Ring of Green Plasma", "Collar of Green Plasma"],
     "preferPhysical": true,
+    "preferPhysicalExcept": ["Legs"],
     "order": {
       "1100": [
         "Moonsilver Channeler",
@@ -361,12 +362,16 @@
         "Theurgic Amulet"
       ],
       "500": [
+        "Soulmantle",
         "Sanguine Boots"
       ],
       "450": [
-        "Soulmantle",
+        "Dreadfire Headpiece",
         "Arcanomancer Regalia",
         "Arcanomancer Folio",
+        "Corrupted Moonsilver Flamestrider",
+        "Stoic Iks Faulds",
+        "Soulshanks",
         "Dawnfire Pantaloons",
         "Arcanomancer Sigil",
         "Crypt Bile"

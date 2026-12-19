@@ -49,7 +49,8 @@
     // Choose recommendations before applying ownership. A shared slot can have
     // several top picks, but none of them should be another pick's alternative.
     const physicalSlots = new Set(rules.preferPhysical
-      ? eligible.filter(item => item.protection.includes("Physical")).map(slot) : []);
+      ? eligible.filter(item => item.protection.includes("Physical") &&
+        !rules.preferPhysicalExcept?.includes(slot(item))).map(slot) : []);
     const covered = new Set();
     const best = new Set();
     const alternatives = [];

@@ -65,7 +65,8 @@ test("each eligible item is a top pick or reachable from one, regardless of owne
           const choices = alternatives.filter(i => slot(i) === slot(pick));
           assert.deepEqual(alternativesFor(pick), choices);
           assert.deepEqual(allOwned.alternativesFor(pick), choices);
-          if (["sorcerer", "druid"].includes(vocation) && choices.some(i => i.protection.includes("Physical"))) {
+          if (priorities[vocation].preferPhysical && !priorities[vocation].preferPhysicalExcept?.includes(slot(pick)) &&
+            choices.some(i => i.protection.includes("Physical"))) {
             assert.ok(pick.protection.includes("Physical"), pick.name);
           }
         }
@@ -80,19 +81,17 @@ test("each eligible item is a top pick or reachable from one, regardless of owne
   }
 });
 
-test("mage defaults favor physical protection and offer all eligible legs for the hunt", () => {
+test("mage leg recommendations retain eligible alternatives", () => {
   const { buy, alternativesFor } = list("sorcerer", 400, "Sword", ["Dwarven Legs"]);
   const legs = buy.find(item => item.type === "Legs");
-  assert.equal(legs.name, "Dawnfire Pantaloons");
+  assert.equal(legs.name, "Stoic Iks Faulds");
   assert.deepEqual(names(alternativesFor(legs)).sort(),
-    ["Dwarven Legs", "Gill Legs", "Gnome Legs", "Soulful Legs", "Soulshanks", "Stoic Iks Faulds"]);
+    ["Dawnfire Pantaloons", "Dwarven Legs", "Gill Legs", "Gnome Legs", "Soulful Legs", "Soulshanks"]);
   assert.ok(names(list("druid", 300).buy).includes("Demonfang Mask"));
-  for (const [vocation, name] of [["druid", "Mutant Bone Kilt"], ["sorcerer", "Dawnfire Pantaloons"]]) {
-    const endgame = list(vocation, 1000);
-    const pick = endgame.buy.find(item => item.type === "Legs");
-    assert.equal(pick.name, name);
-    assert.ok(endgame.alternativesFor(pick).some(item => item.name.startsWith("Corrupted Moonsilver")));
-  }
+  const endgame = list("druid", 1000);
+  const pick = endgame.buy.find(item => item.type === "Legs");
+  assert.equal(pick.name, "Mutant Bone Kilt");
+  assert.ok(endgame.alternativesFor(pick).some(item => item.name.startsWith("Corrupted Moonsilver")));
 });
 
 test("mage weapons and off-hands progress from the starter pair through endgame", () => {
@@ -142,6 +141,39 @@ test("mage Dreamwalkers beat Nightmare Boots and level 400 rings precede Flaming
       assert.ok(buy.indexOf(ring) < buy.indexOf(flamingo), `${vocation} ${level}`);
       assert.deepEqual(names(list(vocation, level, "Sword", [ring]).buy), buy.filter(name => name !== ring));
     }
+  }
+});
+
+test("Sorcerer helmets and armor retain the requested purchase priorities", () => {
+  for (const level of [300, 350, 399, 400, 499, 500, 700]) {
+    const { buy, alternativesFor } = list("sorcerer", level);
+    const helmet = buy.find(item => item.type === "Helmet");
+    assert.equal(helmet.name, "Dreadfire Headpiece", `level ${level}`);
+    if (level >= 400) assert.ok(names(alternativesFor(helmet)).includes("Arcanomancer Regalia"));
+    if (level >= 500) {
+      const purchases = names(buy);
+      assert.ok(purchases.indexOf("Soulmantle") < purchases.indexOf("Sanguine Boots"), `level ${level}`);
+    }
+  }
+});
+
+test("Sorcerer legs follow Moonsilver, Faulds, Soulshanks, Pantaloons", () => {
+  for (const [level, expected] of [
+    [249, "Dwarven Legs"], [250, "Stoic Iks Faulds"], [300, "Stoic Iks Faulds"],
+    [400, "Stoic Iks Faulds"], [699, "Stoic Iks Faulds"],
+    [700, "Corrupted Moonsilver Flamestrider"], [1000, "Corrupted Moonsilver Flamestrider"]
+  ]) {
+    const { buy, alternativesFor } = list("sorcerer", level);
+    const legs = buy.find(item => item.type === "Legs");
+    assert.equal(legs.name, expected, `level ${level}`);
+    const order = [legs.name, ...names(alternativesFor(legs))].filter(name => [
+      "Corrupted Moonsilver Flamestrider", "Stoic Iks Faulds", "Soulshanks", "Dawnfire Pantaloons"
+    ].includes(name));
+    const wanted = level >= 700 ? ["Corrupted Moonsilver Flamestrider", "Stoic Iks Faulds", "Soulshanks", "Dawnfire Pantaloons"]
+      : level >= 400 ? ["Stoic Iks Faulds", "Soulshanks", "Dawnfire Pantaloons"]
+      : level >= 300 ? ["Stoic Iks Faulds", "Dawnfire Pantaloons"]
+      : level >= 250 ? ["Stoic Iks Faulds"] : [];
+    assert.deepEqual(order, wanted, `level ${level}`);
   }
 });
 
@@ -231,11 +263,13 @@ test("complementary amulets can be checked independently", () => {
   }
 });
 
-test("budget mage armor and legs remain the defaults through level 299", () => {
+test("budget mage armor and early legs remain the defaults until their upgrades", () => {
   for (const vocation of ["druid", "sorcerer"]) {
     for (const level of [1, 150, 200, 250, 299]) {
       const { buy, alternatives } = list(vocation, level);
-      for (const name of ["Dwarven Armor", "Dwarven Legs"]) {
+      const defaults = ["Dwarven Armor"];
+      if (vocation === "druid" || level < 250) defaults.push("Dwarven Legs");
+      for (const name of defaults) {
         assert.ok(names(buy).includes(name), `${vocation} ${level}: ${name}`);
         assert.ok(!names(alternatives).includes(name));
       }
@@ -244,7 +278,7 @@ test("budget mage armor and legs remain the defaults through level 299", () => {
   assert.ok(names(list("druid", 300).buy).includes("Midnight Tunic"));
   assert.ok(names(list("druid", 300).buy).includes("Mutant Bone Kilt"));
   assert.ok(names(list("sorcerer", 300).buy).includes("Dwarven Armor"));
-  assert.ok(names(list("sorcerer", 300).buy).includes("Dawnfire Pantaloons"));
+  assert.ok(names(list("sorcerer", 300).buy).includes("Stoic Iks Faulds"));
   assert.ok(names(list("sorcerer", 400).buy).includes("Soulmantle"));
 });
 
