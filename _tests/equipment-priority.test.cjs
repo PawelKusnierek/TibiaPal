@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const reference = require("../_data/equipment.json");
 const priorities = require("../_data/equipment_priority.json");
-const { plan, readState, priorityItems } = require("../scripts/equipment-priority.js");
+const { plan, readState, priorityItems, splitElementText } = require("../scripts/equipment-priority.js");
 const catalog = Object.fromEntries(Object.entries(reference).map(([v, items]) =>
   [v, priorityItems(items, priorities[v])]));
 
@@ -11,6 +11,17 @@ function list(vocation, level, skill = "Sword", owned = []) {
 }
 const names = items => items.map(item => item.name);
 const slot = item => item.slot ?? (item.element ? item.type + ":" + item.element : item.type);
+
+test("element text is split without changing descriptions or matching item-name fragments", () => {
+  assert.deepEqual(splitElementText("Fire, Earth, Energy, Ice protection"),
+    ["Fire", ", ", "Earth", ", ", "Energy", ", ", "Ice", " protection"]);
+  assert.deepEqual(splitElementText("Attack 30 + 20 Death · Death damage"),
+    ["Attack 30 + 20 ", "Death", " · ", "Death", " damage"]);
+  assert.deepEqual(splitElementText("Firemind Raiment · None"), ["Firemind Raiment · None"]);
+  for (const element of ["Physical", "Fire", "Ice", "Earth", "Energy", "Death", "Holy"]) {
+    assert.deepEqual(splitElementText(element + " damage"), [element, " damage"]);
+  }
+});
 
 test("each manual adjustment uses an exact, unambiguous reference name", () => {
   assert.deepEqual(Object.keys(priorities).sort(), Object.keys(catalog).sort());

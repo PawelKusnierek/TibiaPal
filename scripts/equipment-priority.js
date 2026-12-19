@@ -129,6 +129,9 @@
 
   const storageKey = "tibiapal.equipmentPriority.v1";
   const skills = ["Sword", "Club", "Axe"];
+  const elementNames = new Set(["Physical", "Fire", "Ice", "Earth", "Energy", "Death", "Holy"]);
+  const elementPattern = new RegExp("\\b(" + [...elementNames].join("|") + ")\\b", "g");
+  const splitElementText = text => text.split(elementPattern).filter(Boolean);
   const validLevel = level => Number.isSafeInteger(level) && level > 0;
 
   function readState(saved, catalog) {
@@ -147,7 +150,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { plan, readState, priorityItems };
+    module.exports = { plan, readState, priorityItems, splitElementText };
     return;
   }
 
@@ -199,6 +202,13 @@
     return node;
   }
 
+  function appendElementText(node, text) {
+    for (const part of splitElementText(text)) {
+      node.append(elementNames.has(part)
+        ? element("span", "ep-element ep-element-" + part.toLowerCase(), part) : part);
+    }
+  }
+
   function showItem(container, item) {
     const wiki = item.wiki || item.name.replaceAll(" ", "_");
     const sprite = element("img", "ep-icon");
@@ -220,9 +230,12 @@
     if (item.imbuements !== undefined) details.push(item.imbuements + " imbuement slot" + (item.imbuements === 1 ? "" : "s"));
     if (item.hands === 2) details.push("Two-handed");
     if (item.element) details.push(item.element + " damage");
-    const meta = element("div", "ep-meta", details.join(" · "));
+    const meta = element("div", "ep-meta");
+    appendElementText(meta, details.join(" · "));
     if (item.protection !== "None") {
-      meta.append(" · ", element("span", "ep-protection", item.protection + " protection"));
+      const protection = element("span", "ep-protection");
+      appendElementText(protection, item.protection + " protection");
+      meta.append(" · ", protection);
     }
     info.append(link, meta);
     container.append(sprite, info);

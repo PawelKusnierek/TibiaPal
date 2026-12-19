@@ -7149,7 +7149,43 @@ button.proficiency-weapon-toggle.active-expanded-div:after {
 }
 
 .ep-protection {
-  color: #9dd5ba;
+  color: inherit;
+}
+
+.ep-element {
+  font-weight: 600;
+}
+
+.ep-element-physical {
+  color: #d3dae5;
+}
+
+.ep-element-fire {
+  color: #ff916b;
+}
+
+.ep-element-ice {
+  color: #83d6ff;
+}
+
+.ep-element-earth {
+  color: #a1d879;
+}
+
+.ep-element-energy {
+  color: #c4a3ff;
+}
+
+.ep-element-death {
+  color: #c4c9d2;
+  background: #181b22;
+  border: 1px solid #616977;
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+.ep-element-holy {
+  color: #ffe185;
 }
 
 .ep-compare, #ep-close, #ep-protection {
