@@ -124,7 +124,7 @@ test("first purchases reflect weapon choice and vocation", () => {
   assert.equal(list("monk", 400).buy[0].name, "Soulkamas");
 });
 
-test("plasma accessories and the selected Knight skill ring stay in their matching popups", () => {
+test("plasma accessories and skill rings stay in their matching popups", () => {
   for (const [vocation, color, ring, firstAmulet] of [
     ["knight", "Red", "Spiritthorn Ring", 200],
     ["paladin", "Blue", "Alicorn Ring", 180],
@@ -136,6 +136,7 @@ test("plasma accessories and the selected Knight skill ring stay in their matchi
     for (const skill of vocation === "knight" ? ["Sword", "Axe", "Club"] : ["Sword"]) {
       const rings = ["Ring of " + color + " Plasma"];
       if (vocation === "knight") rings.push(skill + " Ring");
+      if (vocation === "monk") rings.push("Power Ring");
       for (const level of [150, firstAmulet - 1, firstAmulet, 270, 399, 400, 1000]) {
         const { buy, alternativesFor } = list(vocation, level, skill);
         const amulets = buy.filter(i => i.type === "Amulet");

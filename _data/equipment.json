@@ -419,6 +419,7 @@
     {"level": 0, "name": "Plain Monk Robe", "type": "Armor", "protection": "None"},
     {"level": 0, "name": "Monk Robe", "type": "Armor", "protection": "None"},
     {"level": 0, "name": "Light Bandana", "type": "Helmet", "protection": "None"},
+    {"level": 0, "name": "Power Ring", "type": "Ring", "protection": "None", "bonus": "Fist Fighting +6", "image": "Power_Ring.png"},
     {"level": 8, "name": "Boots of Enlightenment", "type": "Boots", "protection": "None"},
     {"level": 8, "name": "Harmony Amulet", "type": "Amulet", "protection": "None"},
     {"level": 10, "name": "Pair of Monk Fists", "type": "Weapon", "protection": "None", "element": "Physical"},
