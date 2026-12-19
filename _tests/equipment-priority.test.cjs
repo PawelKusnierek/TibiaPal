@@ -108,7 +108,7 @@ test("complementary amulets can be checked independently", () => {
             : ["Helmet", "Armor", "Legs"].includes(other.type)));
         } else assert.ok(buy.slice(0, buy.indexOf(item)).every(other =>
           other.type.includes("Weapon") || ["Amulet", "Bow", "Wand", "Rod"].includes(other.type)
-          || other.name === "Alicorn Headguard"
+          || ["Alicorn Headguard", "Moonsilver Trail Hood"].includes(other.name)
           || vocation === "paladin" && ["Zaoan Helmet", "Prismatic Legs"].includes(other.name)
           || vocation === "monk" && ["Armor", "Ring", "Boots", "Legs", "Helmet"].includes(other.type)));
         const remaining = list(vocation, level, "Sword", [item.name]).buy;
@@ -158,6 +158,23 @@ test("Paladin budget gear comes first until later upgrades take over", () => {
   assert.ok(names(list("paladin", 300).buy).includes("Falcon Greaves"));
   assert.ok(names(list("paladin", 300).alternatives).includes("Prismatic Legs"));
   assert.equal(list("paladin", 400).buy[0].name, "Sleep Shawl");
+});
+
+test("Paladin can buy both endgame helmets independently from level 800", () => {
+  const helmets = ["Alicorn Headguard", "Moonsilver Trail Hood"];
+  assert.ok(!names(list("paladin", 399).buy).includes(helmets[0]));
+  assert.ok(names(list("paladin", 799).buy).includes(helmets[0]));
+  const beforeUnlock = list("paladin", 799);
+  assert.ok(!names([...beforeUnlock.buy, ...beforeUnlock.alternatives]).includes(helmets[1]));
+  for (const level of [800, 1000]) {
+    const buy = names(list("paladin", level).buy);
+    assert.ok(buy.includes(helmets[0]) && buy.includes(helmets[1]));
+    assert.equal(buy.indexOf(helmets[1]), buy.indexOf(helmets[0]) + 1);
+    for (const helmet of helmets) {
+      assert.deepEqual(names(list("paladin", level, "Sword", [helmet]).buy), buy.filter(name => name !== helmet));
+    }
+    assert.deepEqual(names(list("paladin", level, "Sword", helmets).buy), buy.filter(name => !helmets.includes(name)));
+  }
 });
 
 test("Paladin boots and level 400 purchases follow the requested order", () => {

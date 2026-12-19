@@ -8,6 +8,7 @@
         "Moonsilver Bow",
         "Sanguine Bow",
         "Alicorn Headguard",
+        "Moonsilver Trail Hood",
         "Soulbleeder",
         "Bow of Destruction",
         "Rift Bow",
@@ -68,7 +69,8 @@
       "Sleep Shawl",
       "Pendulet",
       "Gnome Armor",
-      "Soulshell"
+      "Soulshell",
+      "Moonsilver Trail Hood"
     ],
     "alsoBuyUntil": {
       "Lion Spangenhelm": 399
