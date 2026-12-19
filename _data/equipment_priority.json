@@ -141,24 +141,30 @@
     ],
     "order": {
       "1100": [
-        "Moonsilver Claymore",
-        "Moonsilver Chopper",
-        "Moonsilver Mace",
-        "Moonsilver Epee",
-        "Moonsilver Axe",
-        "Moonsilver Crusher",
         "Sanguine Razor",
         "Sanguine Battleaxe",
         "Sanguine Bludgeon",
-        "Soulshredder",
-        "Souleater",
-        "Soulmaimer",
         "Sanguine Blade",
         "Sanguine Hatchet",
         "Sanguine Cudgel",
         "Crypt Slicer",
         "Crypt Splitter",
         "Crypt Breaker",
+        "Moonsilver Claymore",
+        "Moonsilver Chopper",
+        "Moonsilver Mace",
+        "Moonsilver Epee",
+        "Moonsilver Axe",
+        "Moonsilver Crusher",
+        "Stellar Moonsilver Claymore",
+        "Stellar Moonsilver Chopper",
+        "Stellar Moonsilver Mace",
+        "Stellar Moonsilver Epee",
+        "Stellar Moonsilver Axe",
+        "Stellar Moonsilver Crusher",
+        "Soulshredder",
+        "Souleater",
+        "Soulmaimer",
         "Soulcrusher",
         "Soulcutter",
         "Soulbiter",
@@ -166,7 +172,6 @@
         "Falcon Battleaxe",
         "Rending Inferniarch Warhammer",
         "Tagralt Blade",
-        "Rending Inferniarch Greataxe",
         "Resizer",
         "Eldritch Claymore",
         "Phantasmal Axe",
@@ -187,7 +192,9 @@
         "Chopper of Destruction",
         "Hammer of Destruction",
         "Flamingo Amulet of Valor",
-        "Turtle Amulet"
+        "Turtle Amulet",
+        "Zaoan Helmet",
+        "Prismatic Armor"
       ],
       "600": [
         "Spiritthorn Helmet",
@@ -203,9 +210,9 @@
         "Cobra Hood",
         "Falcon Coif",
         "Lion Plate",
+        "Falcon Plate",
         "Falcon Greaves",
         "Fabulous Legs",
-        "Falcon Escutcheon",
         "Lion Shield",
         "Frostflower Boots"
       ],
@@ -213,11 +220,10 @@
         "Ornate Chestplate",
         "Terra Helmet",
         "Gnome Shield",
-        "Depth Calcei",
-        "Zaoan Helmet"
+        "Falcon Escutcheon",
+        "Depth Calcei"
       ],
       "150": [
-        "Prismatic Armor",
         "Ornate Shield"
       ]
     },
@@ -225,7 +231,8 @@
       "Turtle Amulet"
     ],
     "rankUntil": {
-      "Zaoan Helmet": 229
+      "Zaoan Helmet": 229,
+      "Prismatic Armor": 199
     },
     "buyBefore": [
       {
@@ -239,22 +246,27 @@
       {"from": 200, "last": ["Ornate Chestplate", "Turtle Amulet"]},
       {"from": 230, "until": 299, "groups": [["Weapon"], ["Terra Helmet"]]},
       {"from": 300, "until": 399, "groups": [["Elemental Weapon"], ["Rending Weapon"], ["Weapon"]]},
-      {"from": 400, "groups": [["Elemental Weapon"], ["Rending Weapon"], ["Weapon"], ["Armor"], ["Helmet"], ["Boots"], ["Ring"], ["Shield"]], "last": ["Soulbastion"]}
+      {"from": 400, "until": 599, "groups": [["Elemental Weapon"], ["Rending Weapon"], ["Weapon"], ["Falcon Greaves"], ["Armor"], ["Helmet"], ["Boots"], ["Ring"], ["Shield"]], "last": ["Soulbastion"]},
+      {"from": 600, "groups": [["Sanguine Razor", "Sanguine Battleaxe", "Sanguine Bludgeon", "Sanguine Blade", "Sanguine Hatchet", "Sanguine Cudgel"], ["Crypt Slicer", "Crypt Splitter", "Crypt Breaker"], ["Elemental Weapon"], ["Rending Weapon"], ["Weapon"], ["Armor"], ["Helmet"], ["Boots"], ["Ring"], ["Shield"]], "last": ["Soulbastion"]},
+      {"from": 1, "until": 199, "groups": [["Zaoan Helmet"], ["Prismatic Armor"]]},
+      {"from": 200, "until": 229, "groups": [["Zaoan Helmet"]]}
     ],
     "alsoBuyUntil": {
-      "Falcon Coif": 399
+      "Falcon Coif": 399,
+      "Gnome Shield": 399,
+      "Lion Shield": 399
     },
     "flamingoAfter": [
       "Helmet",
       "Armor",
       "Legs"
     ],
-    "skip": ["Eldritch Greataxe"],
+    "skip": [
+      "Eldritch Greataxe", "Inferniarch Battleaxe", "Inferniarch Greataxe"
+    ],
     "rending": {
-      "Inferniarch Battleaxe": "/images/proficiency/weapons/61.png",
       "Inferniarch Blade": "/images/proficiency/weapons/62.png",
       "Inferniarch Flail": "/images/proficiency/weapons/60.png",
-      "Inferniarch Greataxe": "/images/proficiency/weapons/58.png",
       "Inferniarch Slayer": "/images/proficiency/weapons/59.png",
       "Inferniarch Warhammer": "/images/proficiency/weapons/57.png"
     }

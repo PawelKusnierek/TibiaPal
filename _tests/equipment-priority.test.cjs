@@ -349,22 +349,43 @@ test("Monk brooch follows weapons and Sanguine priorities at each unlock", () =>
   }
 });
 
-test("only Rending variants appear and Knights prioritize two-handed elemental weapons", () => {
+test("Knight swords and clubs restore Rending variants while axes remain excluded", () => {
   const weapons = require("../data/proficiency/weapon-proficiencies.json").weapons;
-  for (const item of Object.values(catalog).flat().filter(item => item.name.includes("Inferniarch"))) {
-    assert.match(item.name, /^Rending /);
-    const profile = weapons.find(w => w.name === item.name.toLowerCase());
-    assert.equal(item.sprite, "/" + profile.weapon.sprite);
+  for (const [vocation, items] of Object.entries(catalog)) {
+    for (const item of items.filter(item => item.name.includes("Inferniarch"))) {
+      if (priorities[vocation].skip.includes(item.name)) continue;
+      assert.match(item.name, /^Rending /);
+      const profile = weapons.find(w => w.name === item.name.toLowerCase());
+      assert.equal(item.sprite, "/" + profile.weapon.sprite);
+    }
   }
   for (const skill of ["Sword", "Axe", "Club"]) {
     const { buy } = list("knight", 300, skill);
     assert.equal(weapons.find(w => w.name === buy[0].name.toLowerCase()).handedness, "2H");
+  }
+  for (const [skill, variants] of [
+    ["Sword", ["Rending Inferniarch Blade", "Rending Inferniarch Slayer"]],
+    ["Club", ["Rending Inferniarch Flail", "Rending Inferniarch Warhammer"]],
+    ["Axe", []]
+  ]) {
+    for (const level of [299, 300, 399, 400, 599, 600, 1000]) {
+      const { buy, alternatives, owned } = list("knight", level, skill);
+      const visible = names([...buy, ...alternatives, ...owned]).filter(name => name.includes("Inferniarch"));
+      assert.deepEqual(visible.sort(), (level >= 300 ? [...variants] : []).sort());
+      if (level >= 300 && variants.length) {
+        assert.deepEqual(names(list("knight", level, skill, variants).owned).sort(), [...variants].sort());
+      }
+    }
   }
   for (const level of [300, 399, 400, 599]) {
     const { buy, alternatives } = list("knight", level);
     assert.ok(names(buy).includes("Rending Inferniarch Slayer"));
     assert.ok(names(alternatives).includes("Gnome Sword"));
   }
+  const clubs = names(list("knight", 300, "Club").buy);
+  assert.ok(clubs.includes("Rending Inferniarch Warhammer"));
+  assert.ok(clubs.includes("Rending Inferniarch Flail"));
+  assert.ok(names(list("knight", 300, "Sword").alternatives).includes("Rending Inferniarch Blade"));
 });
 
 test("Knight elemental weapons come before amulets and armor, even at 600", () => {
@@ -434,7 +455,7 @@ test("Knight physical weapons stay on Destruction until the Crypt upgrade", () =
   }
 });
 
-test("Knight starter weapons lead the list at each unlock and retire at the handoff", () => {
+test("Knight starter weapons lead weapon choices at each unlock and retire at the handoff", () => {
   const progressions = {
     Sword: [[1, "Spike Sword"], [15, "Ratana"], [20, "Crimson Sword"], [25, "Cowtana"],
       [30, "Epee"], [35, "Djinn Blade"], [40, "Assassin Dagger"], [45, "Pharaoh Sword"],
@@ -450,12 +471,12 @@ test("Knight starter weapons lead the list at each unlock and retire at the hand
   };
   for (const [skill, steps] of Object.entries(progressions)) {
     for (const [level, name] of steps) {
-      assert.equal(list("knight", level, skill).buy[0].name, name, `${skill} ${level}`);
+      assert.equal(list("knight", level, skill).buy.find(item => item.type === skill + " Weapon").name, name, `${skill} ${level}`);
       assert.ok(names(list("knight", level, skill, [name]).owned).includes(name));
     }
     const until = priorities.knight.earlyWeaponUntil[skill];
     const last = steps.at(-1)[1];
-    assert.equal(list("knight", until, skill).buy[0].name, last);
+    assert.equal(list("knight", until, skill).buy.find(item => item.type === skill + " Weapon").name, last);
     assert.ok(names(list("knight", until + 1, skill).alternatives).includes(last));
   }
   assert.ok(names(list("knight", 180, "Axe").buy).includes("Phantasmal Axe"));
@@ -464,10 +485,78 @@ test("Knight starter weapons lead the list at each unlock and retire at the hand
   for (const [skill, level, first, second] of [["Sword", 70, "Nightmare Blade", "Havoc Blade"],
     ["Club", 70, "Jade Hammer", "Heavy Mace"], ["Axe", 35, "Noble Axe", "Fire Axe"],
     ["Axe", 70, "Hive Scythe", "Rift Lance"]]) {
-    assert.deepEqual(names(list("knight", level, skill).buy).slice(0, 2), [first, second]);
+    assert.deepEqual(names(list("knight", level, skill).buy.filter(item => item.type === skill + " Weapon")).slice(0, 2), [first, second]);
     const owned = list("knight", level, skill, [second]);
     assert.ok(names(owned.alternatives).includes(first));
     assert.ok(!names(owned.buy).includes(first));
+  }
+});
+
+test("Knight budget armor leads purchases until its replacement", () => {
+  for (const skill of ["Sword", "Axe", "Club"]) {
+    for (const level of [1, 119, 120, 150, 199, 200, 229]) {
+      const { buy, alternatives } = list("knight", level, skill);
+      assert.equal(buy[0].name, "Zaoan Helmet", `${skill} ${level}`);
+      if (level >= 120 && level < 200) assert.equal(buy[1].name, "Prismatic Armor");
+      if (level >= 200) {
+        assert.ok(names(buy).includes("Ornate Chestplate"));
+        assert.ok(names(alternatives).includes("Prismatic Armor"));
+      }
+    }
+    const at230 = list("knight", 230, skill);
+    assert.ok(names(at230.buy).includes("Terra Helmet"));
+    assert.ok(names(at230.alternatives).includes("Zaoan Helmet"));
+  }
+});
+
+test("Knight shields remain purchases until Soulbastion, and Falcon Plate is a leading alternative", () => {
+  for (const skill of ["Sword", "Axe", "Club"]) {
+    for (const level of [200, 249, 250, 299, 300, 399]) {
+      const { buy, alternatives } = list("knight", level, skill);
+      assert.ok(names(buy).includes("Gnome Shield"));
+      if (level >= 250) assert.ok(names(buy).includes("Lion Shield"));
+      if (level >= 300) {
+        assert.ok(names(alternatives).includes("Falcon Escutcheon"));
+        assert.ok(names(alternatives).includes("Falcon Plate"));
+        assert.equal(alternatives.find(item => item.type === "Armor").name, "Falcon Plate");
+        assert.ok(names(list("knight", level, skill, ["Lion Plate"]).alternatives).includes("Falcon Plate"));
+      }
+      const owned = list("knight", level, skill, ["Gnome Shield", "Lion Shield"]);
+      assert.deepEqual(names(owned.buy), names(buy).filter(name => !["Gnome Shield", "Lion Shield"].includes(name)));
+    }
+    for (const level of [400, 450, 600]) {
+      const { buy, alternatives } = list("knight", level, skill);
+      assert.ok(names(buy).includes("Soulbastion"));
+      for (const shield of ["Gnome Shield", "Lion Shield"]) assert.ok(names(alternatives).includes(shield));
+      if (level === 400) {
+        const greaves = names(buy).indexOf("Falcon Greaves");
+        assert.ok(greaves >= 0);
+        for (const name of ["Spiritthorn Armor", "Spiritthorn Helmet", "Spiritthorn Ring"]) {
+          assert.ok(names(buy).indexOf(name) > greaves, name);
+        }
+      }
+      assert.ok(names(alternatives).includes("Falcon Plate"));
+    }
+  }
+});
+
+test("Knight Sanguine and Crypt weapons precede other weapons from level 600", () => {
+  for (const [skill, crypt] of [["Sword", "Crypt Slicer"], ["Axe", "Crypt Splitter"], ["Club", "Crypt Breaker"]]) {
+    for (const level of [600, 999, 1000, 1100]) {
+      const { buy, alternatives, owned } = list("knight", level, skill);
+      const weapons = buy.filter(item => item.type === skill + " Weapon");
+      const cryptIndex = weapons.findIndex(item => item.name === crypt);
+      assert.ok(cryptIndex > 0);
+      assert.ok(weapons.slice(0, cryptIndex).every(item => item.name.startsWith("Sanguine ")));
+      assert.ok(weapons.slice(cryptIndex + 1).every(item => !item.name.startsWith("Sanguine ")));
+      for (const item of weapons.filter(item => item.name.includes("Moonsilver"))) {
+        assert.ok(weapons.indexOf(item) > cryptIndex);
+      }
+      assert.ok(!names([...buy, ...alternatives, ...owned]).some(name => /Inferniarch (Battleaxe|Greataxe)/.test(name)));
+      if (level >= 1000) {
+        assert.ok(names([...buy, ...alternatives]).some(name => name.startsWith("Stellar Moonsilver")));
+      }
+    }
   }
 });
 
