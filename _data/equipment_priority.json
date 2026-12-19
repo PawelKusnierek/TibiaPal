@@ -20,13 +20,13 @@
         "Stellar Moonsilver Bow"
       ],
       "600": [
+        "Sanguine Greaves",
         "Falcon Greaves"
       ],
       "500": [
         "Gnome Armor",
         "Soulstalkers",
         "Soulshell",
-        "Sanguine Greaves",
         "Corrupted Moonsilver Scorchsteps",
         "Alicorn Ring",
         "Alicorn Quiver",
@@ -79,7 +79,6 @@
       "Zaoan Helmet": 229,
       "Prismatic Legs": 224,
       "Guardian Boots": 219,
-      "Falcon Greaves": 499,
       "Soulstalkers": 699
     },
     "rankFrom": {
@@ -93,6 +92,9 @@
         "target": "Falcon Greaves",
         "items": ["Winged Boots", "Lion Spangenhelm"]
       }
+    ],
+    "buyAfter": [
+      {"from": 500, "target": "Soulshell", "items": ["Sanguine Greaves"]}
     ],
     "flamingoAfter": [
       "Helmet",

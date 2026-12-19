@@ -251,6 +251,15 @@ test("Paladin defensive upgrades retain their purchase order at each unlock", ()
   assert.ok(names(list("paladin", 400, "Sword", ["Gnome Armor"]).buy).includes("Soulshell"));
 });
 
+test("Paladin leg alternatives put Falcon Greaves first when Sanguine Greaves unlock", () => {
+  for (const level of [500, 600, 1000]) {
+    const { buy, alternativesFor } = list("paladin", level);
+    const legs = buy.find(item => item.type === "Legs");
+    assert.equal(legs.name, "Sanguine Greaves");
+    assert.deepEqual(names(alternativesFor(legs)).slice(0, 2), ["Falcon Greaves", "Fabulous Legs"]);
+  }
+});
+
 test("Paladin cheap boots and helmet precede Falcon Greaves from level 300", () => {
   for (const level of [300, 301, 349]) {
     const buy = names(list("paladin", level).buy);
