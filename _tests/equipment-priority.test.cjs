@@ -334,6 +334,19 @@ test("Paladin defensive upgrades retain their purchase order at each unlock", ()
   assert.ok(names(list("paladin", 400, "Sword", ["Gnome Armor"]).buy).includes("Soulshell"));
 });
 
+test("Paladins exclude Stellar Moonsilver weapons from purchases and alternatives", () => {
+  const excluded = ["Stellar Moonsilver Bow", "Stellar Moonsilver Crossbow"];
+  for (const level of [999, 1000, 1100]) {
+    const { buy, alternatives, owned } = list("paladin", level, "Sword", excluded);
+    const visible = names([...buy, ...alternatives, ...owned]);
+    for (const name of excluded) assert.ok(!visible.includes(name), name);
+    if (level >= 1000) {
+      assert.ok(visible.includes("Moonsilver Bow"));
+      assert.ok(visible.includes("Moonsilver Crossbow"));
+    }
+  }
+});
+
 test("Paladin leg alternatives put Falcon Greaves first when Sanguine Greaves unlock", () => {
   for (const level of [500, 600, 1000]) {
     const { buy, alternativesFor } = list("paladin", level);

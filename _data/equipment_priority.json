@@ -17,9 +17,6 @@
         "Sleep Shawl",
         "Pendulet"
       ],
-      "1000": [
-        "Stellar Moonsilver Bow"
-      ],
       "600": [
         "Sanguine Greaves",
         "Falcon Greaves"
@@ -54,7 +51,6 @@
       ],
       "100": [
         "Moonsilver Crossbow",
-        "Stellar Moonsilver Crossbow",
         "Sanguine Crossbow",
         "Soulpiercer",
         "Naga Crossbow",
@@ -111,6 +107,8 @@
       "Eldritch Bow",
       "Lion Longbow",
       "Falcon Bow",
+      "Stellar Moonsilver Bow",
+      "Stellar Moonsilver Crossbow",
       "Rending Inferniarch Bow"
     ],
     "rending": {
