@@ -377,8 +377,11 @@
         "Soulkamas",
         "Moonsilver Strike Helm",
         "Sanguine Trousers",
-        "Ethereal Coned Hat",
         "Mutant Hide Trousers",
+        "Ethereal Coned Hat",
+        "Dark Vision Bandana",
+        "Norcferatu Bonehood",
+        "Coned Hat of Enlightenment",
         "Demon Mengu",
         "Lion Claws",
         "Cobra Bo",
@@ -387,23 +390,25 @@
       ],
       "500": [
         "Crypt Strike",
+        "Norcferatu Fleshguards",
         "Ethereal Ring",
+        "Stag Robe",
         "Soulgarb",
+        "Stag Footwraps",
         "Soulsoles"
       ],
       "350": [
         "Stoic Iks Robe",
         "Naga Tanko",
-        "Dark Vision Bandana",
         "Jade Legs",
         "Iks Footwraps",
         "Nunchaku of Destruction"
       ],
       "400": [
         "Pair of Iron Fists",
-        "Drachaku",
-        "Coned Hat of Enlightenment",
         "Dwarven Armor",
+        "Demon Armor",
+        "Drachaku",
         "Dwarven Legs"
       ],
       "250": [
@@ -419,27 +424,33 @@
     },
     "minItemLevel": 100,
     "includeBelowMin": [
-      "Dwarven Armor", "Dwarven Legs", "Coned Hat of Enlightenment", "Pair of Iron Fists", "Drachaku"
+      "Demon Armor", "Dwarven Armor", "Dwarven Legs", "Coned Hat of Enlightenment", "Pair of Iron Fists", "Drachaku"
     ],
     "rankUntil": {
-      "Dwarven Armor": 149,
+      "Dwarven Armor": 249,
+      "Demon Armor": 249,
       "Dwarven Legs": 299,
       "Coned Hat of Enlightenment": 179,
+      "Dark Vision Bandana": 229,
       "Pair of Iron Fists": 199,
-      "Drachaku": 249
+      "Drachaku": 249,
+      "Rat Claws": 249,
+      "Norcferatu Bonehood": 299,
+      "Norcferatu Fleshguards": 299
     },
+    "rankFrom": {"Rat Claws": 150},
+    "skipFrom": {"Coned Hat of Enlightenment": 180},
+    "alternativeFrom": {"Soulkamas": 600},
     "alsoBuy": [
       "Merudri Brooch"
     ],
-    "buyBefore": [
-      {"from": 150, "until": 299, "target": "Dwarven Legs", "items": ["Gnomish Cuirass", "Gnomish Footwraps"]}
-    ],
-    "buyAfter": [
-      {"from": 450, "target": "Ethereal Coned Hat", "items": ["Crypt Strike"]}
-    ],
     "buyGroups": [
-      {"from": 250, "until": 269, "groups": [["Eldritch Moon Spade"], ["Cobra Bo"], ["Dark Vision Bandana"]]},
-      {"from": 270, "until": 399, "groups": [["Lion Claws"], ["Cobra Bo"], ["Mutant Hide Trousers"], ["Demon Mengu"], ["Dark Vision Bandana"], ["Enchanted Swan Amulet of Balance"]]}
+      {"from": 1, "until": 249, "groups": [["Weapon"], ["Merudri Brooch"], ["Armor"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]},
+      {"from": 250, "until": 269, "groups": [["Eldritch Moon Spade"], ["Weapon"], ["Merudri Brooch"], ["Armor"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]},
+      {"from": 270, "until": 299, "groups": [["Weapon"], ["Merudri Brooch"], ["Armor"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]},
+      {"from": 300, "until": 399, "groups": [["Weapon"], ["Merudri Brooch"], ["Demon Mengu"], ["Armor"], ["Mutant Hide Trousers"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]},
+      {"from": 400, "until": 449, "groups": [["Weapon"], ["Merudri Brooch"], ["Ethereal Coned Hat"], ["Armor"], ["Mutant Hide Trousers"], ["Ethereal Ring"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]},
+      {"from": 450, "groups": [["Sanguine Claws"], ["Sanguine Trousers"], ["Crypt Strike"], ["Weapon"], ["Merudri Brooch"], ["Ethereal Coned Hat"], ["Armor"], ["Mutant Hide Trousers"], ["Ethereal Ring"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]}
     ],
     "skip": ["Merudri Scale Mail", "Jade Conical Hat"],
     "rending": {

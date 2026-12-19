@@ -25,6 +25,7 @@
     }
     const eligible = items.filter(item =>
       item.level <= level && !rules.skip.includes(item.name) &&
+      level < (rules.skipFrom?.[item.name] ?? Infinity) &&
       (!item.type.endsWith(" Weapon") || item.type === skill + " Weapon")
     );
     eligible.sort((a, b) => {
@@ -66,6 +67,12 @@
       }
       // Claim the slot even when owned, so checking an upgrade never promotes a downgrade.
       const slot = item.element || item.type;
+      if (level >= (rules.alternativeFrom?.[item.name] ?? Infinity)) {
+        if (owned.includes(item.name)) lists.owned.push(item);
+        else lists.alternatives.push(item);
+        covered.add(slot);
+        continue;
+      }
       const extra = rules.alsoBuy?.includes(item.name) || level <= (rules.alsoBuyUntil?.[item.name] ?? -1);
       if (owned.includes(item.name)) {
         lists.owned.push(item);
@@ -105,7 +112,7 @@
     }
     // Group the displayed purchases after choosing each slot's recommendation.
     const matchesGroup = (item, group) => {
-      const weapon = item.type.endsWith(" Weapon");
+      const weapon = item.type === "Weapon" || item.type.endsWith(" Weapon");
       if (group === "Weapon") return weapon;
       if (group === "Rending Weapon") return weapon && item.name.startsWith("Rending ");
       if (group === "Elemental Weapon") return weapon && item.element && item.element !== "Physical"
@@ -217,6 +224,7 @@
     if (item.attack !== undefined) details.push("Attack " + item.attack +
       (item.elementalAttack ? " + " + item.elementalAttack + " " + item.element : ""));
     if (item.defense !== undefined) details.push("Defense " + item.defense);
+    if (item.imbuements !== undefined) details.push(item.imbuements + " imbuement slot" + (item.imbuements === 1 ? "" : "s"));
     if (item.hands === 2) details.push("Two-handed");
     if (item.element) details.push(item.element + " damage");
     if (item.protection !== "None") details.push("Protection · " + item.protection);
