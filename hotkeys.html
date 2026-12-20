@@ -1,0 +1,98 @@
+---
+layout: default
+title: "My Hotkey Setups | TibiaPal.com"
+description: "The mouse and keyboard hotkeys I use in Tibia for Knight, Paladin, Sorcerer, Druid and Monk."
+main_css_version: '20261219-9'
+scripts: <script defer src="/scripts/hotkeys.js?v=20261219-3"></script>
+keyboard:
+  - ["1", "2", "3", "4", "5", "6", "8", "9", "0"]
+  - [X, R, T, Y, F, G, V, P, M, H]
+  - [PgUp, PgDown]
+---
+
+<div class="calculator-page hotkeys">
+    <header class="calc-header">
+        <h1>My Hotkey Setups</h1>
+        <p>Choose a vocation to see the mouse and keyboard hotkeys I use in Tibia.</p>
+        <aside class="hk-mouse-note">
+            <h2>You’ll need a gaming mouse with side buttons</h2>
+            <p>I use 14 buttons on my <strong>Corsair Scimitar</strong> MMO gaming mouse. Buttons 1–12 are on the side, and
+                <strong>buttons 13 and 14</strong> are just below the scroll wheel. I don’t recommend playing Tibia without an MMO mouse.</p>
+        </aside>
+    </header>
+
+    <div class="calc-tabs" role="group" aria-label="Vocation">
+        {% for setup in site.data.hotkeys %}
+        {% assign vocation = setup[0] %}
+        <button type="button" value="{{ vocation }}">
+            {% include vocation-icon.html vocation=vocation %}{{ vocation | capitalize }}
+        </button>
+        {% endfor %}
+    </div>
+
+    {% for setup in site.data.hotkeys %}
+    {% assign bindings = setup[1] %}
+    <div class="hk-layout" data-vocation="{{ setup[0] }}"{% unless forloop.first %} hidden{% endunless %}>
+        <section class="calc-panel hk-mouse">
+            <h2 class="calc-caption">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v8M5 10h14"/>
+                </svg>
+                MMO mouse <small>MB = Mouse Button</small>
+            </h2>
+            <dl class="hk-fields">
+                {% assign modifiers_started = false %}
+                {% for binding in bindings %}
+                {% unless binding[0] contains 'Mouse Button' %}{% continue %}{% endunless %}
+                {% if modifiers_started == false and binding[0] contains '+' %}
+                {% assign modifiers_started = true %}
+            </dl>
+            <dl class="hk-fields">
+                {% endif %}
+                <div>
+                    <dt><kbd>{{ binding[0] | replace: 'Mouse Button ', 'MB' | escape }}</kbd></dt>
+                    <dd>{{ binding[1] | escape | default: '<span>Unassigned</span>' }}</dd>
+                </div>
+                {% endfor %}
+            </dl>
+        </section>
+
+        <section class="calc-panel hk-movement">
+            <div>
+                <h2>Movement</h2>
+                <p>Same for all vocations</p>
+            </div>
+            <div class="hk-pad">
+                <kbd class="hk-diagonal" aria-label="Q northwest">Q ↖</kbd>
+                <kbd aria-label="W north">W ↑</kbd>
+                <kbd class="hk-diagonal" aria-label="E northeast">E ↗</kbd>
+                <kbd aria-label="A west">A ←</kbd>
+                <kbd aria-label="S south">S ↓</kbd>
+                <kbd aria-label="D east">D →</kbd>
+                <kbd class="hk-diagonal" aria-label="Z southwest">Z ↙</kbd>
+                <kbd class="hk-diagonal" aria-label="C southeast">C ↘</kbd>
+            </div>
+        </section>
+
+        <section class="calc-panel hk-keyboard">
+            <h2 class="calc-caption">
+                <svg width="20" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="1" y="5" width="22" height="14" rx="2"/><path d="M4 9h16M4 12h16" stroke-dasharray="2 1.5"/><path d="M8 15h8"/>
+                </svg>
+                Keyboard
+            </h2>
+            {% for group in page.keyboard %}
+            <dl class="hk-fields">
+                {% for key in group %}
+                {% if bindings[key] == nil %}{% continue %}{% endif %}
+                <div>
+                    <dt><kbd>{{ key }}</kbd></dt>
+                    <dd>{{ bindings[key] | escape | default: '<span>Unassigned</span>' }}</dd>
+                </div>
+                {% endfor %}
+            </dl>
+            {% endfor %}
+        </section>
+    </div>
+    {% endfor %}
+</div>

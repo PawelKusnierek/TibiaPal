@@ -1,0 +1,149 @@
+.hotkeys
+    container-type: inline-size
+    padding: 14px
+
+.hk-movement
+    display: flex
+    align-items: center
+    justify-content: space-between
+    flex-wrap: wrap
+    gap: 12px
+
+.hk-mouse-note
+    margin-top: 12px
+    padding: 12px 16px
+    border-left: 4px solid #fbc85f
+    background: #302619
+    color: #ffd28c
+
+.hk-mouse-note h2
+    margin: 0 0 4px
+    font-size: 15px
+
+.hotkeys .hk-mouse-note p
+    color: #fff3dc
+    font-size: 13px
+    line-height: 1.6
+
+.hotkeys .calc-tabs
+    flex-wrap: wrap
+
+.hotkeys .calc-tabs button, .hotkeys .calc-caption
+    display: flex
+    align-items: center
+    gap: 6px
+
+.hotkeys .calc-tabs button
+    flex: 1 1 100px
+    justify-content: center
+    padding-inline: 4px
+
+.hk-layout
+    display: grid
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr)
+    gap: 14px
+
+.hk-mouse
+    grid-row: span 2
+    display: flex
+    flex-direction: column
+
+.hk-mouse .calc-caption
+    flex-wrap: wrap
+
+.hk-mouse small
+    margin-left: auto
+    color: #c1d9f3
+    font-size: 11px
+    font-weight: normal
+    letter-spacing: normal
+    text-transform: none
+
+.hk-movement
+    padding: 12px 16px
+
+.hk-movement h2
+    margin: 0 0 4px
+    font-size: 15px
+
+.hk-movement p
+    color: #9bb4ce
+
+.hk-pad
+    display: grid
+    grid-template-columns: repeat(3, 46px)
+    gap: 5px
+
+.hk-pad kbd:last-child
+    grid-column: 3
+
+.hotkeys kbd
+    padding: 5px 4px
+    border: 1px solid #426c99
+    border-bottom-width: 3px
+    border-radius: 4px
+    background: linear-gradient(#1b3c61, #0d2541)
+    color: #d3ebff
+    font: bold 12px/1.4 Verdana, Arial, sans-serif
+    text-align: center
+    white-space: nowrap
+
+.hk-pad kbd
+    font-size: 14px
+
+.hk-pad .hk-diagonal
+    border-color: #886b41
+    background: linear-gradient(#493922, #2c241c)
+    color: #ffd28c
+
+.hk-fields
+    display: grid
+    gap: 8px 14px
+    margin: 0
+    padding: 12px
+
+.hk-mouse .hk-fields
+    flex: 1
+
+.hk-keyboard .hk-fields
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+.hk-fields + .hk-fields
+    border-top: 1px solid #234465
+
+.hk-fields > div
+    display: grid
+    grid-template-columns: 64px minmax(0, 1fr)
+    align-items: center
+    gap: 8px
+    min-width: 0
+
+.hk-mouse .hk-fields > div
+    grid-template-columns: 105px minmax(0, 1fr)
+
+.hk-fields kbd
+    display: block
+    white-space: normal
+    text-wrap: balance
+
+.hk-fields dd
+    margin: 0
+    overflow-wrap: anywhere
+
+.hk-fields dd span
+    color: #9bb4ce
+
+@container (max-width: 680px)
+    .hk-layout
+        grid-template-columns: minmax(0, 1fr)
+
+    .hk-movement
+        grid-row: 1
+
+@container (max-width: 395px)
+    .hk-keyboard .hk-fields
+        grid-template-columns: minmax(0, 1fr)
+
+    .hk-movement
+        justify-content: center
+        text-align: center
