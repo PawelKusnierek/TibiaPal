@@ -105,6 +105,29 @@ test("mage leg recommendations retain eligible alternatives", () => {
   assert.ok(endgame.alternativesFor(pick).some(item => item.name.startsWith("Corrupted Moonsilver")));
 });
 
+test("Druid Inferniarch Rod is Cobra Rod's first alternative from level 300", () => {
+  const before = list("druid", 299);
+  assert.ok(!names([...before.buy, ...before.alternatives]).includes("Rending Inferniarch Rod"));
+  for (const level of [300, 350, 399]) {
+    const { buy, alternativesFor } = list("druid", level);
+    const cobra = buy.find(item => item.type === "Rod");
+    assert.equal(cobra.name, "Cobra Rod");
+    assert.equal(alternativesFor(cobra)[0].name, "Rending Inferniarch Rod");
+  }
+  assert.equal(list("druid", 400).buy.find(item => item.type === "Rod").name, "Soulhexer");
+});
+
+test("Dream Blossom Staff leaves mage alternatives at level 300", () => {
+  for (const vocation of ["druid", "sorcerer"]) {
+    const before = list(vocation, 299);
+    assert.ok(names(before.alternatives).includes("Dream Blossom Staff"));
+    for (const level of [300, 400, 600, 1000]) {
+      const { buy, alternatives, owned } = list(vocation, level, "Sword", ["Dream Blossom Staff"]);
+      assert.ok(!names([...buy, ...alternatives, ...owned]).includes("Dream Blossom Staff"), `${vocation} ${level}`);
+    }
+  }
+});
+
 test("mage weapons and off-hands progress from the starter pair through endgame", () => {
   for (const [vocation, cobra, soul, sanguine, moonsilver, destruction] of [
     ["druid", "Cobra Rod", "Soulhexer", "Sanguine Rod", "Moonsilver Sceptre", "Rod of Destruction"],

@@ -288,6 +288,7 @@
         "Sanguine Rod",
         "Soulhexer",
         "Cobra Rod",
+        "Rending Inferniarch Rod",
         "Dream Blossom Staff",
         "Flamingo Amulet of Nature",
         "Theurgic Amulet"
@@ -343,6 +344,7 @@
     ],
     "flamingoAfter": "physical",
     "skip": [],
+    "skipFrom": {"Dream Blossom Staff": 300},
     "rending": {
       "Inferniarch Rod": "/images/proficiency/weapons/66.png"
     }
@@ -416,6 +418,7 @@
     ],
     "flamingoAfter": "physical",
     "skip": [],
+    "skipFrom": {"Dream Blossom Staff": 300},
     "rending": {
       "Inferniarch Wand": "/images/proficiency/weapons/65.png"
     }
