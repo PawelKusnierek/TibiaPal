@@ -88,6 +88,12 @@
         "until": 399,
         "target": "Falcon Greaves",
         "items": ["Winged Boots", "Lion Spangenhelm"]
+      },
+      {
+        "from": 400,
+        "until": 499,
+        "target": "Soulbleeder",
+        "items": ["Falcon Greaves", "Soulstalkers"]
       }
     ],
     "buyAfter": [
@@ -340,6 +346,7 @@
       "Theurgic Amulet"
     ],
     "buyAfter": [
+      {"from": 400, "until": 599, "target": "Theurgic Amulet", "items": ["Midnight Tunic"]},
       {"from": 400, "target": "Arboreal Ring", "items": ["Flamingo Amulet of Nature"]}
     ],
     "flamingoAfter": "physical",
@@ -503,8 +510,8 @@
       {"from": 250, "until": 269, "groups": [["Eldritch Moon Spade"], ["Weapon"], ["Merudri Brooch"], ["Armor"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]},
       {"from": 270, "until": 299, "groups": [["Weapon"], ["Merudri Brooch"], ["Armor"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]},
       {"from": 300, "until": 399, "groups": [["Weapon"], ["Merudri Brooch"], ["Demon Mengu"], ["Armor"], ["Mutant Hide Trousers"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]},
-      {"from": 400, "until": 449, "groups": [["Weapon"], ["Merudri Brooch"], ["Ethereal Coned Hat"], ["Armor"], ["Mutant Hide Trousers"], ["Ethereal Ring"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]},
-      {"from": 450, "groups": [["Sanguine Claws"], ["Sanguine Trousers"], ["Crypt Strike"], ["Weapon"], ["Merudri Brooch"], ["Ethereal Coned Hat"], ["Armor"], ["Mutant Hide Trousers"], ["Ethereal Ring"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]}
+      {"from": 400, "until": 599, "groups": [["Sanguine Trousers"], ["Crypt Strike"], ["Cobra Bo"], ["Merudri Brooch"], ["Weapon"], ["Ethereal Coned Hat"], ["Armor"], ["Mutant Hide Trousers"], ["Ethereal Ring"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]},
+      {"from": 600, "groups": [["Sanguine Claws"], ["Sanguine Trousers"], ["Crypt Strike"], ["Weapon"], ["Merudri Brooch"], ["Ethereal Coned Hat"], ["Armor"], ["Mutant Hide Trousers"], ["Ethereal Ring"], ["Ring", "Amulet"], ["Boots"], ["Legs"], ["Helmet"]]}
     ],
     "skip": [
       "Energy Robe", "Ice Robe", "Leaf Robe", "Magma Robe",

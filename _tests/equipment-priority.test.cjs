@@ -238,7 +238,21 @@ test("first purchases reflect weapon choice and vocation", () => {
   assert.equal(list("monk", 299).buy[0].name, "Lion Claws");
   assert.deepEqual(names(list("monk", 300).buy).slice(0, 5),
     ["Lion Claws", "Cobra Bo", "Nunchaku of Destruction", "Merudri Brooch", "Demon Mengu"]);
-  assert.equal(list("monk", 400).buy[0].name, "Soulkamas");
+  for (const level of [400, 449, 450, 499, 500, 599]) {
+    const first = ["Cobra Bo", "Merudri Brooch", "Soulkamas"];
+    if (level >= 450) first.unshift("Crypt Strike");
+    if (level >= 500) first.unshift("Sanguine Trousers");
+    assert.deepEqual(names(list("monk", level).buy).slice(0, first.length), first);
+  }
+});
+
+test("Druids buy Midnight Tunic third before the tome and galoshes", () => {
+  for (const level of [400, 499, 500, 599]) {
+    const buy = names(list("druid", level).buy);
+    assert.equal(buy[2], "Midnight Tunic");
+    assert.ok(buy.indexOf("Arboreal Tome") > 2);
+    if (level >= 500) assert.ok(buy.indexOf("Sanguine Galoshes") > 2);
+  }
 });
 
 test("plasma accessories and skill rings stay in their matching popups", () => {
@@ -380,7 +394,6 @@ test("Paladin boots and level 400 purchases follow the requested order", () => {
     const buy = names(list("paladin", level).buy);
     assert.deepEqual(buy.slice(0, 2), ["Sleep Shawl", "Pendulet"]);
     assert.ok(buy.indexOf("Soulstalkers") < buy.indexOf("Soulshell"));
-    if (level === 400) assert.ok(buy.indexOf("Falcon Greaves") < buy.indexOf("Soulstalkers"));
     assert.ok(buy.includes("Flamingo Amulet of Precision"));
   }
 });
@@ -394,7 +407,10 @@ test("Paladin defensive upgrades retain their purchase order at each unlock", ()
     };
     before("Gnome Armor", "Soulshell");
     before("Alicorn Ring", "Flamingo Amulet of Precision");
-    if (level < 500) before("Falcon Greaves", "Soulshell");
+    if (level < 500) {
+      before("Falcon Greaves", "Soulstalkers");
+      before("Soulstalkers", "Soulbleeder");
+    }
     if (level < 700) before("Soulstalkers", "Soulshell");
     if (level >= 500) before("Soulshell", "Sanguine Greaves");
     if (level >= 700) before("Soulshell", "Corrupted Moonsilver Scorchsteps");
