@@ -178,6 +178,14 @@ test("mage Dreamwalkers beat Nightmare Boots and level 400 rings precede Flaming
   }
 });
 
+test("Sorcerers buy Soultainter directly after Stoic Iks Faulds at levels 400–599", () => {
+  for (const level of [400, 499, 500, 599]) {
+    const rank = level < 500 ? 6 : 7;
+    assert.deepEqual(names(list("sorcerer", level).buy).slice(rank - 2, rank), ["Stoic Iks Faulds", "Soultainter"]);
+  }
+  assert.equal(list("sorcerer", 600).buy[0].name, "Sanguine Coil");
+});
+
 test("Sorcerer helmets and armor retain the requested purchase priorities", () => {
   for (const level of [300, 350, 399, 400, 499, 500, 700]) {
     const { buy, alternativesFor } = list("sorcerer", level);

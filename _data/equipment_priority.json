@@ -421,6 +421,7 @@
       "Theurgic Amulet"
     ],
     "buyAfter": [
+      {"from": 400, "until": 599, "target": "Stoic Iks Faulds", "items": ["Soultainter"]},
       {"from": 400, "target": "Arcanomancer Sigil", "items": ["Flamingo Amulet of Destruction"]}
     ],
     "flamingoAfter": "physical",
