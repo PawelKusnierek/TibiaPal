@@ -1,8 +1,7 @@
 // Deliveries tool JavaScript
 // Tab switching functionality is handled by onload.js show_tab function
 
-// Sort deliveries tables: first by Market Value (Very High -> High -> Medium -> Low), 
-// then by NPC Price (highest first), then alphabetically by name
+// Sort by market rating, then descending NPC price, then name.
 function sortDeliveriesTables() {
     // List of all delivery table IDs
     const tableIds = [
@@ -16,14 +15,6 @@ function sortDeliveriesTables() {
         'deliveries_table_esrik',
         'deliveries_table_flint'
     ];
-    
-    // Value order: Very High = 0, High = 1, Medium = 2, Low = 3
-    const valueOrder = {
-        'Very High': 0,
-        'High': 1,
-        'Medium': 2,
-        'Low': 3
-    };
     
     // Helper function to parse NPC price (handles formats like "2 000", "35 000", etc.)
     function parsePrice(priceText) {
@@ -79,8 +70,8 @@ function sortDeliveriesTables() {
             }
             
             // First sort by Market Value (Very High -> High -> Medium -> Low)
-            const aValueOrder = valueOrder[aValue] !== undefined ? valueOrder[aValue] : 999;
-            const bValueOrder = valueOrder[bValue] !== undefined ? valueOrder[bValue] : 999;
+            const aValueOrder = getMarketValueOrder(aValue);
+            const bValueOrder = getMarketValueOrder(bValue);
             
             if (aValueOrder !== bValueOrder) {
                 return aValueOrder - bValueOrder;
@@ -128,23 +119,14 @@ function get_table_id_from_tab(tabName) {
     return tabToTableMap[tabName] || 'deliveries_table_everything';
 }
 
-// Get selected market value filters
+function getMarketValueCheckboxes() {
+    return document.querySelectorAll('#filter_selection input[type="checkbox"]');
+}
+
 function get_selected_market_values() {
-    const selectedValues = [];
-    const checkboxes = [
-        document.getElementById('filter_veryhigh'),
-        document.getElementById('filter_high'),
-        document.getElementById('filter_medium'),
-        document.getElementById('filter_low')
-    ];
-    
-    checkboxes.forEach(checkbox => {
-        if (checkbox && checkbox.checked) {
-            selectedValues.push(checkbox.value);
-        }
-    });
-    
-    return selectedValues;
+    return Array.from(getMarketValueCheckboxes())
+        .filter(checkbox => checkbox.checked)
+        .map(checkbox => checkbox.value);
 }
 
 // Filter delivery table by name and market value
@@ -385,21 +367,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Set up market value checkbox event listeners
-    const marketValueCheckboxes = [
-        document.getElementById('filter_veryhigh'),
-        document.getElementById('filter_high'),
-        document.getElementById('filter_medium'),
-        document.getElementById('filter_low')
-    ];
-    
-    marketValueCheckboxes.forEach(checkbox => {
-        if (checkbox) {
-            checkbox.addEventListener('change', function() {
-                apply_market_value_filter();
-            });
-        }
+    getMarketValueCheckboxes().forEach(checkbox => {
+        checkbox.addEventListener('change', apply_market_value_filter);
     });
-    
+
     // Reinitialize sorting headers and reapply filters when tabs are switched
     reinitializeDeliverySortingOnTabSwitch();
 });

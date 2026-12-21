@@ -130,7 +130,7 @@
         "name": "Inkwell",
         "price": "720",
         "value": "High",
-        "link": "https://tibia.fandom.com/wiki/Inkwell"
+        "link": "https://tibia.fandom.com/wiki/Inkwell_(Black)"
     },
     {
         "icon": "sulphider_shell.gif",
@@ -172,7 +172,7 @@
         "name": "Gore Horn",
         "price": "2 900",
         "value": "Very High",
-        "link": "https://tibia.fandom.com/wiki/Gore_Horn"
+        "link": "https://tibia.fandom.com/wiki/Gore_Horn_(Item)"
     },
     {
         "icon": "golden_legs.gif",
@@ -340,7 +340,7 @@
         "name": "Darklight Core",
         "price": "4 100",
         "value": "Very High",
-        "link": "https://tibia.fandom.com/wiki/Darklight_Core"
+        "link": "https://tibia.fandom.com/wiki/Darklight_Core_(Object)"
     },
     {
         "icon": "golden_sun_coin.gif",
@@ -410,7 +410,7 @@
         "name": "Ice Flower",
         "price": "370",
         "value": "Medium",
-        "link": "https://tibia.fandom.com/wiki/Ice_Flower"
+        "link": "https://tibia.fandom.com/wiki/Ice_Flower_(Item)"
     },
     {
         "icon": "bonebreaker.gif",
@@ -452,21 +452,21 @@
         "name": "Bundle of Cursed Straw",
         "price": "800",
         "value": "Very High",
-        "link": "https://tibia.fandom.com/wiki/Bundle_Of_Cursed_Straw"
+        "link": "https://tibia.fandom.com/wiki/Bundle_of_Cursed_Straw"
     },
     {
         "icon": "vein_of_ore.gif",
         "name": "Vein of Ore",
         "price": "330",
         "value": "High",
-        "link": "https://tibia.fandom.com/wiki/Vein_Of_Ore"
+        "link": "https://tibia.fandom.com/wiki/Vein_of_Ore"
     },
     {
         "icon": "cluster_of_crystallized_death.gif",
         "name": "Cluster of Crystallized Death",
         "price": "9 000",
         "value": "Very High",
-        "link": "https://tibia.fandom.com/wiki/Cluster_Of_Crystallized_Death"
+        "link": "https://tibia.fandom.com/wiki/Cluster_of_Crystallized_Death"
     },
     {
         "icon": "rotten_roots.gif",
@@ -494,7 +494,7 @@
         "name": "Essence of A Bad Dream",
         "price": "360",
         "value": "Medium",
-        "link": "https://tibia.fandom.com/wiki/Essence_Of_A_Bad_Dream"
+        "link": "https://tibia.fandom.com/wiki/Essence_of_a_Bad_Dream"
     },
     {
         "icon": "mantosaurus_jaw.gif",
@@ -620,7 +620,7 @@
         "name": "Darklight Matter",
         "price": "5 500",
         "value": "Very High",
-        "link": "https://tibia.fandom.com/wiki/Darklight_Matter"
+        "link": "https://tibia.fandom.com/wiki/Darklight_Matter_(Object)"
     },
     {
         "icon": "wood_cape.gif",
@@ -767,7 +767,7 @@
         "name": "Book With A Dragon",
         "price": "1 800",
         "value": "High",
-        "link": "https://tibia.fandom.com/wiki/Book_With_A_Dragon"
+        "link": "https://tibia.fandom.com/wiki/Book_with_a_Dragon"
     },
     {
         "icon": "bulltaur_armor_scrap.gif",
@@ -914,7 +914,7 @@
         "name": "Crystal of The Mitmah",
         "price": "280",
         "value": "Medium",
-        "link": "https://tibia.fandom.com/wiki/Crystal_of_The_Mitmah"
+        "link": "https://tibia.fandom.com/wiki/Crystal_of_the_Mitmah"
     },
     {
         "icon": "lavaworm_spike_roots.gif",
@@ -1096,7 +1096,7 @@
         "name": "Idol of The Forge",
         "price": "950",
         "value": "High",
-        "link": "https://tibia.fandom.com/wiki/Idol_of_The_Forge"
+        "link": "https://tibia.fandom.com/wiki/Idol_of_the_Forge"
     },
     {
         "icon": "bowl_of_terror_sweat.gif",
@@ -1355,7 +1355,7 @@
         "name": "Eye of A Deepling",
         "price": "150",
         "value": "High",
-        "link": "https://tibia.fandom.com/wiki/Eye_of_A_Deepling"
+        "link": "https://tibia.fandom.com/wiki/Eye_of_a_Deepling"
     },
     {
         "icon": "eyeless_devourer_legs.gif",
@@ -1593,7 +1593,7 @@
         "name": "Eye of A Weeper",
         "price": "650",
         "value": "Very High",
-        "link": "https://tibia.fandom.com/wiki/Eye_of_A_Weeper"
+        "link": "https://tibia.fandom.com/wiki/Eye_of_a_Weeper"
     },
     {
         "icon": "metal_spats.gif",
@@ -1719,7 +1719,7 @@
         "name": "Book With An Hourglass",
         "price": "1 450",
         "value": "Low",
-        "link": "https://tibia.fandom.com/wiki/Book_With_An_Hourglass"
+        "link": "https://tibia.fandom.com/wiki/Book_with_an_Hourglass"
     },
     {
         "icon": "dangerous_proto_matter.gif",
@@ -2181,7 +2181,7 @@
         "name": "Key To The Drowned Library",
         "price": "330",
         "value": "Medium",
-        "link": "https://tibia.fandom.com/wiki/Key_To_The_Drowned_Library"
+        "link": "https://tibia.fandom.com/wiki/Key_to_the_Drowned_Library"
     },
     {
         "icon": "lion_cloak_patch.gif",
@@ -2202,7 +2202,7 @@
         "name": "Cookbook",
         "price": "870",
         "value": "Medium",
-        "link": "https://tibia.fandom.com/wiki/Cookbook"
+        "link": "https://tibia.fandom.com/wiki/Cookbook_(Creature_Product)"
     },
     {
         "icon": "cracked_alabaster_vase.gif",
@@ -2293,7 +2293,7 @@
         "name": "Blood Tincture In A Vial",
         "price": "360",
         "value": "High",
-        "link": "https://tibia.fandom.com/wiki/Blood_Tincture_In_A_Vial"
+        "link": "https://tibia.fandom.com/wiki/Blood_Tincture_in_a_Vial"
     },
     {
         "icon": "mouldy_powder.gif",
@@ -3238,7 +3238,7 @@
         "name": "Rod",
         "price": "2 200",
         "value": "Very High",
-        "link": "https://tibia.fandom.com/wiki/Rod"
+        "link": "https://tibia.fandom.com/wiki/Rod_(Creature_Product)"
     },
     {
         "icon": "Head_(Many_Faces).gif",
@@ -3259,7 +3259,7 @@
         "name": "Crown",
         "price": "2 700",
         "value": "Very High",
-        "link": "https://tibia.fandom.com/wiki/Crown"
+        "link": "https://tibia.fandom.com/wiki/Crown_(Plant)"
     },
     {
         "icon": "Head_(Brachiodemon).gif",
@@ -3344,5 +3344,187 @@
         "price": "1 200",
         "value": "Very High",
         "link": "https://tibia.fandom.com/wiki/Mould_Robe"
+    },
+    {
+        "icon": "Almost_a_Treasure.png",
+        "name": "Almost a Treasure",
+        "price": "1 200",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Almost_a_Treasure"
+    },
+    {
+        "icon": "Blood_Onyx.png",
+        "name": "Blood Onyx",
+        "price": "12 200",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Blood_Onyx"
+    },
+    {
+        "icon": "Blood_Onyx_Core.png",
+        "name": "Blood Onyx Core",
+        "price": "64 000",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Blood_Onyx_Core"
+    },
+    {
+        "icon": "Book_of_Faith.png",
+        "name": "Book of Faith",
+        "price": "0",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Book_of_Faith"
+    },
+    {
+        "icon": "Broken_Arrow.png",
+        "name": "Broken Arrow",
+        "price": "0",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Broken_Arrow"
+    },
+    {
+        "icon": "Broken_Gullet_Lenses.png",
+        "name": "Broken Gullet Lenses",
+        "price": "3 750",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Broken_Gullet_Lenses"
+    },
+    {
+        "icon": "Ceremonial_Bowl.png",
+        "name": "Ceremonial Bowl",
+        "price": "0",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Ceremonial_Bowl"
+    },
+    {
+        "icon": "Cloud_Familiar.png",
+        "name": "Cloud Familiar",
+        "price": "0",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Cloud_Familiar"
+    },
+    {
+        "icon": "Eye_of_Greed.png",
+        "name": "Eye of Greed",
+        "price": "600",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Eye_of_Greed"
+    },
+    {
+        "icon": "Golden_Belt.png",
+        "name": "Golden Belt",
+        "price": "0",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Golden_Belt"
+    },
+    {
+        "icon": "Greed_Gland.png",
+        "name": "Greed Gland",
+        "price": "800",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Greed_Gland"
+    },
+    {
+        "icon": "Gullet_Moonstone_Splinter.png",
+        "name": "Gullet Moonstone Splinter",
+        "price": "3 100",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Gullet_Moonstone_Splinter"
+    },
+    {
+        "icon": "Hoarder_Claw.png",
+        "name": "Hoarder Claw",
+        "price": "600",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Hoarder_Claw"
+    },
+    {
+        "icon": "Loose_Prayer_Beads.png",
+        "name": "Loose Prayer Beads",
+        "price": "0",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Loose_Prayer_Beads"
+    },
+    {
+        "icon": "Miasmic_Pustule.png",
+        "name": "Miasmic Pustule",
+        "price": "400",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Miasmic_Pustule"
+    },
+    {
+        "icon": "Moonspawn_Headpiece.png",
+        "name": "Moonspawn Headpiece",
+        "price": "900",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Moonspawn_Headpiece"
+    },
+    {
+        "icon": "Moonspawn_Tentacle.png",
+        "name": "Moonspawn Tentacle",
+        "price": "670",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Moonspawn_Tentacle"
+    },
+    {
+        "icon": "Omega_Seal.png",
+        "name": "Omega Seal",
+        "price": "12 700",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Omega_Seal"
+    },
+    {
+        "icon": "Piece_of_Red_Gullet_Metal.png",
+        "name": "Piece of Red Gullet Metal",
+        "price": "1 600",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Piece_of_Red_Gullet_Metal"
+    },
+    {
+        "icon": "Pyrophyte_Seed_Pod.png",
+        "name": "Pyrophyte Seed Pod",
+        "price": "720",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Pyrophyte_Seed_Pod"
+    },
+    {
+        "icon": "Rat_Ears.png",
+        "name": "Rat Ears",
+        "price": "350",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Rat_Ears"
+    },
+    {
+        "icon": "Rat_Family_Painting.png",
+        "name": "Rat Family Painting",
+        "price": "3 500",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Rat_Family_Painting"
+    },
+    {
+        "icon": "Rat_Tail.png",
+        "name": "Rat Tail",
+        "price": "250",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Rat_Tail"
+    },
+    {
+        "icon": "Rat_Teeth.png",
+        "name": "Rat Teeth",
+        "price": "150",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Rat_Teeth"
+    },
+    {
+        "icon": "Tatty_Robe.png",
+        "name": "Tatty Robe",
+        "price": "0",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Tatty_Robe"
+    },
+    {
+        "icon": "Virulent_Pustule.png",
+        "name": "Virulent Pustule",
+        "price": "1 500",
+        "value": "High",
+        "link": "https://tibia.fandom.com/wiki/Virulent_Pustule"
     }
 ]
