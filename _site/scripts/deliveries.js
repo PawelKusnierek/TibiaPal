@@ -69,7 +69,7 @@ function sortDeliveriesTables() {
                 bName = bNameCell.textContent.trim();
             }
             
-            // First sort by Market Value (Very High -> High -> Medium -> Low -> Unrated)
+            // First sort by Market Value (Very High -> High -> Medium -> Low)
             const aValueOrder = getMarketValueOrder(aValue);
             const bValueOrder = getMarketValueOrder(bValue);
             
@@ -209,8 +209,7 @@ function getMarketValueOrder(valueText) {
         'Very High': 0,
         'High': 1,
         'Medium': 2,
-        'Low': 3,
-        'Unrated': 4
+        'Low': 3
     };
     return valueOrder[valueText] !== undefined ? valueOrder[valueText] : 999;
 }

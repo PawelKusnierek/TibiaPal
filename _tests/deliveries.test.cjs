@@ -47,7 +47,7 @@ test('a delivery can have multiple buyers and the two heads stay distinct', () =
         'https://tibia.fandom.com/wiki/Cookbook_(Creature_Product)');
 });
 
-test('all ratings are filterable and Unrated works together with the name search', () => {
+test('all ratings are filterable and High works together with the name search', () => {
     const filters = [...page.matchAll(/<input type="checkbox"[^>]*value="([^"]+)"[^>]*>/g)]
         .map(([tag, value]) => ({ value, checked: tag.includes('checked') }));
     const rows = items.map(item => ({
@@ -67,12 +67,13 @@ test('all ratings are filterable and Unrated works together with the name search
         return rows.filter(row => row.style.display === 'table-row').map(row => row.cells[1].textContent);
     }
     assert.equal(visible('').length, items.length);
-    assert.ok(context.getMarketValueOrder('Unrated') > context.getMarketValueOrder('Low'));
-    const unrated = filters.find(filter => filter.value === 'Unrated');
-    unrated.checked = false;
+    assert.deepEqual(filters.map(filter => filter.value), ['Very High', 'High', 'Medium', 'Low']);
+    assert.ok(context.getMarketValueOrder('High') < context.getMarketValueOrder('Medium'));
+    const high = filters.find(filter => filter.value === 'High');
+    high.checked = false;
     assert.deepEqual(visible('Blood Onyx'), []);
-    filters.forEach(filter => { filter.checked = filter === unrated; });
+    filters.forEach(filter => { filter.checked = filter === high; });
     assert.deepEqual(visible('  BLOOD ONYX  ').sort(), ['Blood Onyx', 'Blood Onyx Core']);
-    unrated.checked = false;
+    high.checked = false;
     assert.deepEqual(visible(''), []);
 });
