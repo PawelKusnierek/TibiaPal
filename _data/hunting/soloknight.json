@@ -676,7 +676,7 @@
         "place":  "Buried Cathedral -1",
         "raw_exp":  "-",
         "loot":  "-",
-        "weapon_type":  "Ice",
+        "weapon_type":  "Ice + Fire",
         "link":  "https://youtu.be/"
     },
     {
@@ -738,16 +738,16 @@
     {
         "level":  "400+",
         "place":  "Marapur Turtles and Foam Stalkers",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "3.1kk",
+        "loot":  "1.8kk",
         "weapon_type":  "Earth, Energy, Death",
         "link":  "https://youtu.be/"
     },
     {
         "level":  "400+",
         "place":  "Nagas",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "5.6kk",
+        "loot":  "800k",
         "weapon_type":  "Earth, Energy",
         "link":  "https://youtu.be/"
     },
@@ -866,8 +866,8 @@
     {
         "level":  "400+",
         "place":  "Floating Savants MoTA",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "4.5kk",
+        "loot":  "1.2kk",
         "weapon_type":  "Ice",
         "link":  "https://youtu.be/"
     },
