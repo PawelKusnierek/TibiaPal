@@ -674,8 +674,8 @@
     {
         "level":  "400+",
         "place":  "Buried Cathedral -1",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "5.0kk",
+        "loot":  "1.2kk",
         "weapon_type":  "Ice + Fire",
         "link":  "https://youtu.be/"
     },
@@ -890,8 +890,8 @@
     {
         "level":  "400+",
         "place":  "Carnisylvans",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "3.7kk",
+        "loot":  "1.6kk",
         "weapon_type":  "Fire",
         "link":  "https://youtu.be/"
     },
