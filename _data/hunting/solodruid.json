@@ -138,8 +138,8 @@
     {
         "level": "28+",
         "place": "Upper Spike",
-        "raw_exp": "320k",
-        "loot": "",
+        "raw_exp": "300k",
+        "loot": "250k",
         "playstyle": "Thunderstorm, GFB, Avalanche",
         "link": "https://youtu.be/qtHD2m-s5WE"
     },
@@ -147,7 +147,7 @@
         "level": "28+",
         "place": "Gargoyle Cave Meriana",
         "raw_exp": "220k",
-        "loot":  "-",
+        "loot":  "300k",
         "playstyle": "Thunderstorm, GFB",
         "link": "https://youtu.be/PnXNfzJcr3o"
     },
@@ -163,23 +163,23 @@
         "level": "30+",
         "place": "Coryms Port Hope (AOE)",
         "raw_exp": "260k",
-        "loot":  "-",
+        "loot":  "200k",
         "playstyle": "GFB",
         "link": "https://youtu.be/0AvNiVT6KOo"
     },
     {
         "level": "30+",
         "place": "Stonerefiners (AOE)",
-        "raw_exp": "250k",
-        "loot": "",
+        "raw_exp": "270k",
+        "loot": "240k",
         "playstyle": "Avalanche",
         "link": "https://youtu.be/WTrR8Zjvh1Y"
     },
     {
         "level": "30+",
-        "place": "Mummy/Bonebeasts MOSL -3",
-        "raw_exp": "240k",
-        "loot": "",
+        "place":  "MoSL -3 (Mummy/Bonebeasts)",
+        "raw_exp":  "270k",
+        "loot":  "300k",
         "playstyle": "Avalanche",
         "link": "https://youtu.be/VKifdYSTD2g"
     },
@@ -187,7 +187,7 @@
         "level": "30+",
         "place": "Dryad Gardens",
         "raw_exp": "220k",
-        "loot":  "-",
+        "loot":  "400k",
         "playstyle": "GFB",
         "link": "https://youtu.be/h6frDxop6bA"
     },
