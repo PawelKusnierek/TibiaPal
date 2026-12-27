@@ -1313,7 +1313,7 @@
         "link":  "https://youtu.be/"
     },
     {
-        "level":  "800+",
+        "level":  "600+",
         "place":  "Feru Undead Dragons",
         "raw_exp":  "-",
         "loot":  "-",
@@ -1329,7 +1329,7 @@
         "link":  "https://youtu.be/"
     },
     {
-        "level":  "800+",
+        "level":  "600+",
         "place":  "Ferumbras Way",
         "raw_exp":  "-",
         "loot":  "-",
@@ -1386,15 +1386,15 @@
     },
     {
         "level":  "800+",
-        "place":  "Ingol Surface/-1/-2",
+        "place":  "Ingol Surface",
         "raw_exp":  "-",
         "loot":  "-",
         "runes":  "Diamond Arrows, Ethereal",
         "link":  "https://youtu.be/"
     },
     {
-        "level":  "1000+",
-        "place":  "Ingol -3/-4/-5",
+        "level":  "800+",
+        "place":  "Ingol -3",
         "raw_exp":  "-",
         "loot":  "-",
         "runes":  "Diamond Arrows, Ethereal",
@@ -1409,8 +1409,16 @@
         "link":  "https://youtu.be/"
     },
     {
-        "level":  "1000+",
-        "place":  "Feru DT",
+        "level":  "800+",
+        "place":  "Feru DT -1",
+        "raw_exp":  "-",
+        "loot":  "-",
+        "runes":  "Diamond Arrows, Ethereal",
+        "link":  "https://youtu.be/"
+    },
+    {
+        "level":  "800+",
+        "place":  "Feru DT -2",
         "raw_exp":  "-",
         "loot":  "-",
         "runes":  "Diamond Arrows, Ethereal",
@@ -1425,7 +1433,7 @@
         "link":  "https://youtu.be/"
     },
     {
-        "level":  "1000+",
+        "level":  "800+",
         "place":  "Feru Juggernauts",
         "raw_exp":  "-",
         "loot":  "-",
@@ -1433,7 +1441,7 @@
         "link":  "https://youtu.be/"
     },
     {
-        "level":  "1000+",
+        "level":  "800+",
         "place":  "Feru Mazoran",
         "raw_exp":  "-",
         "loot":  "-",
