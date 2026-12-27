@@ -234,10 +234,10 @@
     {
         "level":  "50+",
         "place":  "Lion's Rock",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "550k",
+        "loot":  "0k",
         "link":  "https://youtu.be/",
-        "playstyle":  "Strong Ice Wave + Avalanche"
+        "playstyle":  "Strong Ice Wave + Avalanche + GFB"
     },
     {
         "level": "50+",
@@ -265,9 +265,9 @@
     },
     {
         "level":  "50+",
-        "place":  "Middle Spike",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "place":  "Middle Spike (Hard!)",
+        "raw_exp":  "750k",
+        "loot":  "150k",
         "link":  "https://youtu.be/",
         "playstyle":  "Strong Ice Wave + GFB"
     },
