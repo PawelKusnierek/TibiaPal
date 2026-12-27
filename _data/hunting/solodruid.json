@@ -209,9 +209,9 @@
     },
     {
         "level":  "50+",
-        "place":  "Mother of Scarabs Lair -5",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "place":  "Mother of Scarabs Lair -5 (Ancient Scarabs)",
+        "raw_exp":  "650k",
+        "loot":  "200k",
         "link":  "https://youtu.be/",
         "playstyle":  "Strong Ice Wave + GFB"
     },
@@ -234,8 +234,8 @@
     {
         "level":  "50+",
         "place":  "Peninsula Tomb",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "400k",
+        "loot":  "30k",
         "link":  "https://youtu.be/",
         "playstyle":  "Strong Ice Wave + Avalanche"
     },
@@ -258,8 +258,8 @@
     {
         "level":  "50+",
         "place":  "Haunted Treelings Vengoth",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "400k",
+        "loot":  "50k",
         "link":  "https://youtu.be/",
         "playstyle":  "Strong Ice Wave + Avalanche"
     },
