@@ -644,7 +644,7 @@
         "place":  "Wote 8 Drakens",
         "raw_exp":  "3.0kk",
         "loot":  "1.2kk",
-        "weapon_type":  "Ice",
+        "weapon_type":  "Ice, Physical",
         "link":  "https://youtu.be/"
     },
     {
@@ -858,7 +858,7 @@
     {
         "level":  "300+",
         "place":  "INQ Dark Torturer Seal",
-        "raw_exp":  "4.1",
+        "raw_exp":  "4.1kk",
         "loot":  "1.2kk",
         "weapon_type":  "Physical",
         "link":  "https://youtu.be/"
@@ -900,7 +900,7 @@
         "place":  "Otherworld",
         "raw_exp":  "3.6kk",
         "loot":  "1.6kk",
-        "weapon_type":  "Earth",
+        "weapon_type":  "Earth, Physical",
         "link":  "https://youtu.be/"
     },
     {
