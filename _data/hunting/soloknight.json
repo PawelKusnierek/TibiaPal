@@ -777,9 +777,9 @@
     },
     {
         "level":  "400+",
-        "place":  "Issavi Crypt Wardens",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "place":  "Issavi Sphinx & Crypt Wardens",
+        "raw_exp":  "6.3kk",
+        "loot":  "900k",
         "weapon_type":  "Death",
         "link":  "https://youtu.be/"
     },
@@ -794,8 +794,8 @@
     {
         "level":  "400+",
         "place":  "Cobra Bastion",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "raw_exp":  "8.0kk",
+        "loot":  "1.2kk",
         "weapon_type":  "Ice, Fire, Energy, Death",
         "link":  "https://youtu.be/"
     },
@@ -913,23 +913,31 @@
     },
     {
         "level":  "400+",
-        "place":  "Cobra Bastion -1",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "place":  "Cobra Basement",
+        "raw_exp":  "7.2kk",
+        "loot":  "1.3kk",
         "weapon_type":  "Ice, Fire, Energy, Death",
         "link":  "https://youtu.be/"
     },
     {
         "level":  "400+",
-        "place":  "Flimsy Venore -1",
-        "raw_exp":  "-",
-        "loot":  "-",
+        "place":  "Flimsy Venore -1 & -2",
+        "raw_exp":  "7.3kk",
+        "loot":  "800k",
         "weapon_type":  "Fire",
         "link":  "https://youtu.be/"
     },
     {
         "level":  "400+",
-        "place":  "Flimsy Port Hope",
+        "place":  "Flimsy Port Hope -1",
+        "raw_exp":  "6.5kk",
+        "loot":  "1.0kk",
+        "weapon_type":  "Fire",
+        "link":  "https://youtu.be/"
+    },
+    {
+        "level":  "600+",
+        "place":  "Flimsy Port Hope -1 & -2",
         "raw_exp":  "-",
         "loot":  "-",
         "weapon_type":  "Fire",
@@ -1056,15 +1064,7 @@
         "link":  "https://youtu.be/"
     },
     {
-        "level":  "800+",
-        "place":  "Cobra Bastion",
-        "raw_exp":  "-",
-        "loot":  "-",
-        "weapon_type":  "Ice, Fire, Energy, Death",
-        "link":  "https://youtu.be/"
-    },
-    {
-        "level":  "800+",
+        "level":  "600+",
         "place":  "Feru Pumin Seal",
         "raw_exp":  "-",
         "loot":  "-",
